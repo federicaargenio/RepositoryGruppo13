@@ -5,10 +5,18 @@
  */
 package it.unisa.uniroom.persistence;
 
+import it.unisa.uniroom.model.Archivio;
+import java.nio.file.Path;
+
 /**
  *
  * @author feder
  */
 public interface ArchivioRepository {
     
+    public Archivio carica();
+    
+    public void salva(Archivio a);
+    
+    public Path getPercorsoFile();
 }
