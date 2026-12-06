@@ -13,6 +13,7 @@ import it.uniroom.exception.ElementoNonTrovatoException;
 import it.uniroom.exception.PersistenzaException;
 import it.uniroom.exception.ValidazioneException;
 import it.uniroom.exception.VincoloIntegritaException;
+import java.util.List;
 
 
 /**
@@ -60,7 +61,7 @@ public class AulaService {
      * @throws ElementoDuplicatoException   Se esiste già l'aula con lo stesso codice.
      * @throws PersistenzaException         Se il salvataggio su file fallisce (la modifica resta in memoria).
      */
-    public Aula inserisciAula(String codice, String nome, String edificio, String piano, String capienza) throws ValidazioneException, ElementoDuplicatoException, PersistenzaExceptio{
+    public Aula inserisciAula(String codice, String nome, String edificio, String piano, String capienza) throws ValidazioneException, ElementoDuplicatoException, PersistenzaException{
         // DA FARE: Normalizzare, validare con Validatore, verificare duplicati, creare, aggiungere e salvare
         return null;
     }
@@ -79,7 +80,7 @@ public class AulaService {
      * @throws ElementoNonTrovatoException  Se non esiste alcun aula con il codice inserito.
      * @throws PersistenzaException         Se il salvataggio su file fallisce.
      */
-    public Aula modificaAula(String codice, String nome, String edificio, String piano, String capienza) throws ValidazioneException, ElementoNonTrovatoException, PersistenzaExceptio{
+    public Aula modificaAula(String codice, String nome, String edificio, String piano, String capienza) throws ValidazioneException, ElementoNonTrovatoException, PersistenzaException{
         // DA FARE: Validare, cercare aula, aggiornare con setter e salvare
         return null;
     }
@@ -90,10 +91,10 @@ public class AulaService {
      * 
      * @param codice    Codice dell'aula da eliminare.
      * @throws ElementoNonTrovatoException  Se non esiste alcun aula con il codice inserito.
-     * @throws VincoloIntegritaExceoption   Se l'aula ha almeno una prenotazione (passata o futura) collegata.
+     * @throws VincoloIntegritaException   Se l'aula ha almeno una prenotazione (passata o futura) collegata.
      * @throws PersistenzaException         Se il salvataggio su file fallisce.
      */
-    public void cancellaAula(String codice) throws VincoloIntegritaExceoption, ElementoNonTrovatoException, PersistenzaExceptio{
+    public void cancellaAula(String codice) throws VincoloIntegritaException, ElementoNonTrovatoException, PersistenzaException{
         // DA FARE: Veridicare esistena, ricontrollare prenotazioni collegate, rimuovere e salvare.
     }
     
@@ -117,7 +118,7 @@ public class AulaService {
      * @param codice  Codice dell'aula da cercare.
      * @return L'istanza di {@link Aula} corrispondente, oppure {@code null} se non trovata.
      */
-    public Aula trovaAula(STring codice){
+    public Aula trovaAula(String codice){
         // DA FARE: Delegare ad archivio.trovaAula(codice).
         return null;
     }
