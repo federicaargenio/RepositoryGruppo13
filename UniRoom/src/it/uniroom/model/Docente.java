@@ -1,4 +1,4 @@
-package it.unisa.uniroom.model;
+package it.uniroom.model;
 
 import java.io.Serializable;
 import java.util.Locale;
