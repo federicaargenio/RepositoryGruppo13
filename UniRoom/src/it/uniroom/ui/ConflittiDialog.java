@@ -1,6 +1,6 @@
 package it.uniroom.ui;
 
-import it.unisa.uniroom.model.Prenotazione;
+import it.uniroom.model.Prenotazione;
 import java.util.List;
 import javafx.scene.control.TableView;
 
