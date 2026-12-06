@@ -1,13 +1,13 @@
-package it.unisa.uniroom.service;
+package it.uniroom.service;
 
-import it.unisa.uniroom.exception.ElementoDuplicatoException;
-import it.unisa.uniroom.exception.ElementoNonTrovatoException;
-import it.unisa.uniroom.exception.PersistenzaException;
-import it.unisa.uniroom.exception.ValidazioneException;
-import it.unisa.uniroom.exception.VincoloIntegritaException;
-import it.unisa.uniroom.model.Archivio;
-import it.unisa.uniroom.model.Docente;
-import it.unisa.uniroom.persistence.ArchivioRepository;
+import it.uniroom.exception.ElementoDuplicatoException;
+import it.uniroom.exception.ElementoNonTrovatoException;
+import it.uniroom.exception.PersistenzaException;
+import it.uniroom.exception.ValidazioneException;
+import it.uniroom.exception.VincoloIntegritaException;
+import it.uniroom.model.Archivio;
+import it.uniroom.model.Docente;
+import it.uniroom.persistence.ArchivioRepository;
 import java.text.Collator;
 import java.util.Comparator;
 import java.util.List;
