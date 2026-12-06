@@ -1,7 +1,7 @@
-package it.unisa.uniroom.ui;
+package it.uniroom.ui;
 
-import it.unisa.uniroom.model.Docente;
-import it.unisa.uniroom.service.DocenteService;
+import it.uniroom.model.Docente;
+import it.uniroom.service.DocenteService;
 import javafx.scene.Parent;
 import javafx.scene.control.TableView;
 

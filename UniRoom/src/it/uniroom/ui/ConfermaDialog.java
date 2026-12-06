@@ -1,4 +1,4 @@
-package it.unisa.uniroom.ui;
+package it.uniroom.ui;
 
 import javafx.scene.control.Alert;
 

@@ -1,4 +1,4 @@
-package it.unisa.uniroom.ui;
+package it.uniroom.ui;
 
 import it.unisa.uniroom.model.Prenotazione;
 import java.util.List;
