@@ -1,8 +1,8 @@
-package it.unisa.uniroom.service;
+package it.uniroom.service;
 
-import it.unisa.uniroom.exception.ValidazioneException;
-import it.unisa.uniroom.model.Archivio;
-import it.unisa.uniroom.model.TipoAttivita;
+import it.uniroom.exception.ValidazioneException;
+import it.uniroom.model.Archivio;
+import it.uniroom.model.TipoAttivita;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
