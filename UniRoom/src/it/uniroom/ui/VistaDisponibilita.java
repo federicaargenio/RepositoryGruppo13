@@ -6,7 +6,7 @@
 package it.uniroom.ui;
 
 import it.uniroom.model.Aula;
-import it.uniroom.service.AulaService;
+import it.uniroom.service.PrenotazioneService;
 import java.time.LocalTime;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -29,6 +29,12 @@ import javafx.scene.control.TextField;
  * @version 1.0
  */
 public class VistaDisponibilita {
+    
+    /** Riferimento al service delle prenotazioni per la ricerca delle aule libere. */
+    private final PrenotazioneService service;
+
+    /** Riferimento al form condiviso per l'inserimento di una nuova prenotazione. */
+    private final PrenotazioneForm form;
     
     /** Selettore della data di interesse. */
     private DatePicker sceltaData;
