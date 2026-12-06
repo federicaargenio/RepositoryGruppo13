@@ -7,16 +7,17 @@ package it.uniroom.persistence;
 
 import it.uniroom.model.Archivio;
 import java.io.File;
+import it.uniroom.exception.PersistenzaException;
 
 /**
  *
- * @author Federica Argenio (0612710652)
+ * @author Federica Argenio
  */
 public class FileArchivioRepository implements ArchivioRepository {
     private File file;
     private static final String NOME_CARTELLA = "UniRoom";
     private static final String NOME_FILE = "archivio.dat";
-    private static final String NOME_FILE_TEMP = "archivio.tmp";
+    private static final String NOME_FILE_TEMP = ".tmp";
 
     public FileArchivioRepository(){
         File dir = new File(NOME_CARTELLA);

@@ -13,7 +13,7 @@ import java.util.List;
 
 /**
  *
- * @author Federica Argenio (0612710652)
+ * @author Federica Argenio
  */
 public class ControlloSovrapposizioni {
     private Archivio archivio;

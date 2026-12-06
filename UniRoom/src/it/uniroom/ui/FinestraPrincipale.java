@@ -11,7 +11,7 @@ import javafx.stage.Stage;
 
 /**
  *
- * @author Federica Argenio (0612710652)
+ * @author Federica Argenio
  */
 public class FinestraPrincipale extends Application {
     private TabPane schede;

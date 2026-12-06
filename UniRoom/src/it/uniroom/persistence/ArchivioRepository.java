@@ -9,7 +9,7 @@ import it.uniroom.model.Archivio;
 
 /**
  *
- * @author FedericaArgenio
+ * @author Federica Argenio
  */
 public interface ArchivioRepository {
     public Archivio carica();
