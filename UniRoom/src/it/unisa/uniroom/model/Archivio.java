@@ -25,10 +25,6 @@ import java.util.TreeMap;
  * @author Federica Argenio
  */
 public class Archivio implements Serializable{
-
-    /** @brief Versione della classe per la serializzazione dell'archivio. */
-    private static final long serialVersionUID = 1L;
-
     /** @brief Mappa ordinata delle aule, indicizzate per codice univoco. */
     private TreeMap<String, Aula> aule;
 

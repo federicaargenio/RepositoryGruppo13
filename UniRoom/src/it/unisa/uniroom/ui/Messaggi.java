@@ -20,7 +20,6 @@ import it.unisa.uniroom.model.TipoAttivita;
  * @see TipoAttivita
  * 
  * @author Federica Argenio
- * @version 1.0
  */
 public class Messaggi {
 
