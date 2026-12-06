@@ -1,0 +1,11 @@
+# File generati da Maven (compilazione, test, report)
+target/
+
+# Impostazioni personali di NetBeans
+nbproject/private/
+nbactions.xml
+nb-configuration.xml
+
+# File di sistema
+.DS_Store
+Thumbs.db
