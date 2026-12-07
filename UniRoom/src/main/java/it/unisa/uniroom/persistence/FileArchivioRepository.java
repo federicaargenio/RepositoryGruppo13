@@ -5,8 +5,20 @@
  */
 package it.unisa.uniroom.persistence;
 
+import it.unisa.uniroom.exception.PersistenzaException;
 import it.unisa.uniroom.model.Archivio;
+import it.unisa.uniroom.service.ControlloSovrapposizioni;
+import it.unisa.uniroom.service.Validatore;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 /**
  * @brief Implementazione concreta dell'interfaccia {@link ArchivioRepository} basata su file system.
@@ -63,6 +75,7 @@ public class FileArchivioRepository implements ArchivioRepository {
     }
     
     /**
+     * @throws it.unisa.uniroom.exception.PersistenzaException
      * @brief Carica l'archivio dallo storage persistente.
      * 
      * @return l'istanza di {@link Archivio} caricata dal file.
@@ -71,11 +84,32 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @post Restituisce un oggetto Archivio valido letto dal supporto persistente.
      */
     @Override
-    public Archivio carica() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    public Archivio carica() throws PersistenzaException{
+        //Se il file non esiste già, viene creato e salvato un archivio vuoto (ad esempio al primo avvio);
+        if(!file.exists()){
+            Archivio archivioVuoto = new Archivio();
+            salva(archivioVuoto);
+            return archivioVuoto;
+        }
+        
+        //Lettura del file binario con il pattern Decorator
+        try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
+            Archivio archivio = (Archivio) ois.readObject();
+            
+            Validatore.validaArchivio(archivio);
+            ControlloSovrapposizioni controllo = new ControlloSovrapposizioni(archivio);
+            if(controllo.esistonoSovrapposizioni()){
+                throw new PersistenzaException(file, new Exception ("Il file contiene sovrapposizioni non valide."));
+            }
+            
+            return archivio;
+        }catch(Exception e) {
+            throw new PersistenzaException(file, e);
+        }
     }
 
     /**
+     * @throws it.unisa.uniroom.exception.PersistenzaException
      * @brief Salva lo stato corrente dell'archivio nello storage persistente.
      * 
      * @param archivio l'oggetto {@link Archivio} da memorizzare.
@@ -84,8 +118,37 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @post Lo stato dell'archivio viene scritto e persistito sul file system.
      */
     @Override
-    public void salva(Archivio archivio) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    public void salva(Archivio archivio) throws PersistenzaException{
+        if(archivio == null){
+            throw new IllegalArgumentException("L'archivio da salvare non può essere null.");
+        }
+        
+        //Creiamo un file temporaneno nella stessa cartella del file principale 
+        File parentDir = file.getParentFile();
+        if(parentDir != null && !parentDir.exists()){
+            parentDir.mkdirs();
+        }
+        
+        File fileTemp = new File (parentDir, file.getName() + NOME_FILE_TEMP);
+        
+        //Scrittura su fileTemp
+        try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(fileTemp)))){
+            oos.writeObject(archivio);
+            oos.flush();
+        } catch (IOException e) {
+            throw new PersistenzaException(fileTemp, e);
+        }
+        
+        //Sostituzione atomica del file temporaneo (fileTemp) al file definitivo (file)
+        try{
+            Files.move(fileTemp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);      
+        } catch (IOException e){
+            try{
+                Files.move(fileTemp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException ex){
+                throw new PersistenzaException(file, ex);
+            }
+        }
     }
     
     /**
@@ -97,7 +160,7 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @post Lo stato del repository non cambia.
      */
     public File getPercorsoFile(){
-        return null;
+        return file;
     }
     
 }
