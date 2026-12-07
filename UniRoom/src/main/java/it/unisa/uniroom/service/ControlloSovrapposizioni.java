@@ -9,6 +9,8 @@ import it.unisa.uniroom.model.Archivio;
 import it.unisa.uniroom.model.Prenotazione;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -53,7 +55,23 @@ public class ControlloSovrapposizioni {
      * @post Lo stato del servizio e dell'archivio non cambiano.
      */
     public List<Prenotazione> conflittiAula (String codiceAula, LocalDate data, LocalTime inizio, LocalTime fine){
-        return null;
+        if(codiceAula == null || data == null || inizio == null || fine == null){
+            return null;
+        }
+        
+        List<Prenotazione> conflitti = new ArrayList<>();
+        Collection<Prenotazione> prenotazioniData = archivio.getPrenotazioniInData(data);
+        if(prenotazioniData != null){
+            for(Prenotazione p : prenotazioniData){
+                if(p.getCodiceAula().equalsIgnoreCase(codiceAula)){
+                    if(inizio.isBefore(p.getOraFine()) && p.getOraInizio().isBefore(fine)){
+                     conflitti.add(p);
+                    }
+                }   
+            }
+        }
+        
+        return conflitti;
     }
     
     /**
@@ -69,7 +87,23 @@ public class ControlloSovrapposizioni {
      * @post Lo stato del servizio e dell'archivio non cambiano.
      */
     public List<Prenotazione> conflittiDocente (String emailDocente, LocalDate data, LocalTime inizio, LocalTime fine){
-        return null;
+        if(emailDocente == null || data == null || inizio == null || fine == null){
+            return null;
+        }
+        
+        List<Prenotazione> conflitti = new ArrayList<>();
+        Collection<Prenotazione> prenotazioniData = archivio.getPrenotazioniInData(data);
+        if(prenotazioniData != null){
+            for(Prenotazione p : prenotazioniData){
+                if(p.getEmailDocente().equalsIgnoreCase(emailDocente)){
+                    if(inizio.isBefore(p.getOraFine()) && p.getOraInizio().isBefore(fine)){
+                     conflitti.add(p);
+                    }
+                }   
+            }
+        }
+        
+        return conflitti;    
     }
     
     /**
@@ -81,6 +115,28 @@ public class ControlloSovrapposizioni {
      * @post Lo stato del servizio e dell'archivio non cambiano.
      */
     public boolean esistonoSovrapposizioni(){
+        if(archivio == null || archivio.getPrenotazioni() == null){
+            return false;
+        }
+        
+        List<Prenotazione> prenotazioni = new ArrayList<>(archivio.getPrenotazioni());
+        for(int i = 0; i < prenotazioni.size(); i++){
+            for(int j = i+1; j < prenotazioni.size(); j++){
+                Prenotazione p1 = prenotazioni.get(i);
+                Prenotazione p2 = prenotazioni.get(j);
+                
+                if(p1.getData().equals(p2.getData())){
+                    boolean stessaAula = p1.getCodiceAula().equalsIgnoreCase(p2.getCodiceAula());
+                    boolean stessoDocente = p1.getEmailDocente().equalsIgnoreCase(p2.getEmailDocente());
+                    
+                    if (stessaAula || stessoDocente) {
+                        if (p1.getOraInizio().isBefore(p2.getOraFine()) && p2.getOraInizio().isBefore(p1.getOraFine())) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
         return false;
     }
     
