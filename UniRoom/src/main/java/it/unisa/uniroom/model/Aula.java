@@ -14,8 +14,18 @@ import java.util.Objects;
  * @brief Rappresenta un'aula universitaria all'interno del sistema UniRoom.
  * 
  * Contiene esclusivamente i dati identificativi e strutturali dell'aula (codice, nome
- * edificio, piano, capienza) senza logica di validazione. Implementa {@link COmparable}
+ * edificio, piano, capienza) senza logica di validazione. Implementa {@link Comparable}
  * per l'ordinamento crescente per codice e {@link Serializable} per la persistenza su file.
+ * 
+ * @invariant codice != null && !codice.isBlank()
+ * @invariant nome != null && !nome.isBlank()
+ * @invariant edificio != null && !edificio.isBlank()
+ * @invariant piano >= -5 && piano <= 30
+ * @invariant  capienza >= 1 && capienza <= 1000
+ * 
+ * @see it.unisa.uniroom.model.Archivio
+ * @see it.unisa.uniroom.service.AulaService
+ * @see it.unisa.uniroom.service.Validatore
  * 
  * @author Samira Castellano
  * @version 1.0
@@ -28,7 +38,7 @@ public class Aula implements Comparable<Aula>, Serializable{
     /** Nome descrittivo dell'aula (es. "Aula Magna") */
     private String nome;
     
-    /** Edificio in cui Ã¨ ubicata l'aula. */
+    /** Edificio in cui è ubicata l'aula. */
     private String edificio;
     
     /** Piano dell'edificio in cui si trova l'aula. */
@@ -46,6 +56,11 @@ public class Aula implements Comparable<Aula>, Serializable{
      * @param edificio  Edificio di appartenenza.
      * @param piano     Piano dell'edificio.
      * @param capienza  Capienza massima dell'aula.
+     * 
+     * @pre I parametri codice, nome ed edificio non sono nulli né vuoti;
+     *      piano è compreso tra - 5 e 30; capienza è compreso tra 1 e 1000.
+     * @post Viene creata una nuova istanza di Aula con gli attributi 
+     *       impostati ai valori passati come parametri.
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
         this.codice = codice;
@@ -58,6 +73,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Restituisce il codice univoco dell'aula.
      * @return Il codice dell'aula.
+     * 
+     * @pre nessuna.
+     * @post Restituisce il codice dell'aula senza modificarne lo stato.
      */
     public String getCodice() {
         return codice;
@@ -66,6 +84,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Restituisce il nome dell'aula.
      * @return Il nome dell'aula.
+     * 
+     * @pre nessuna.
+     * @post Restituisce il nome dell'aula senza modificarne lo stato.
      */
     public String getNome() {
         return nome;
@@ -74,6 +95,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Restituisce l'edificio in cui si trova l'aula.
      * @return L'edificio in cui si trova l'aula.
+     * 
+     * @pre nessuna.
+     * @post Restituisce l'edificio dell'aula senza modificarne lo stato.
      */
     public String getEdificio() {
         return edificio;
@@ -82,6 +106,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Restituisce il piano dell'aula.
      * @return Il piano dell'aula.
+     * 
+     * @pre nessuna.
+     * @post Restituisce il piano dell'aula senza modificarne lo stato.
      */
     public int getPiano(){
         return piano;
@@ -90,6 +117,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Restituisce la capienza massima dell'aula.
      * @return La capienza massima dell'aula.
+     * 
+     * @pre nessuna.
+     * @post Restituisce la capienza dell'aula senza modificarne lo stato.
      */
     public int getCapienza() {
         return capienza;
@@ -98,6 +128,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Imposta un nuovo nome per l'aula.
      * @param nome  Il nuovo nome per l'aula.
+     * 
+     * @pre Il parametro nome non è nullo né vuoto.
+     * @post Il nome dell'aula viene aggiornato al valore specificato.
      */
     public void setNome(String nome) {
         this.nome = nome;
@@ -106,6 +139,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Imposta un nuovo edificio per l'aula.
      * @param edificio  Il nuovo edificio per l'aula.
+     * 
+     * @pre Il parametro edificio non è nullo né vuoto.
+     * @post L'edificio dell'aula viene aggiornato al valore specificato.
      */
     public void setEdificio(String edificio) {
         this.edificio = edificio;
@@ -114,6 +150,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Imposta un nuovo piano per l'aula.
      * @param piano  Il nuovo piano per l'aula.
+     * 
+     * @pre Il parametro piano è compreso tra -5 e 30.
+     * @post Il piano dell'aula viene aggiornato al valore specificato.
      */
     public void setPiano(int piano) {
         this.piano = piano;
@@ -122,6 +161,9 @@ public class Aula implements Comparable<Aula>, Serializable{
     /**
      * @brief Imposta una nuova capienza per l'aula.
      * @param capienza  La nuova capienza per l'aula.
+     * 
+     * @pre Il parametro capienza è compreso tra 1 e 1000.
+     * @post La capienza dell'aula viene aggiornata al valore specificato.
      */
     public void setCapienza(int capienza) {
         this.capienza = capienza;
@@ -129,10 +171,13 @@ public class Aula implements Comparable<Aula>, Serializable{
     
     
     /**
-     * @bried Confronta de aule in base al codice in ordine lessicografico crescente (case-insensitive).
+     * @brief Confronta due aule in base al codice in ordine lessicografico crescente (case-insensitive).
      * 
-     * @param a  L'aula da confrontare con l'istanz corrente.
-     * @return Un valore negatico, zero o positivo se questa aula Ã¨ minore, uguale o maggiore di {@code a}.
+     * @param a  L'aula da confrontare con l'istanza corrente.
+     * @return Un valore negativo, zero o positivo se questa aula è minore, uguale o maggiore di {@code a}.
+     * 
+     * @pre L'aula a passata come parametro non è nulla.
+     * @post Restituisce l'esito del confronto lessicografico tra i codici senza modificare gli oggetti.
      */
     @Override
     public int compareTo(Aula a){
@@ -146,6 +191,10 @@ public class Aula implements Comparable<Aula>, Serializable{
      * 
      * @param o   L'oggetto da confrontare.
      * @return {@code true} se gli oggetti rappresentano la stessa aula, {@code false} altrimenti.
+     *
+     * @pre nessuna.
+     * @post Restituisce true se o è un'istanza di aula con lo stesso codice (ignorando le maiuscole),
+     *       false altrimenti.
      */
     @Override
     public boolean equals(Object o){
@@ -155,24 +204,29 @@ public class Aula implements Comparable<Aula>, Serializable{
 
     
     /**
-     * @breif Calcola l'hash code dell'aula basato sul codice in minuscolo.
+     * @brief Calcola l'hash code dell'aula basato sul codice in minuscolo.
      * @return Il valore di hash.
+     * 
+     * @pre nessuna.
+     * @post Restituisce il codice hash calcolato sul codice dell'aula in minuscolo.
      */
     @Override
     public int hashCode(){
-        // DA FARE: Calcolare hashCode sul codice in minuscolo.
         return Objects.hash(codice != null ? codice.toLowerCase() : null);
     }
     
     
     /**
-     * @breif Restituisce una rappresentazione testuale dell'aula.
+     * @brief Restituisce una rappresentazione testuale dell'aula.
      * @return Stringa formattata con codice e nome dell'aula.
+     * 
+     * @pre nessuna.
+     * @post Restituisce una stringa non nulla contenente codice e nome dell'Aula.
      */
     @Override
     public String toString(){
         // DA FARE: Restituire formato testuale.
-        return codice + "-" + nome;
+        return codice + " - " + nome;
     }
 
 

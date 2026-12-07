@@ -19,11 +19,17 @@ import javafx.scene.control.TextField;
 /**
  * @file VistaDisponibilita.java
  * @class VistaDisponibilita
- * @brief Pannello grafico dell'area "Disponibilit√†" nella schermata principale.
+ * @brief Pannello grafico dell'area "Disponibilit‡" nella schermata principale.
  * 
- * Consenti all'utente di cercare le aule libere in una specifica data, fascia oraria
+ * Consente all'utente di cercare le aule libere in una specifica data, fascia oraria
  * (a passi di 15 minuti) e capienza minima facoltativa, permettendo poi di avviare 
  * direttamente una prenotazione per l'aula selezionata.
+ * 
+ * @invariant I riferimenti al service delle prenotazioni e al form di prenotazione non sono mai nulli.
+ * 
+ * @see it.unisa.uniroom.ui.PrenotazioneForm
+ * @see it.unisa.uniroom.service.PrenotazioneService
+ * @see it.unisa.uniroom.ui.Messaggi
  * 
  * @author Samira Castellano
  * @version 1.0
@@ -39,22 +45,25 @@ public class VistaDisponibilita {
     /** Selettore della data di interesse. */
     private DatePicker sceltaData;
     
-    /** Elenchi a passi di 15 minuti per la selezione dell'ora di inizio e di fine. */ 
+    /** Elenco a passi di 15 minuti per la selezione dell'ora di inizio. */ 
     private ListView<LocalTime> listaInizio;
+    /** Elenco a passi di 15 minuti per la selezione dell'ora di fine. */ 
     private ListView<LocalTime> listaFine;
     
     /** Campo di testo per la capienza minima facoltativa (1-1000). */
     private TextField campoCapienza;
     
-    /** Pulsanti per avviare la ricerca e per prenotare l'aula selezionata. */
+    /** Pulsante per avviare la ricerca delle aule disponibili. */
     private Button bottoneCerca;
+    /** Pulsante per aprire il modulo di prenotazione per l'aula selezionata. */
     private Button bottonePrenota;
     
     /** Tabella delle aule risultate disponibili. */
     private TableView<Aula> tabella;
     
-    /** Etichetta per il conteggio dei risultati e messaggio per elenco avuto. */
+    /** Etichetta che mostra il numero di aule disponibili trovate. */
     private Label etichettaConteggio;
+    /** Messaggio segnaposto visualizzato in caso di elenco vuoto. */
     private Label messaggioVuoto;
     
     /** Nodo radice del layout grafico di questa vista. */
@@ -62,22 +71,30 @@ public class VistaDisponibilita {
     
     
     /**
-     * @breif Costruisce la vista Disponibilit√† e inizializza i selettori orari e la tabella.
+     * @brief Costruisce la VistaDisponibilita e inizializza i selettori orari e la tabella.
      * 
      * @param service  Il service delle prenotazioni.
-     * @param form     Il form di protezione da aprire al click su "Prenota".
+     * @param form     Il form di prenotazione da aprire al click su "Prenota".
+     * 
+     * @pre I parametri service e form non sono nulli.
+     * @post L'istanza di VistaDisponibilita viene creata con i selettori orari a passi di 15 minuti 
+     *       e la tabella inizializzati.
      */
     public VistaDisponibilita(PrenotazioneService service, PrenotazioneForm form) {
         this.service = service;
         this.form = form;
-        // DA FARE: Inizializzare il layout, DatePicker, istView orari (passi 15 min), tabella e listener.
+        // DA FARE: Inizializzare il layout, DatePicker, ListView orari (passi 15 min), tabella e listener.
     }
     
     
     /**
-     * @breif Restituisce il nodo grafico radice dell'area Disponibilit√†.
+     * @brief Restituisce il nodo grafico radice dell'area Disponibilit‡.
      * 
      * @return Il contenitore {@link Parent} della vista.
+     * 
+     * @pre nessuna.
+     * @post Restituisce il nodo radice della VistaDisponibilita.
+     * 
      */
     public Parent getNodo(){
         return nodoRadice;
@@ -85,21 +102,19 @@ public class VistaDisponibilita {
     
     
     /**
-     * @breif Esegui la ricerca delle aule disponibili integrando {@link PrenotazioneService}.
+     * @brief Esegue la ricerca delle aule disponibili integrando {@link PrenotazioneService}.
      */
-    public void gestisciRicerca(){
+    private void gestisciRicerca(){
         // DA FARE: Leggere data, inizio, fine e capienza; Chiamare service.cercaAuleDisponibili(); Gestire ValidazioneException e aggiornare tabella.
     }
     
     
     /**
-     * @breif Apre {@link PrenotazioneForm} Precompilato con l'aula selezionata, la data e gli orari cercati.
+     * @brief Apre {@link PrenotazioneForm} precompilato con l'aula selezionata, la data e gli orari cercati.
      */
-    public void gestisciPrenota(){
+    private void gestisciPrenota(){
         // DA FARE: Recuperare aula selezionata e parametri di ricerca, chiamare form.mostraInserimento(stage, aula, data, inizio, fine).
     }
-    
-    
     
       
 }
