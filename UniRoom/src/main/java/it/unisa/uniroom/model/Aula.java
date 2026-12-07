@@ -17,11 +17,8 @@ import java.util.Objects;
  * edificio, piano, capienza) senza logica di validazione. Implementa {@link Comparable}
  * per l'ordinamento crescente per codice e {@link Serializable} per la persistenza su file.
  * 
- * @invariant codice != null && !codice.isBlank()
- * @invariant nome != null && !nome.isBlank()
- * @invariant edificio != null && !edificio.isBlank()
- * @invariant piano >= -5 && piano <= 30
- * @invariant  capienza >= 1 && capienza <= 1000
+ * @invariant Il codice, il nome e l'edificio non sono nulli né vuoti; il piano è compreso 
+ *            tra - 5 e 30; la capienza è compresa tra 1 e 1000.
  * 
  * @see it.unisa.uniroom.model.Archivio
  * @see it.unisa.uniroom.service.AulaService
@@ -181,8 +178,8 @@ public class Aula implements Comparable<Aula>, Serializable{
      */
     @Override
     public int compareTo(Aula a){
-        // DA FARE: Implementare il confronto basato sul codice.
-        return 0;
+        Objects.requireNonNull(a, "L'aula da confrontare non può essere null");
+        return this.codice.compareToIgnoreCase(a.getCodice());
     }
     
     
@@ -198,8 +195,13 @@ public class Aula implements Comparable<Aula>, Serializable{
      */
     @Override
     public boolean equals(Object o){
-        // DA FARE: Implementare equals sul codice (case-insensitive).
-        return false;
+        if(this == o)   return true;
+        if(!(o instanceof Aula))    return false;
+        
+        Aula other = (Aula) o;
+        if(this.codice == null)     return other.codice == null;
+        
+        return this.codice.equalsIgnoreCase(other.codice);
     }
 
     
