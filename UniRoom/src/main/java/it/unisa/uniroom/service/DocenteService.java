@@ -9,6 +9,7 @@ import it.unisa.uniroom.model.Archivio;
 import it.unisa.uniroom.model.Docente;
 import it.unisa.uniroom.persistence.ArchivioRepository;
 import java.text.Collator;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -129,7 +130,18 @@ public class DocenteService {
      */
     public Docente inserisciDocente(String email, String nome, String cognome) throws ValidazioneException, ElementoDuplicatoException, PersistenzaException{
 
-        throw new UnsupportedOperationException("Da implementare");
+        Validatore.validaDocente(email,nome,cognome);
+        
+        email = Validatore.normalizza(email);
+        nome = Validatore.normalizza(nome);
+        cognome = Validatore.normalizza(cognome);
+        
+        if (trovaDocente(email) != null) throw new ElementoDuplicatoException(email);
+        
+        Docente d = new Docente(email,nome,cognome);
+        archivio.aggiungiDocente(d);
+        repository.salva(archivio);
+        return d;
 
     }
 
@@ -161,7 +173,18 @@ public class DocenteService {
      */
     public Docente modificaDocente(String email, String nome, String cognome) throws ValidazioneException, ElementoNonTrovatoException, PersistenzaException{
 
-        throw new UnsupportedOperationException("Da implementare");
+        nome = Validatore.validaTesto(nome, "nome", Validatore.MAX_NOME);
+        cognome = Validatore.validaTesto(cognome, "cognome", Validatore.MAX_NOME);
+        
+        Docente d = trovaDocente(email);
+        
+        if(email == null || d == null) throw new ElementoNonTrovatoException(email);
+        
+        d.setNome(nome);
+        d.setCognome(cognome);
+        
+        repository.salva(archivio);
+        return d;
 
     }
 
@@ -190,8 +213,17 @@ public class DocenteService {
      */
     public void cancellaDocente(String email) throws ElementoNonTrovatoException, VincoloIntegritaException, PersistenzaException{
 
-        throw new UnsupportedOperationException("Da implementare");
-
+        Docente d;
+        d = trovaDocente(email);
+        
+        if(d == null) throw new ElementoNonTrovatoException(email);
+        
+        int numero = archivio.contaPrenotazioniDocente(email.trim());
+        if(numero > 0) throw new VincoloIntegritaException(email,numero);
+        
+        archivio.rimuoviDocente(email.trim());
+        repository.salva(archivio);
+        
     }
 
     /**
@@ -210,8 +242,9 @@ public class DocenteService {
      */
     public int contaPrenotazioniCollegate(String email) throws ElementoNonTrovatoException{
 
-        throw new UnsupportedOperationException("Da implementare");
-
+        if (trovaDocente(email) == null) throw new ElementoNonTrovatoException(email);
+        return archivio.contaPrenotazioniDocente(email.trim());
+        
     }
 
     /**
@@ -228,7 +261,8 @@ public class DocenteService {
      */
     public Docente trovaDocente(String email){
 
-        throw new UnsupportedOperationException("Da implementare");
+        if(email == null || email.trim().isEmpty()) return null;
+        else return archivio.trovaDocente(email.trim());
 
     }
 
@@ -246,8 +280,9 @@ public class DocenteService {
      */
     public List<Docente> elencaDocenti(){
 
-        throw new UnsupportedOperationException("Da implementare");
-
+        List<Docente> doc = archivio.getDocenti();
+        doc.sort(ORDINE_DOCENTI);
+        return doc;
     }
 
     /**
@@ -270,9 +305,30 @@ public class DocenteService {
      *       elencaDocenti().
      * @post L'archivio non viene modificato.
      */
-    public List<Docente> cercaDocenti(String cognome, String email){
+        public List<Docente> cercaDocenti(String cognome, String email){
 
-        throw new UnsupportedOperationException("Da implementare");
+        cognome = Validatore.normalizza(cognome);
+        email = Validatore.normalizza(email);
+
+        boolean senzaCognome = (cognome == null || cognome.isEmpty());
+        boolean senzaEmail = (email == null || email.isEmpty());
+
+        if (senzaCognome && senzaEmail) return elencaDocenti();
+
+        if (!senzaCognome) cognome = cognome.toLowerCase(Locale.ROOT);
+
+        List<Docente> doc = new ArrayList<>();
+
+        for (Docente d : archivio.getDocenti()){
+
+            boolean okCognome = senzaCognome || d.getCognome().toLowerCase(Locale.ROOT).contains(cognome);
+            boolean okEmail = senzaEmail || d.getEmail().equalsIgnoreCase(email);
+
+            if (okCognome && okEmail) doc.add(d);
+        }
+
+        doc.sort(ORDINE_DOCENTI);
+        return doc;
 
     }
 
