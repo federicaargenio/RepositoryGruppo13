@@ -1,22 +1,23 @@
 package it.unisa.uniroom.exception;
 /**
- * @brief Segnala un tentativo di inserimento con chiave gi√† presente nell'archivio.
- *
- * Viene sollevata quando il codice dell'aula o l'e-mail istituzionale del docente
- * esistono gi√† nell'archivio.
+ * @brief Segnala il tentativo di inserimento di un elemento duplicato, ossia 
+ * con chiave(codice o email) gi‡ presente nell'archivio
+ * Viene sollevata quando gli attributi immutabili degli oggetti Aula, ossia il suo codice, e Docente,
+ * ossia la sua email istituzionale esistono gi‡ nell'archivio 
+ * 
  */
 public class ElementoDuplicatoException extends UniRoomException {
 
-    private static final long serialVersionUID = 1L;
+    
 
     private final String chiave;
 
     /**
      * @brief Costruisce l'eccezione memorizzando la chiave duplicata.
      *
-     * @param chiave codice dell'aula o e-mail del docente gi√† presente nell'archivio.
+     * @param chiave codice dell'aula o e-mail del docente gi‡† presente nell'archivio.
      * @pre Nessuna precondizione.
-     * @post √à creata un'istanza di {@code ElementoDuplicatoException} con la chiave indicata.
+     * @post Viene creata un'istanza di {@code ElementoDuplicatoException} con la chiave indicata.
      */
     public ElementoDuplicatoException(String chiave) {
         super(chiave);
@@ -26,7 +27,7 @@ public class ElementoDuplicatoException extends UniRoomException {
     /**
      * @brief Restituisce la chiave duplicata che ha causato l'errore.
      *
-     * @return codice dell'aula o e-mail del docente gi√† presente.
+     * @return codice dell'aula o e-mail del docente gi‡† presente.
      * @pre Nessuna precondizione.
      * @post Lo stato non cambia ({@code query}).
      */
