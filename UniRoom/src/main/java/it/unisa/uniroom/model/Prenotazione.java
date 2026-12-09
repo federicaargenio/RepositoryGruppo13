@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * @brief Rappresenta una singola prenotazione d'aula o un'occorrenza di una serie settimanale.
@@ -35,13 +36,13 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @param id identificativo univoco della prenotazione, generato dall'archivio.
      * @param codiceAula codice identificativo dell'aula prenotata.
      * @param emailDocente e-mail istituzionale del docente responsabile.
-     * @param tipoAttivita tipo di attività associato alla prenotazione.
+     * @param tipoAttivita tipo di attivita'� associato alla prenotazione.
      * @param denominazione nome del corso o dell'evento.
      * @param data giorno della prenotazione.
      * @param oraInizio ora di inizio della prenotazione (intervallo semiaperto {@code [oraInizio, oraFine)}).
      * @param oraFine ora di fine della prenotazione.
      * @pre Tutti i parametri sono non {@code null} e validati secondo le regole dell'SRS.
-     * @post È creata un'istanza immutabile di {@code Prenotazione} singola.
+     * @post Viene creata un'istanza immutabile di {@code Prenotazione} singola.
      */
     public Prenotazione(String id, String codiceAula, String emailDocente,
             TipoAttivita tipoAttivita, String denominazione,
@@ -63,7 +64,7 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @param idSerie identificativo comune della serie ricorrente, oppure {@code null} se singola.
      * @param dataTermine data di termine originaria della serie, oppure {@code null} se singola.
      * @pre Tutti i parametri obbligatori sono non {@code null} e validati secondo le regole dell'SRS.
-     * @post È creata un'istanza immutabile di {@code Prenotazione}.
+     * @post Viene creata un'istanza immutabile di {@code Prenotazione}.
      */
     public Prenotazione(String id, String codiceAula, String emailDocente,
             TipoAttivita tipoAttivita, String denominazione,
@@ -199,7 +200,7 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @post Lo stato non cambia ({@code query}).
      */
     public LocalDateTime getInizio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return LocalDateTime.of(this.data, this.oraInizio);
     }
 
     /**
@@ -211,7 +212,10 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @post Lo stato non cambia ({@code query}).
      */
     public boolean isFutura(LocalDateTime adesso) {
-        throw new UnsupportedOperationException("Da implementare");
+         if (adesso == null) {
+            return false;
+        }
+        return this.getInizio().isAfter(adesso);
     }
 
     /**
@@ -222,7 +226,7 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      * @post Lo stato non cambia ({@code query}).
      */
     public boolean faParteDiSerie() {
-        throw new UnsupportedOperationException("Da implementare");
+        return this.idSerie != null;
     }
 
     /**
@@ -235,7 +239,17 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      */
     @Override
     public int compareTo(Prenotazione p) {
-        throw new UnsupportedOperationException("Da implementare");
+          int risultato = this.data.compareTo(p.getData());
+        if (risultato != 0) {
+            return risultato;
+        }
+
+        risultato = this.oraInizio.compareTo(p.getOraInizio());
+        if (risultato != 0) {
+            return risultato;
+        }
+
+        return this.codiceAula.compareToIgnoreCase(p.getCodiceAula());
     }
 
     /**
@@ -248,7 +262,18 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        throw new UnsupportedOperationException("Da implementare");
+       if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof Prenotazione)) {
+            return false;
+        }
+
+        Prenotazione altra = (Prenotazione) obj;
+        if (this.id == null) {
+            return altra.id == null;
+        }
+        return this.id.equals(altra.id);
     }
 
     /**
@@ -260,7 +285,10 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Da implementare");
+        if (this.id == null) {
+            return 0;
+        }
+        return this.id.hashCode();
     }
 
     /**
@@ -272,7 +300,20 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable {
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Da implementare");
+         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+        DateTimeFormatter formatoOra = DateTimeFormatter.ofPattern("HH:mm");
+
+        String testo = this.data.format(formatoData) + " "
+                + this.oraInizio.format(formatoOra) + "-" + this.oraFine.format(formatoOra)
+                + " - Aula: " + this.codiceAula
+                + " - Docente: " + this.emailDocente
+                + " - " + this.denominazione + " (" + this.tipoAttivita + ")";
+
+        if (faParteDiSerie() && this.dataTermine != null) {
+            testo = testo + " [Termine serie: " + this.dataTermine.format(formatoData) + "]";
+        }
+
+        return testo;
     }
 
 }

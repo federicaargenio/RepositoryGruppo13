@@ -4,13 +4,13 @@ import java.io.File;
 
 /**
  * @brief Segnala un errore durante il salvataggio o il caricamento dell'archivio su file system.
- *
+ * Utilizza la libreria File per salvare il percorso del file che riporta errore.
  * Conserva il percorso del file coinvolto e la causa originale dell'errore (ad esempio {@code IOException}).
  */
 public class PersistenzaException extends UniRoomException {
 
-    private static final long serialVersionUID = 1L;
-
+    
+    
     private final File percorsoFile;
 
     /**
@@ -19,7 +19,7 @@ public class PersistenzaException extends UniRoomException {
      * @param percorsoFile file dell'archivio interessato dall'operazione fallita.
      * @param causa eccezione originale verificatasi durante l'operazione di I/O o validazione.
      * @pre Nessuna precondizione.
-     * @post È creata un'istanza di {@code PersistenzaException} con percorso e causa memorizzati.
+     * @post Viene creata un'istanza di {@code PersistenzaException} con percorso e causa memorizzati.
      */
     public PersistenzaException(File percorsoFile, Throwable causa) {
         super(percorsoFile != null ? percorsoFile.getPath() : null, causa);
@@ -27,7 +27,7 @@ public class PersistenzaException extends UniRoomException {
     }
 
     /**
-     * @brief Restituisce il percorso del file dell'archivio su cui si è verificato l'errore.
+     * @brief Restituisce il percorso del file dell'archivio su cui si � verificato l'errore.
      *
      * @return oggetto {@link File} relativo al file dell'archivio.
      * @pre Nessuna precondizione.

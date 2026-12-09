@@ -7,6 +7,7 @@ package it.unisa.uniroom.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.TreeMap;
@@ -61,7 +62,10 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public Aula trovaAula(String codice){
-        return null;
+        if(codice == null){
+            return null;
+        }
+        return aule.get(codice.toLowerCase());
     }
     
     /**
@@ -73,7 +77,8 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public List<Aula> getAule() {
-        return null;
+        List<Aula> auleRegistrate = new ArrayList<>(aule.values());
+        return auleRegistrate;
     }
 
     /**
@@ -81,11 +86,15 @@ public class Archivio implements Serializable{
      * 
      * @param a l'oggetto {@link Aula} da aggiungere.
      * 
-     * @pre a != null && l'aula non √® gi√† presente nell'archivio.
+     * @pre a != null && l'aula non Ë gia presente nell'archivio.
      * @post L'aula viene inserita nella mappa delle aule.
      */
     public void aggiungiAula(Aula a) {
-        
+        if(a != null && a.getCodice() != null){
+            if(!aule.containsKey(a.getCodice().toLowerCase())){
+                aule.put(a.getCodice().toLowerCase(), a);
+            }
+        }
     }
 
     /**
@@ -97,7 +106,9 @@ public class Archivio implements Serializable{
      * @post L'aula viene rimossa dall'archivio se presente.
      */
     public void rimuoviAula(String codice) {
-        
+        if(codice != null){
+            aule.remove(codice.toLowerCase());
+        }
     }
 
     /**
@@ -110,7 +121,17 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public int contaPrenotazioniAula(String codice) {
-        return 0;
+        int cont = 0;
+        if(codice == null){
+            return 0;
+        }
+        
+        for (Prenotazione p : prenotazioni.values()){
+            if(p.getCodiceAula() != null && p.getCodiceAula().toLowerCase().equals(codice.toLowerCase())){
+                cont++;
+            }
+        }
+        return cont;
     }
 
     /**
@@ -123,7 +144,10 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public Docente trovaDocente(String email) {
-        return null;
+        if(email == null){
+            return null;
+        }
+        return docenti.get(email.toLowerCase());
     }
 
     /**
@@ -135,7 +159,8 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public List<Docente> getDocenti() {
-        return null;
+        List<Docente> docentiRegistrati = new ArrayList<>(docenti.values());
+        return docentiRegistrati;
     }
 
     /**
@@ -143,11 +168,15 @@ public class Archivio implements Serializable{
      * 
      * @param d l'oggetto {@link Docente} da aggiungere.
      * 
-     * @pre d != null && il docente non √® gi√† presente.
+     * @pre d != null && il docente non Ë gi‡† presente.
      * @post Il docente viene inserito nella mappa dei docenti.
      */
     public void aggiungiDocente(Docente d) {
-        
+        if(d != null && d.getEmail() != null){
+            if(!docenti.containsKey(d.getEmail().toLowerCase())){
+                docenti.put(d.getEmail().toLowerCase(), d);
+            }
+        }
     }
 
     /**
@@ -159,7 +188,9 @@ public class Archivio implements Serializable{
      * @post Il docente viene rimosso dall'archivio se presente.
      */
     public void rimuoviDocente(String email) {
-        
+        if (email != null){
+            docenti.remove(email.toLowerCase());
+        }
     }
 
     /**
@@ -172,8 +203,17 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public int contaPrenotazioniDocente(String email) {
-        return 0;
-    }
+        int cont = 0;
+        if(email == null){
+            return 0;
+        }
+        
+        for (Prenotazione p : prenotazioni.values()){
+            if(p.getEmailDocente() != null && p.getEmailDocente().toLowerCase().equals(email.toLowerCase())){
+                cont++;
+            }
+        }
+        return cont;    }
 
     /**
      * @brief Ricerca una prenotazione tramite il suo identificativo univoco.
@@ -185,7 +225,10 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public Prenotazione trovaPrenotazione(String id) {
-        return null;
+        if(id == null){
+            return null;
+        }
+        return prenotazioni.get(id);
     }
 
     /**
@@ -197,7 +240,8 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public List<Prenotazione> getPrenotazioni() {
-        return null;
+        List<Prenotazione> prenotazioniRegistrate = new ArrayList<>(prenotazioni.values());
+        return prenotazioniRegistrate;
     }
 
     /**
@@ -210,7 +254,19 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public List<Prenotazione> getPrenotazioniInData(LocalDate data) {
-        return null;
+        List<Prenotazione> prenotazioniFiltrate = new ArrayList<>();
+
+        if(data == null){
+            return null;
+        }
+        
+        for(Prenotazione p : prenotazioni.values()){
+            if(data.equals(p.getData())){
+                prenotazioniFiltrate.add(p);
+            }
+        }
+        
+        return prenotazioniFiltrate;
     }
 
     /**
@@ -223,7 +279,19 @@ public class Archivio implements Serializable{
      * @post Lo stato dell'archivio non cambia.
      */
     public List<Prenotazione> getPrenotazioniSerie(String idSerie) {
-        return null;
+        List<Prenotazione> prenotazioniSerieFiltrate = new ArrayList<>();
+        
+        if(idSerie == null){
+            return null;
+        }
+        
+        for(Prenotazione p : prenotazioni.values()){
+            if(idSerie.equals(p.getIdSerie())){
+                prenotazioniSerieFiltrate.add(p);
+            }
+        }
+        
+        return prenotazioniSerieFiltrate;
     }
 
     /**
@@ -235,7 +303,13 @@ public class Archivio implements Serializable{
      * @post Le prenotazioni vengono inserite nell'archivio.
      */
     public void aggiungiPrenotazioni(List<Prenotazione> nuove) {
-        
+        if(nuove != null){
+            for(Prenotazione p : nuove){
+                if(p != null && p.getId() != null){
+                    prenotazioni.put(p.getId(), p);
+                }
+            }
+        }
     }
 
     /**
@@ -247,7 +321,9 @@ public class Archivio implements Serializable{
      * @post La prenotazione viene rimossa dall'archivio se presente.
      */
     public void rimuoviPrenotazione(String id) {
-        
+        if(id != null){
+            prenotazioni.remove(id);
+        }
     }
 
     /**
@@ -259,7 +335,8 @@ public class Archivio implements Serializable{
      * @post Il contatore interno viene incrementato.
      */
     public String generaIdPrenotazione() {
-        return null;
+        ultimoId++;
+        return "P" + ultimoId;
     }
 
     /**
@@ -271,7 +348,8 @@ public class Archivio implements Serializable{
      * @post Il contatore interno viene incrementato.
      */
     public String generaIdSerie() {
-        return null;
+        ultimoId++;
+        return "S" + ultimoId; 
     } 
     
 }

@@ -1,6 +1,10 @@
 package it.unisa.uniroom.ui;
 
+import java.util.Optional;
 import javafx.scene.control.Alert;
+import static javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.control.ButtonType;
+import javafx.stage.Modality;
 
 /**
  * @brief Finestra modale che chiede all'utente di confermare una cancellazione.
@@ -34,14 +38,47 @@ public class ConfermaDialog {
 
     /** @brief Finestra di dialogo JavaFX di tipo conferma. */
     private Alert finestra;
+    
+    /** @brief Pulsante di Conferma : autorizza la cancellazione. */
+    private ButtonType bottoneConferma;
+    
+    /** @brief Pulsante di Annulla : anche Esc e la chiusura della finestra valgono come annullamento. */
+    private ButtonType bottoneAnnulla;
 
     /**
      * @brief Crea la finestra di conferma, senza mostrarla.
      *
      * @pre Il toolkit JavaFX è avviato.
-     * @post finestra != null, configurata ma non visibile.
+     * @post finestra != null, configurata ma non visibile; bottoneConferma != null && bottoneAnnulla != null.
      */
     public ConfermaDialog(){
+
+        this.finestra = new Alert(Alert.AlertType.CONFIRMATION);
+        this.bottoneConferma = new ButtonType("Conferma", ButtonData.OK_DONE);
+        this.bottoneAnnulla = new ButtonType("Annulla", ButtonData.CANCEL_CLOSE);
+        
+        configuraFinestra();
+        
+    }
+    
+    
+    /**
+     * @brief Imposta l'aspetto e il comportamento della finestra, in modo
+     *        coerente con il resto dell'applicazione.
+     *
+     * Sostituisce i pulsanti predefiniti dell'Alert con "Conferma" e "Annulla",
+     * rende la finestra modale rispetto all'applicazione e toglie
+     * l'intestazione predefinita.
+     *
+     * @pre finestra, bottoneConferma e bottoneAnnulla sono già stati creati.
+     * @post La finestra offre solo i pulsanti "Conferma" e "Annulla", è
+     *       modale e non è visibile.
+     */
+    private void configuraFinestra(){
+
+        finestra.getButtonTypes().setAll(bottoneConferma, bottoneAnnulla);
+        finestra.initModality(Modality.APPLICATION_MODAL);
+        finestra.setHeaderText(null);
 
     }
 
@@ -61,7 +98,10 @@ public class ConfermaDialog {
      */
     public boolean mostra(String titolo, String riepilogo){
 
-        throw new UnsupportedOperationException("Da implementare");
+        finestra.setTitle(titolo);
+        finestra.setContentText(riepilogo);
+        Optional<ButtonType> o = finestra.showAndWait();
+        return o.isPresent() && o.get() == bottoneConferma;
 
     }
 

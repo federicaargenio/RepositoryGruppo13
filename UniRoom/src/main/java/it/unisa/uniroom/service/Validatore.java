@@ -2,10 +2,19 @@ package it.unisa.uniroom.service;
 
 import it.unisa.uniroom.exception.ValidazioneException;
 import it.unisa.uniroom.model.Archivio;
+import it.unisa.uniroom.model.Aula;
+import it.unisa.uniroom.model.Docente;
+import it.unisa.uniroom.model.Prenotazione;
 import it.unisa.uniroom.model.TipoAttivita;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * @brief Controlli sui dati di aule, docenti e prenotazioni.
@@ -78,7 +87,7 @@ public final class Validatore {
     public static final LocalTime ORA_MAX = LocalTime.of(23, 45);
 
     /** @brief Formato delle date scritte come testo (gg/mm/aaaa). */
-    public static final String FORMATO_DATA = "dd/MM/yyyy";
+    public static final String FORMATO_DATA = "dd/MM/uuuu";
 
     /**
      * @brief Costruttore privato: la classe contiene solo metodi static.
@@ -96,7 +105,15 @@ public final class Validatore {
      */
     public static String normalizza(String testo){
 
-        throw new UnsupportedOperationException("Da implementare");
+        if (testo== null){
+            
+            return null;
+            
+        } else {
+            
+            return testo.trim();
+            
+        }
 
     }
 
@@ -117,8 +134,18 @@ public final class Validatore {
      */
     public static String validaTesto(String testo, String campo, int maxLunghezza) throws ValidazioneException{
 
-        throw new UnsupportedOperationException("Da implementare");
-
+        String txt = normalizza(testo);
+        
+        if (txt == null || txt.isEmpty()){
+            
+            throw new ValidazioneException(campo, "Campo obbligatorio");
+            
+        } else if (txt.length() > maxLunghezza){
+            
+            throw new ValidazioneException(campo, "Massimo " + maxLunghezza + " caratteri");
+            
+        } else return txt;
+        
     }
 
     /**
@@ -138,7 +165,33 @@ public final class Validatore {
      */
     public static int validaIntero(String testo, String campo, int min, int max) throws ValidazioneException{
 
-        throw new UnsupportedOperationException("Da implementare");
+        String txt = normalizza(testo);
+        
+        if (txt == null || txt.isEmpty()){
+            
+            throw new ValidazioneException(campo, "Campo obbligatorio");
+            
+        } 
+        
+        int t = 0;
+        
+        try{
+            
+            t = Integer.parseInt(txt);
+            
+        } catch (NumberFormatException e) {
+            
+            throw new ValidazioneException(campo, "Deve essere un numero intero");
+            
+        }
+        
+        if(t<min || t>max){
+            
+            throw new ValidazioneException(campo, "Deve essere tra " + min + " e " + max);
+            
+        }
+        
+        return t;
 
     }
 
@@ -160,7 +213,17 @@ public final class Validatore {
      */
     public static String validaCodiceAula(String codice) throws ValidazioneException{
 
-        throw new UnsupportedOperationException("Da implementare");
+        String t = validaTesto(codice,"codice", MAX_CODICE_AULA);
+        
+        for(int i=0; i<t.length(); i++){
+            if(!Character.isDigit(t.charAt(i)) && !Character.isLetter(t.charAt(i)) && t.charAt(i) != '-'){
+                
+                throw new ValidazioneException("codice","Solo lettere, cifre e trattino");
+                
+            }
+        }
+        
+        return t;
 
     }
 
@@ -187,6 +250,16 @@ public final class Validatore {
      */
     public static void validaAula(String codice, String nome, String edificio, String piano, String capienza) throws ValidazioneException{
 
+        validaCodiceAula(codice);
+        
+        validaTesto(nome,"nome",MAX_NOME);
+        
+        validaTesto(edificio,"edificio",MAX_NOME);
+        
+        validaIntero(piano,"piano", PIANO_MIN, PIANO_MAX);
+        
+        validaIntero(capienza,"capienza", CAPIENZA_MIN, CAPIENZA_MAX);
+        
     }
 
     /**
@@ -206,7 +279,17 @@ public final class Validatore {
      */
     public static Integer validaCapienzaMinima(String testo) throws ValidazioneException{
 
-        throw new UnsupportedOperationException("Da implementare");
+        String txt = normalizza(testo);
+        
+        if(txt == null || txt.isEmpty()){
+            
+            return null;
+            
+        } else {
+            
+            return validaIntero(txt,"capienzaMinima",CAPIENZA_MIN,CAPIENZA_MAX);
+            
+        }
 
     }
 
@@ -227,8 +310,14 @@ public final class Validatore {
      */
     public static String validaEmail(String email) throws ValidazioneException{
 
-        throw new UnsupportedOperationException("Da implementare");
+        String txt = validaTesto(email, "email", MAX_EMAIL);
+        
+        int i = txt.indexOf('@');
+        int f = txt.lastIndexOf('@');
+        
+        if(i == -1 || i!=f || i==0 || i == txt.length()-1) throw new ValidazioneException("email", "Formato non valido, atteso nome@dominio");
 
+        else return txt;
     }
 
     /**
@@ -249,6 +338,10 @@ public final class Validatore {
      */
     public static void validaDocente(String email,String nome,String cognome) throws ValidazioneException{
 
+        validaEmail(email);
+        validaTesto(nome, "nome", MAX_NOME);
+        validaTesto(cognome, "cognome", MAX_NOME);
+        
     }
 
     /**
@@ -267,8 +360,26 @@ public final class Validatore {
      */
     public static LocalDate validaData(String testo) throws ValidazioneException{
 
-        throw new UnsupportedOperationException("Da implementare");
+        String txt = normalizza(testo);
+        
+        if(txt==null || txt.isEmpty()) throw new ValidazioneException("data", "Campo obbligatorio");
+        
+        DateTimeFormatter formattatore = DateTimeFormatter.ofPattern(FORMATO_DATA).withResolverStyle(ResolverStyle.STRICT);
+        
+        LocalDate data = null;
+        
+        try{
+            
+            data = LocalDate.parse(txt,formattatore);
+            
+        }catch(DateTimeParseException e){
+            
+            throw new ValidazioneException("data","Data non valida, formato gg/mm/aaaa");
+            
+        }
 
+        return data;
+        
     }
 
     /**
@@ -291,6 +402,22 @@ public final class Validatore {
      */
     public static void validaFascia(LocalTime inizio, LocalTime fine) throws ValidazioneException{
 
+        if(inizio == null) throw new ValidazioneException("oraInizio", "Campo obbligatorio");
+        
+        if(fine == null) throw new ValidazioneException("oraFine", "Campo obbligatorio");
+        
+        if(inizio.isBefore(ORA_MIN) || inizio.isAfter(ORA_MAX)) throw new ValidazioneException("oraInizio", "Inizio non valido");
+        
+        if(fine.isBefore(ORA_MIN) || fine.isAfter(ORA_MAX)) throw new ValidazioneException("oraFine", "Fine non valido");
+        
+        if(inizio.getMinute() % PASSO_MINUTI != 0) throw new ValidazioneException("oraInizio", "Orario inizio non valido");
+        if(inizio.getSecond() != 0 || inizio.getNano() != 0) throw new ValidazioneException("oraInizio", "Orario inizio non valido");
+        
+        if(fine.getMinute() % PASSO_MINUTI != 0) throw new ValidazioneException("oraFine", "Orario fine non valido");
+        if(fine.getSecond() != 0 || fine.getNano() != 0) throw new ValidazioneException("oraFine", "Orario fine non valido");
+        
+        if(!fine.isAfter(inizio)) throw new ValidazioneException("oraFine", "Deve essere successiva all'ora di inizio");
+        
     }
 
     /**
@@ -317,6 +444,17 @@ public final class Validatore {
      */
     public static void validaPrenotazione(TipoAttivita tipo, String denominazione, LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso) throws ValidazioneException{
 
+        if (tipo == null) throw new ValidazioneException("tipoAttivita", "Campo obbligatorio");
+        
+        validaTesto(denominazione,"denominazione", MAX_DENOMINAZIONE);
+        
+        if(data == null) throw new ValidazioneException("data", "Campo obbligatorio");
+        
+        validaFascia(inizio,fine);
+        
+        if(LocalDateTime.of(data, inizio).isBefore(adesso)) throw new ValidazioneException("data", "Non si può prenotare nel passato");
+        
+        
     }
 
     /**
@@ -334,6 +472,9 @@ public final class Validatore {
      */
     public static void validaDataTermine(LocalDate dataInizio, LocalDate dataTermine) throws ValidazioneException{
 
+        if(dataTermine == null) throw new ValidazioneException("dataTermine", "Campo obbligatorio per una serie");
+        else if (dataTermine.isBefore(dataInizio)) throw new ValidazioneException("dataTermine", "Non può essere precedente alla data iniziale");
+        
     }
 
     /**
@@ -349,6 +490,8 @@ public final class Validatore {
      */
     public static void validaNumeroOccorrenze(int numero)throws ValidazioneException{
 
+        if(numero > MAX_OCCORRENZE) throw new ValidazioneException("dataTermine", "Massimo numero di occorrenze: " + MAX_OCCORRENZE);
+        
     }
 
     /**
@@ -371,6 +514,43 @@ public final class Validatore {
      */
     public static void validaArchivio(Archivio archivio) throws ValidazioneException{
 
+        Set<String> codici = new HashSet<>();
+        
+        for(Aula a : archivio.getAule()){
+            
+            validaAula(a.getCodice(),a.getNome(),a.getEdificio(),String.valueOf(a.getPiano()),String.valueOf(a.getCapienza()));
+            
+            if (!codici.add(a.getCodice().toLowerCase(Locale.ROOT))) throw new ValidazioneException("codice", "Codice duplicato: " + a.getCodice());
+            
+        }
+        
+        Set<String> email = new HashSet<>();
+        
+        for(Docente d : archivio.getDocenti()){
+            
+            validaDocente(d.getEmail(),d.getNome(),d.getCognome());
+            
+            if (!email.add(d.getEmail().toLowerCase(Locale.ROOT))) throw new ValidazioneException("email", "Email duplicata: " + d.getEmail());
+            
+        }
+        
+        for(Prenotazione p : archivio.getPrenotazioni()){
+            
+            if(p.getTipoAttivita() == null ) throw new ValidazioneException("tipoAttivita", "Tipo Attività non valida");
+            
+            validaTesto(p.getDenominazione(),"denominazione", MAX_DENOMINAZIONE);
+            
+            if(p.getData() == null) throw new ValidazioneException("data", "Data non valida");
+            
+            validaFascia(p.getOraInizio(),p.getOraFine());
+            
+            if(p.getCodiceAula() == null || !codici.contains(p.getCodiceAula().toLowerCase(Locale.ROOT))) throw new ValidazioneException("aula", "Aula inesistente");
+            
+            if(p.getEmailDocente() == null || !email.contains(p.getEmailDocente().toLowerCase(Locale.ROOT))) throw new ValidazioneException("docente", "Docente inesistente");
+            
+            if(p.getIdSerie() != null) validaDataTermine(p.getData(),p.getDataTermine());
+            
+        }
     }
 
 }
