@@ -24,11 +24,27 @@ import java.util.List;
  * il controllo dei conflitti tramite {@link ControlloSovrapposizioni}, l'aggiornamento
  * dell'{@link Archivio} e il salvataggio tramite {@link ArchivioRepository}.
  * Non importa classi JavaFX.
+ *
+ * @invariant archivio != null && repository != null && controllo != null
+ * @invariant Ogni prenotazione dell'archivio si riferisce a un'aula e a un docente esistenti
+ *            (RF-DAT-03) e non esistono prenotazioni sovrapposte per aula o docente (RF-DAT-04).
+ *
+ * @see Validatore
+ * @see ControlloSovrapposizioni
+ * @see Archivio
+ * @see ArchivioRepository
+ *
+ * @author Giovanni Carillo
  */
 public class PrenotazioneService {
 
+    /** @brief Archivio in memoria condiviso con gli altri service. */
     private final Archivio archivio;
+
+    /** @brief Repository usato per salvare l'archivio dopo ogni modifica. */
     private final ArchivioRepository repository;
+
+    /** @brief Componente usato per verificare i conflitti di aula e di docente. */
     private final ControlloSovrapposizioni controllo;
 
     /**
@@ -66,16 +82,10 @@ public class PrenotazioneService {
         Validatore.validaFascia(inizio, fine);
         Integer minCapienza = Validatore.validaCapienzaMinima(capienzaMinima);
 
-        List<Aula> tutteAule = archivio.getAule();
         List<Aula> disponibili = new ArrayList<>();
-
-        for (Aula a : tutteAule) {
-            if (minCapienza != null && a.getCapienza() < minCapienza) {
-                continue;
-            }
-
-            List<Prenotazione> conflitti = controllo.conflittiAula(a.getCodice(), data, inizio, fine);
-            if (conflitti == null || conflitti.isEmpty()) {
+        for (Aula a : archivio.getAule()) {
+            boolean capienzaOk = (minCapienza == null) || (a.getCapienza() >= minCapienza);
+            if (capienzaOk && controllo.conflittiAula(a.getCodice(), data, inizio, fine).isEmpty()) {
                 disponibili.add(a);
             }
         }
@@ -107,32 +117,11 @@ public class PrenotazioneService {
             TipoAttivita tipo, String denominazione,
             LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso)
             throws ValidazioneException, ElementoNonTrovatoException, SovrapposizioneException, PersistenzaException {
-        String codiceNorm = Validatore.normalizza(codiceAula);
-        if (codiceNorm == null || codiceNorm.isEmpty()) {
-            throw new ValidazioneException("aula", "Campo obbligatorio");
-        }
+        controllaCampiComuni(codiceAula, emailDocente, tipo, denominazione, data, inizio, fine, adesso);
 
-        String emailNorm = Validatore.normalizza(emailDocente);
-        if (emailNorm == null || emailNorm.isEmpty()) {
-            throw new ValidazioneException("docente", "Campo obbligatorio");
-        }
-
-        if (adesso == null) {
-            throw new ValidazioneException("data", "Istante corrente mancante");
-        }
-
-        Validatore.validaPrenotazione(tipo, denominazione, data, inizio, fine, adesso);
+        Aula aula = archivio.trovaAula(Validatore.normalizza(codiceAula));
+        Docente docente = archivio.trovaDocente(Validatore.normalizza(emailDocente));
         String denominazioneNorm = Validatore.normalizza(denominazione);
-
-        Aula aula = archivio.trovaAula(codiceNorm);
-        if (aula == null) {
-            throw new ElementoNonTrovatoException(codiceNorm);
-        }
-
-        Docente docente = archivio.trovaDocente(emailNorm);
-        if (docente == null) {
-            throw new ElementoNonTrovatoException(emailNorm);
-        }
 
         List<Prenotazione> conflittiAula = controllo.conflittiAula(aula.getCodice(), data, inizio, fine);
         List<Prenotazione> conflittiDocente = controllo.conflittiDocente(docente.getEmail(), data, inizio, fine);
@@ -140,9 +129,8 @@ public class PrenotazioneService {
             throw new SovrapposizioneException(conflittiAula, conflittiDocente);
         }
 
-        String id = archivio.generaIdPrenotazione();
-        Prenotazione nuova = new Prenotazione(id, aula.getCodice(), docente.getEmail(),
-                tipo, denominazioneNorm, data, inizio, fine);
+        Prenotazione nuova = new Prenotazione(archivio.generaIdPrenotazione(),
+                aula.getCodice(), docente.getEmail(), tipo, denominazioneNorm, data, inizio, fine);
 
         List<Prenotazione> nuove = new ArrayList<>();
         nuove.add(nuova);
@@ -180,35 +168,14 @@ public class PrenotazioneService {
             LocalDate data, LocalTime inizio, LocalTime fine,
             LocalDate dataTermine, LocalDateTime adesso)
             throws ValidazioneException, ElementoNonTrovatoException, SovrapposizioneException, PersistenzaException {
-        String codiceNorm = Validatore.normalizza(codiceAula);
-        if (codiceNorm == null || codiceNorm.isEmpty()) {
-            throw new ValidazioneException("aula", "Campo obbligatorio");
-        }
-
-        String emailNorm = Validatore.normalizza(emailDocente);
-        if (emailNorm == null || emailNorm.isEmpty()) {
-            throw new ValidazioneException("docente", "Campo obbligatorio");
-        }
-
-        if (adesso == null) {
-            throw new ValidazioneException("data", "Istante corrente mancante");
-        }
-
-        Validatore.validaPrenotazione(tipo, denominazione, data, inizio, fine, adesso);
+        controllaCampiComuni(codiceAula, emailDocente, tipo, denominazione, data, inizio, fine, adesso);
         Validatore.validaDataTermine(data, dataTermine);
 
         List<LocalDate> date = calcolaDate(data, dataTermine);
         Validatore.validaNumeroOccorrenze(date.size());
 
-        Aula aula = archivio.trovaAula(codiceNorm);
-        if (aula == null) {
-            throw new ElementoNonTrovatoException(codiceNorm);
-        }
-
-        Docente docente = archivio.trovaDocente(emailNorm);
-        if (docente == null) {
-            throw new ElementoNonTrovatoException(emailNorm);
-        }
+        Aula aula = archivio.trovaAula(Validatore.normalizza(codiceAula));
+        Docente docente = archivio.trovaDocente(Validatore.normalizza(emailDocente));
 
         List<Prenotazione> conflittiAula = new ArrayList<>();
         List<Prenotazione> conflittiDocente = new ArrayList<>();
@@ -225,9 +192,9 @@ public class PrenotazioneService {
         List<Prenotazione> occorrenze = new ArrayList<>();
 
         for (LocalDate giorno : date) {
-            String id = archivio.generaIdPrenotazione();
-            Prenotazione p = new Prenotazione(id, aula.getCodice(), docente.getEmail(),
-                    tipo, denominazioneNorm, giorno, inizio, fine, idSerie, dataTermine);
+            Prenotazione p = new Prenotazione(archivio.generaIdPrenotazione(),
+                    aula.getCodice(), docente.getEmail(), tipo, denominazioneNorm,
+                    giorno, inizio, fine, idSerie, dataTermine);
             occorrenze.add(p);
         }
 
@@ -248,19 +215,18 @@ public class PrenotazioneService {
      * @post L'archivio non viene modificato ({@code query}).
      */
     public List<Prenotazione> elencaPrenotazioni(String codiceAula, String emailDocente) {
-        String filtroAula = Validatore.normalizza(codiceAula);
-        String filtroDocente = Validatore.normalizza(emailDocente);
+        codiceAula = Validatore.normalizza(codiceAula);
+        emailDocente = Validatore.normalizza(emailDocente);
 
-        List<Prenotazione> tutte = archivio.getPrenotazioni();
+        boolean senzaAula = (codiceAula == null || codiceAula.isEmpty());
+        boolean senzaDocente = (emailDocente == null || emailDocente.isEmpty());
+
         List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            boolean okAula = senzaAula || p.getCodiceAula().equalsIgnoreCase(codiceAula);
+            boolean okDocente = senzaDocente || p.getEmailDocente().equalsIgnoreCase(emailDocente);
 
-        for (Prenotazione p : tutte) {
-            boolean aulaOk = (filtroAula == null || filtroAula.isEmpty())
-                    || p.getCodiceAula().equalsIgnoreCase(filtroAula);
-            boolean docenteOk = (filtroDocente == null || filtroDocente.isEmpty())
-                    || p.getEmailDocente().equalsIgnoreCase(filtroDocente);
-
-            if (aulaOk && docenteOk) {
+            if (okAula && okDocente) {
                 risultati.add(p);
             }
         }
@@ -280,12 +246,12 @@ public class PrenotazioneService {
      */
     public void cancellaPrenotazione(String id)
             throws ElementoNonTrovatoException, PersistenzaException {
-        String idNorm = Validatore.normalizza(id);
-        if (idNorm == null || idNorm.isEmpty() || archivio.trovaPrenotazione(idNorm) == null) {
+        id = Validatore.normalizza(id);
+        if (id == null || id.isEmpty() || archivio.trovaPrenotazione(id) == null) {
             throw new ElementoNonTrovatoException(id);
         }
 
-        archivio.rimuoviPrenotazione(idNorm);
+        archivio.rimuoviPrenotazione(id);
         repository.salva(archivio);
     }
 
@@ -301,8 +267,8 @@ public class PrenotazioneService {
      */
     public List<Prenotazione> occorrenzeFuture(String id, LocalDateTime adesso)
             throws ElementoNonTrovatoException {
-        String idNorm = Validatore.normalizza(id);
-        Prenotazione p = archivio.trovaPrenotazione(idNorm);
+        id = Validatore.normalizza(id);
+        Prenotazione p = archivio.trovaPrenotazione(id);
         if (p == null) {
             throw new ElementoNonTrovatoException(id);
         }
@@ -312,12 +278,9 @@ public class PrenotazioneService {
             return future;
         }
 
-        List<Prenotazione> serie = archivio.getPrenotazioniSerie(p.getIdSerie());
-        if (serie != null) {
-            for (Prenotazione occ : serie) {
-                if (occ.isFutura(adesso)) {
-                    future.add(occ);
-                }
+        for (Prenotazione occ : archivio.getPrenotazioniSerie(p.getIdSerie())) {
+            if (occ.isFutura(adesso)) {
+                future.add(occ);
             }
         }
 
@@ -349,6 +312,38 @@ public class PrenotazioneService {
 
         repository.salva(archivio);
         return future.size();
+    }
+
+    /**
+     * @brief Controlla i campi obbligatori comuni a prenotazione singola e serie ricorrente,
+     *        inclusa l'esistenza dell'aula e del docente nell'archivio.
+     */
+    private void controllaCampiComuni(String codiceAula, String emailDocente,
+            TipoAttivita tipo, String denominazione,
+            LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso)
+            throws ValidazioneException, ElementoNonTrovatoException {
+        codiceAula = Validatore.normalizza(codiceAula);
+        if (codiceAula == null || codiceAula.isEmpty()) {
+            throw new ValidazioneException("aula", "Campo obbligatorio");
+        }
+
+        emailDocente = Validatore.normalizza(emailDocente);
+        if (emailDocente == null || emailDocente.isEmpty()) {
+            throw new ValidazioneException("docente", "Campo obbligatorio");
+        }
+
+        if (adesso == null) {
+            throw new ValidazioneException("data", "Istante corrente mancante");
+        }
+
+        Validatore.validaPrenotazione(tipo, denominazione, data, inizio, fine, adesso);
+
+        if (archivio.trovaAula(codiceAula) == null) {
+            throw new ElementoNonTrovatoException(codiceAula);
+        }
+        if (archivio.trovaDocente(emailDocente) == null) {
+            throw new ElementoNonTrovatoException(emailDocente);
+        }
     }
 
     /**
