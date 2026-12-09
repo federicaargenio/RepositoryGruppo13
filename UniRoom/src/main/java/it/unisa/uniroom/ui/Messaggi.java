@@ -5,8 +5,16 @@
  */
 package it.unisa.uniroom.ui;
 
+import it.unisa.uniroom.exception.ElementoDuplicatoException;
+import it.unisa.uniroom.exception.ElementoNonTrovatoException;
+import it.unisa.uniroom.exception.PersistenzaException;
+import it.unisa.uniroom.exception.SovrapposizioneException;
 import it.unisa.uniroom.exception.UniRoomException;
+import it.unisa.uniroom.exception.ValidazioneException;
+import it.unisa.uniroom.exception.VincoloIntegritaException;
 import it.unisa.uniroom.model.TipoAttivita;
+import static it.unisa.uniroom.model.TipoAttivita.*;
+import javafx.scene.control.Alert;
 
 /**
  * @file Messaggi.java
@@ -61,7 +69,41 @@ public class Messaggi {
      * @post Lo stato del sistema non cambia.
      */
     public static String testoErrore(UniRoomException e){
-        return "";
+        if(e == null){
+            return "Errore non specificato. Riprovare l'operazione.";
+        }
+        if(e instanceof ValidazioneException){
+            ValidazioneException ve = (ValidazioneException) e;
+            return "Valore non valido per il campo '" + ve.getCampo() +"' ("+ ve.getRegola() + "). Correggere il campo e riprovare.";
+        }
+        if(e instanceof ElementoDuplicatoException){
+            ElementoDuplicatoException ede = (ElementoDuplicatoException) e;
+            return "Esiste già un elemento con identificativo '" + ede.getChiave() +"'. Inserire un identificativo diverso.";
+        }
+        if(e instanceof ElementoNonTrovatoException){
+            ElementoNonTrovatoException ente = (ElementoNonTrovatoException) e;
+            return "Elemento con chiave '" + ente.getChiave() + "' non trovato. Verificare la selezione ed aggiornare l'elenco.";
+        }
+        if(e instanceof SovrapposizioneException){
+            return ERR_SOVRAPPOSIZIONE;
+        }
+        if(e instanceof VincoloIntegritaException){
+            VincoloIntegritaException vie = (VincoloIntegritaException) e;
+            if(vie.getNumeroPrenotazioni()> 1){
+                return "Impossibile eliminare l'elemento: ci sono " + vie.getNumeroPrenotazioni() + " prenotazioni collegate. Rimuovere prima le prenotazioni associate.";
+            }
+            else {
+                return "Impossibile eliminare l'elemento: c'è " + vie.getNumeroPrenotazioni() + " prenotazione collegata. Rimuovere prima la prenotazione associata.";
+            }
+        }
+        if(e instanceof PersistenzaException){
+            PersistenzaException pe = (PersistenzaException) e;
+            String percorso = (pe.getPercorsoFile() != null) ? pe.getPercorsoFile().toString() : "file dell'archivio";
+            return "Errore durante l'accesso al file '" + percorso + "'. Verificare i permessi e lo spazio su disco.";
+        }
+        
+        String dettaglio = (e.getMessage() != null && !e.getMessage().isEmpty()) ? e.getMessage() : "Errore durante l'operazione.";
+        return dettaglio + " Riprovare l'operazione.";
     }
     
     /**
@@ -74,7 +116,25 @@ public class Messaggi {
      * @post Lo stato del sistema non cambia.
      */
     public static String etichetta (TipoAttivita tipo){
-        return "";
+        if(tipo == null){
+            return "";
+        }
+        switch (tipo){
+            case LEZIONE:
+                return "Lezione";
+            case ESAME:
+                return "Esame";
+            case LAUREA:
+                return "Seduta di laurea";
+            case SEMINARIO:
+                return "Seminario";
+            case RIUNIONE:
+                return "Riunione";
+            case ALTRO:
+                return "Altro";
+            default:
+                return tipo.name();
+        }
     }
     
     /**
@@ -87,7 +147,11 @@ public class Messaggi {
      * @post Viene mostrato un avviso di successo all'utente.
      */
     public static void mostraSuccesso (String titolo, String messaggioTestuale){
-        
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggioTestuale);
+        alert.showAndWait();
     }
     
     /**
@@ -100,6 +164,10 @@ public class Messaggi {
      * @post Viene mostrato un avviso di errore all'utente.
      */
     public static void mostraErrore (String titolo, String messaggioTestuale){
-    
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggioTestuale);
+        alert.showAndWait();
     }
 }

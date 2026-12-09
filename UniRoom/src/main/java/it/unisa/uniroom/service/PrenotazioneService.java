@@ -6,12 +6,15 @@ import it.unisa.uniroom.exception.SovrapposizioneException;
 import it.unisa.uniroom.exception.ValidazioneException;
 import it.unisa.uniroom.model.Archivio;
 import it.unisa.uniroom.model.Aula;
+import it.unisa.uniroom.model.Docente;
 import it.unisa.uniroom.model.Prenotazione;
 import it.unisa.uniroom.model.TipoAttivita;
 import it.unisa.uniroom.persistence.ArchivioRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -21,11 +24,27 @@ import java.util.List;
  * il controllo dei conflitti tramite {@link ControlloSovrapposizioni}, l'aggiornamento
  * dell'{@link Archivio} e il salvataggio tramite {@link ArchivioRepository}.
  * Non importa classi JavaFX.
+ *
+ * @invariant archivio != null && repository != null && controllo != null
+ * @invariant Ogni prenotazione dell'archivio si riferisce a un'aula e a un docente esistenti
+ *            (RF-DAT-03) e non esistono prenotazioni sovrapposte per aula o docente (RF-DAT-04).
+ *
+ * @see Validatore
+ * @see ControlloSovrapposizioni
+ * @see Archivio
+ * @see ArchivioRepository
+ *
+ * @author Giovanni Carillo
  */
 public class PrenotazioneService {
 
+    /** @brief Archivio in memoria condiviso con gli altri service. */
     private final Archivio archivio;
+
+    /** @brief Repository usato per salvare l'archivio dopo ogni modifica. */
     private final ArchivioRepository repository;
+
+    /** @brief Componente usato per verificare i conflitti di aula e di docente. */
     private final ControlloSovrapposizioni controllo;
 
     /**
@@ -57,7 +76,22 @@ public class PrenotazioneService {
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine, String capienzaMinima)
             throws ValidazioneException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (data == null) {
+            throw new ValidazioneException("data", "Campo obbligatorio");
+        }
+        Validatore.validaFascia(inizio, fine);
+        Integer minCapienza = Validatore.validaCapienzaMinima(capienzaMinima);
+
+        List<Aula> disponibili = new ArrayList<>();
+        for (Aula a : archivio.getAule()) {
+            boolean capienzaOk = (minCapienza == null) || (a.getCapienza() >= minCapienza);
+            if (capienzaOk && controllo.conflittiAula(a.getCodice(), data, inizio, fine).isEmpty()) {
+                disponibili.add(a);
+            }
+        }
+
+        Collections.sort(disponibili);
+        return disponibili;
     }
 
     /**
@@ -83,7 +117,27 @@ public class PrenotazioneService {
             TipoAttivita tipo, String denominazione,
             LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso)
             throws ValidazioneException, ElementoNonTrovatoException, SovrapposizioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        controllaCampiComuni(codiceAula, emailDocente, tipo, denominazione, data, inizio, fine, adesso);
+
+        Aula aula = archivio.trovaAula(Validatore.normalizza(codiceAula));
+        Docente docente = archivio.trovaDocente(Validatore.normalizza(emailDocente));
+        String denominazioneNorm = Validatore.normalizza(denominazione);
+
+        List<Prenotazione> conflittiAula = controllo.conflittiAula(aula.getCodice(), data, inizio, fine);
+        List<Prenotazione> conflittiDocente = controllo.conflittiDocente(docente.getEmail(), data, inizio, fine);
+        if (!conflittiAula.isEmpty() || !conflittiDocente.isEmpty()) {
+            throw new SovrapposizioneException(conflittiAula, conflittiDocente);
+        }
+
+        Prenotazione nuova = new Prenotazione(archivio.generaIdPrenotazione(),
+                aula.getCodice(), docente.getEmail(), tipo, denominazioneNorm, data, inizio, fine);
+
+        List<Prenotazione> nuove = new ArrayList<>();
+        nuove.add(nuova);
+        archivio.aggiungiPrenotazioni(nuove);
+        repository.salva(archivio);
+
+        return nuova;
     }
 
     /**
@@ -114,7 +168,39 @@ public class PrenotazioneService {
             LocalDate data, LocalTime inizio, LocalTime fine,
             LocalDate dataTermine, LocalDateTime adesso)
             throws ValidazioneException, ElementoNonTrovatoException, SovrapposizioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        controllaCampiComuni(codiceAula, emailDocente, tipo, denominazione, data, inizio, fine, adesso);
+        Validatore.validaDataTermine(data, dataTermine);
+
+        List<LocalDate> date = calcolaDate(data, dataTermine);
+        Validatore.validaNumeroOccorrenze(date.size());
+
+        Aula aula = archivio.trovaAula(Validatore.normalizza(codiceAula));
+        Docente docente = archivio.trovaDocente(Validatore.normalizza(emailDocente));
+
+        List<Prenotazione> conflittiAula = new ArrayList<>();
+        List<Prenotazione> conflittiDocente = new ArrayList<>();
+        for (LocalDate giorno : date) {
+            conflittiAula.addAll(controllo.conflittiAula(aula.getCodice(), giorno, inizio, fine));
+            conflittiDocente.addAll(controllo.conflittiDocente(docente.getEmail(), giorno, inizio, fine));
+        }
+        if (!conflittiAula.isEmpty() || !conflittiDocente.isEmpty()) {
+            throw new SovrapposizioneException(conflittiAula, conflittiDocente);
+        }
+
+        String denominazioneNorm = Validatore.normalizza(denominazione);
+        String idSerie = archivio.generaIdSerie();
+        List<Prenotazione> occorrenze = new ArrayList<>();
+
+        for (LocalDate giorno : date) {
+            Prenotazione p = new Prenotazione(archivio.generaIdPrenotazione(),
+                    aula.getCodice(), docente.getEmail(), tipo, denominazioneNorm,
+                    giorno, inizio, fine, idSerie, dataTermine);
+            occorrenze.add(p);
+        }
+
+        archivio.aggiungiPrenotazioni(occorrenze);
+        repository.salva(archivio);
+        return occorrenze;
     }
 
     /**
@@ -129,7 +215,24 @@ public class PrenotazioneService {
      * @post L'archivio non viene modificato ({@code query}).
      */
     public List<Prenotazione> elencaPrenotazioni(String codiceAula, String emailDocente) {
-        throw new UnsupportedOperationException("Da implementare");
+        codiceAula = Validatore.normalizza(codiceAula);
+        emailDocente = Validatore.normalizza(emailDocente);
+
+        boolean senzaAula = (codiceAula == null || codiceAula.isEmpty());
+        boolean senzaDocente = (emailDocente == null || emailDocente.isEmpty());
+
+        List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            boolean okAula = senzaAula || p.getCodiceAula().equalsIgnoreCase(codiceAula);
+            boolean okDocente = senzaDocente || p.getEmailDocente().equalsIgnoreCase(emailDocente);
+
+            if (okAula && okDocente) {
+                risultati.add(p);
+            }
+        }
+
+        Collections.sort(risultati);
+        return risultati;
     }
 
     /**
@@ -143,7 +246,13 @@ public class PrenotazioneService {
      */
     public void cancellaPrenotazione(String id)
             throws ElementoNonTrovatoException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        id = Validatore.normalizza(id);
+        if (id == null || id.isEmpty() || archivio.trovaPrenotazione(id) == null) {
+            throw new ElementoNonTrovatoException(id);
+        }
+
+        archivio.rimuoviPrenotazione(id);
+        repository.salva(archivio);
     }
 
     /**
@@ -158,7 +267,25 @@ public class PrenotazioneService {
      */
     public List<Prenotazione> occorrenzeFuture(String id, LocalDateTime adesso)
             throws ElementoNonTrovatoException {
-        throw new UnsupportedOperationException("Da implementare");
+        id = Validatore.normalizza(id);
+        Prenotazione p = archivio.trovaPrenotazione(id);
+        if (p == null) {
+            throw new ElementoNonTrovatoException(id);
+        }
+
+        List<Prenotazione> future = new ArrayList<>();
+        if (!p.faParteDiSerie()) {
+            return future;
+        }
+
+        for (Prenotazione occ : archivio.getPrenotazioniSerie(p.getIdSerie())) {
+            if (occ.isFutura(adesso)) {
+                future.add(occ);
+            }
+        }
+
+        Collections.sort(future);
+        return future;
     }
 
     /**
@@ -174,7 +301,67 @@ public class PrenotazioneService {
      */
     public int cancellaOccorrenzeFuture(String id, LocalDateTime adesso)
             throws ElementoNonTrovatoException, PersistenzaException {
-        throw new UnsupportedOperationException("Da implementare");
+        List<Prenotazione> future = occorrenzeFuture(id, adesso);
+        if (future.isEmpty()) {
+            return 0;
+        }
+
+        for (Prenotazione occ : future) {
+            archivio.rimuoviPrenotazione(occ.getId());
+        }
+
+        repository.salva(archivio);
+        return future.size();
+    }
+
+    /**
+     * @brief Controlla i campi obbligatori comuni a prenotazione singola e serie ricorrente,
+     *        inclusa l'esistenza dell'aula e del docente nell'archivio.
+     *   
+     * Questo metodo privato di supporto evita di duplicare gli stessi controlli sia in
+     * {@link #inserisciPrenotazione} sia in {@link #inserisciSerie}, mantenendo bassa la
+     * complessità e contenendo ogni metodo ben al di sotto del limite di 50 righe (NFR-MAN-05).
+     *
+     * @param codiceAula codice dell'aula da verificare.
+     * @param emailDocente e-mail del docente da verificare.
+     * @param tipo tipo di attività.
+     * @param denominazione denominazione dell'attività.
+     * @param data data iniziale della prenotazione.
+     * @param inizio ora di inizio.
+     * @param fine ora di fine.
+     * @param adesso istante corrente di riferimento.
+     * @throws ValidazioneException se un campo obbligatorio manca o non rispetta le regole temporali.
+     * @throws ElementoNonTrovatoException se l'aula o il docente non esistono nell'archivio.
+     * @pre Nessuna precondizione sui parametri (sono validati dal metodo).
+     * @post L'archivio non viene modificato.
+     */
+     
+    private void controllaCampiComuni(String codiceAula, String emailDocente,
+            TipoAttivita tipo, String denominazione,
+            LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso)
+            throws ValidazioneException, ElementoNonTrovatoException {
+        codiceAula = Validatore.normalizza(codiceAula);
+        if (codiceAula == null || codiceAula.isEmpty()) {
+            throw new ValidazioneException("aula", "Campo obbligatorio");
+        }
+
+        emailDocente = Validatore.normalizza(emailDocente);
+        if (emailDocente == null || emailDocente.isEmpty()) {
+            throw new ValidazioneException("docente", "Campo obbligatorio");
+        }
+
+        if (adesso == null) {
+            throw new ValidazioneException("data", "Istante corrente mancante");
+        }
+
+        Validatore.validaPrenotazione(tipo, denominazione, data, inizio, fine, adesso);
+
+        if (archivio.trovaAula(codiceAula) == null) {
+            throw new ElementoNonTrovatoException(codiceAula);
+        }
+        if (archivio.trovaDocente(emailDocente) == null) {
+            throw new ElementoNonTrovatoException(emailDocente);
+        }
     }
 
     /**
@@ -187,7 +374,13 @@ public class PrenotazioneService {
      * @post L'archivio non viene modificato.
      */
     private List<LocalDate> calcolaDate(LocalDate dataInizio, LocalDate dataTermine) {
-        throw new UnsupportedOperationException("Da implementare");
+        List<LocalDate> date = new ArrayList<>();
+        LocalDate corrente = dataInizio;
+        while (!corrente.isAfter(dataTermine)) {
+            date.add(corrente);
+            corrente = corrente.plusDays(7);
+        }
+        return date;
     }
 
 }
