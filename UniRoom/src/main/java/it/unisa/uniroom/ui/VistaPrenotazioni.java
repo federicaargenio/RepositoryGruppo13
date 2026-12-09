@@ -26,6 +26,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+
 /**
  * @brief Area "Prenotazioni" della schermata principale per consultazione, filtraggio e cancellazione.
  *
