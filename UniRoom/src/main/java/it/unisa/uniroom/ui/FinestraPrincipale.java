@@ -5,7 +5,18 @@
  */
 package it.unisa.uniroom.ui;
 
+import it.unisa.uniroom.exception.PersistenzaException;
+import it.unisa.uniroom.model.Archivio;
+import it.unisa.uniroom.persistence.ArchivioRepository;
+import it.unisa.uniroom.persistence.FileArchivioRepository;
+import it.unisa.uniroom.service.AulaService;
+import it.unisa.uniroom.service.ControlloSovrapposizioni;
+import it.unisa.uniroom.service.DocenteService;
+import it.unisa.uniroom.service.PrenotazioneService;
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.scene.Scene;
+import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
 
@@ -56,7 +67,45 @@ public class FinestraPrincipale extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        ArchivioRepository repository = new FileArchivioRepository();
+        
+        try{
+            Archivio archivio = repository.carica();
+            
+            ControlloSovrapposizioni controlloSovrapposizioni = new ControlloSovrapposizioni(archivio);
+            AulaService aulaService = new AulaService(archivio, repository);
+            DocenteService docenteService = new DocenteService(archivio, repository);
+            PrenotazioneService prenotazioneService = new PrenotazioneService(archivio, repository, controlloSovrapposizioni);
+            
+            form = new PrenotazioneForm(prenotazioneService, aulaService, docenteService);
+            vistaAule = new VistaAule(aulaService);
+            vistaDocenti = new VistaDocenti(docenteService);
+            vistaPrenotazioni = new VistaPrenotazioni(prenotazioneService, aulaService, docenteService, form);
+            vistaDisponibilita = new VistaDisponibilita(prenotazioneService, form);
+            
+            schede = new TabPane();
+            Tab tabAule = new Tab ("Aule", vistaAule.getNodo());
+            Tab tabDocenti = new Tab ("Docenti", vistaDocenti.getNodo());
+            Tab tabPrenotazioni = new Tab ("Prenotazioni", vistaPrenotazioni.getNodo());
+            Tab tabDisponibilita = new Tab ("Disponibilità", vistaDisponibilita.getNodo());
+            
+            tabAule.setClosable(false);
+            tabDocenti.setClosable(false);
+            tabPrenotazioni.setClosable(false);
+            tabDisponibilita.setClosable(false);
+            
+            schede.getTabs().addAll(tabAule, tabDocenti, tabPrenotazioni, tabDisponibilita);
+            
+            Scene scene = new Scene(schede, 1000, 700);
+            primaryStage.setTitle("UniRoom - Sistema di Prenotazione Aule");
+            primaryStage.setScene(scene);
+            primaryStage.setMinWidth(800);
+            primaryStage.setMinHeight(600);
+            primaryStage.show();           
+        }catch (PersistenzaException e){
+            Messaggi.mostraErrore("Errore di persistenza", Messaggi.testoErrore(e));
+            Platform.exit();
+        }
     }
     
     /**
@@ -68,7 +117,7 @@ public class FinestraPrincipale extends Application {
      * @post L'applicazione viene lanciata tramite JavaFX.
      */
     public static void main (String[] args){
-        
+        launch(args);
     }
     
 }
