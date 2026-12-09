@@ -168,9 +168,32 @@ public class VistaPrenotazioni {
      * @post La tabella e il conteggio delle prenotazioni visualizzate riflettono i dati aggiornati.
      */
     public void aggiorna() {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula aulaScelta = filtroAula.getValue();
+        Docente docenteScelto = filtroDocente.getValue();
+
+        filtroAula.getItems().clear();
+        filtroAula.getItems().add(null);
+        filtroAula.getItems().addAll(aulaService.elencaAule());
+        if (aulaScelta != null && filtroAula.getItems().contains(aulaScelta)) {
+            filtroAula.setValue(aulaScelta);
+        } else {
+            filtroAula.setValue(null);
+        }
+
+        filtroDocente.getItems().clear();
+        filtroDocente.getItems().add(null);
+        filtroDocente.getItems().addAll(docenteService.elencaDocenti());
+        if (docenteScelto != null && filtroDocente.getItems().contains(docenteScelto)) {
+            filtroDocente.setValue(docenteScelto);
+        } else {
+            filtroDocente.setValue(null);
+        }
+
+        applicaFiltri();
     }
 
+
+    
     /**
      * @brief Applica i filtri selezionati per aula e/o docente aggiornando la tabella dei risultati.
      *
@@ -178,8 +201,18 @@ public class VistaPrenotazioni {
      * @post La tabella mostra le sole prenotazioni che soddisfano i filtri selezionati.
      */
     private void applicaFiltri() {
-        throw new UnsupportedOperationException("Da implementare");
+        Aula aula = filtroAula.getValue();
+        Docente docente = filtroDocente.getValue();
+
+        String codiceAula = (aula != null) ? aula.getCodice() : null;
+        String emailDocente = (docente != null) ? docente.getEmail() : null;
+
+        List<Prenotazione> prenotazioni = prenotazioneService.elencaPrenotazioni(codiceAula, emailDocente);
+        tabella.getItems().setAll(prenotazioni);
+        etichettaConteggio.setText("Prenotazioni: " + prenotazioni.size());
     }
+    
+    
 
     /**
      * @brief Azzera i filtri per aula e docente e ripristina la visualizzazione dell'elenco completo.
@@ -188,7 +221,9 @@ public class VistaPrenotazioni {
      * @post I filtri tornano ai valori predefiniti e la tabella mostra tutte le prenotazioni.
      */
     private void rimuoviFiltri() {
-        throw new UnsupportedOperationException("Da implementare");
+        filtroAula.setValue(null);
+        filtroDocente.setValue(null);
+        applicaFiltri();
     }
 
     /**
@@ -198,7 +233,38 @@ public class VistaPrenotazioni {
      * @post Se confermata dall'utente, la prenotazione viene eliminata e la vista viene aggiornata.
      */
     private void cancellaPrenotazioneSelezionata() {
-        throw new UnsupportedOperationException("Da implementare");
+        Prenotazione selezionata = tabella.getSelectionModel().getSelectedItem();
+        if (selezionata == null) {
+            Messaggi.mostraErrore("Cancella prenotazione", "Seleziona una prenotazione dalla tabella.");
+            return;
+        }
+
+        String riepilogo = "Vuoi cancellare la prenotazione del "
+                + selezionata.getData().format(FORMATO_DATA) + " ("
+                + selezionata.getOraInizio().format(FORMATO_ORA) + " - "
+                + selezionata.getOraFine().format(FORMATO_ORA) + ") in aula "
+                + testoAula(selezionata.getCodiceAula()) + " per \""
+                + selezionata.getDenominazione() + "\"?";
+
+        if (selezionata.faParteDiSerie()) {
+            riepilogo = riepilogo + "\nLe altre occorrenze della serie resteranno invariate.";
+        }
+
+        if (!conferma.mostra("Cancella prenotazione", riepilogo)) {
+            return;
+        }
+
+        try {
+            prenotazioneService.cancellaPrenotazione(selezionata.getId());
+            aggiorna();
+            Messaggi.mostraSuccesso("Cancella prenotazione", Messaggi.SUCC_SALVATAGGIO);
+        } catch (ElementoNonTrovatoException e) {
+            Messaggi.mostraErrore("Cancella prenotazione", Messaggi.testoErrore(e));
+            aggiorna();
+        } catch (PersistenzaException e) {
+            aggiorna();
+            Messaggi.mostraErrore("Errore di salvataggio", Messaggi.testoErrore(e));
+        }
     }
 
     /**
@@ -208,7 +274,43 @@ public class VistaPrenotazioni {
      * @post Se esistono occorrenze future e l'utente conferma, vengono rimosse e la vista viene aggiornata.
      */
     private void cancellaSerieFutura() {
-        throw new UnsupportedOperationException("Da implementare");
+        Prenotazione selezionata = tabella.getSelectionModel().getSelectedItem();
+        if (selezionata == null || !selezionata.faParteDiSerie()) {
+            return;
+        }
+
+        LocalDateTime adesso = LocalDateTime.now();
+        try {
+            List<Prenotazione> future = prenotazioneService.occorrenzeFuture(selezionata.getId(), adesso);
+            if (future.isEmpty()) {
+                Messaggi.mostraErrore("Cancella occorrenze future",
+                        "La serie selezionata non ha occorrenze future da cancellare.");
+                return;
+            }
+
+            String primaData = future.get(0).getData().format(FORMATO_DATA);
+            String ultimaData = future.get(future.size() - 1).getData().format(FORMATO_DATA);
+
+            String riepilogo = "Vuoi cancellare " + future.size()
+                    + " occorrenze future della serie \"" + selezionata.getDenominazione()
+                    + "\" (dal " + primaData + " al " + ultimaData + ")?"
+                    + "\nLe occorrenze passate resteranno nell'archivio.";
+
+            if (!conferma.mostra("Cancella occorrenze future", riepilogo)) {
+                return;
+            }
+
+            prenotazioneService.cancellaOccorrenzeFuture(selezionata.getId(), adesso);
+            aggiorna();
+            Messaggi.mostraSuccesso("Cancella occorrenze future", Messaggi.SUCC_SALVATAGGIO);
+
+        } catch (ElementoNonTrovatoException e) {
+            Messaggi.mostraErrore("Cancella occorrenze future", Messaggi.testoErrore(e));
+            aggiorna();
+        } catch (PersistenzaException e) {
+            aggiorna();
+            Messaggi.mostraErrore("Errore di salvataggio", Messaggi.testoErrore(e));
+        }
     }
 
 

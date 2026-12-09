@@ -317,7 +317,25 @@ public class PrenotazioneService {
     /**
      * @brief Controlla i campi obbligatori comuni a prenotazione singola e serie ricorrente,
      *        inclusa l'esistenza dell'aula e del docente nell'archivio.
+     *   
+     * Questo metodo privato di supporto evita di duplicare gli stessi controlli sia in
+     * {@link #inserisciPrenotazione} sia in {@link #inserisciSerie}, mantenendo bassa la
+     * complessità e contenendo ogni metodo ben al di sotto del limite di 50 righe (NFR-MAN-05).
+     *
+     * @param codiceAula codice dell'aula da verificare.
+     * @param emailDocente e-mail del docente da verificare.
+     * @param tipo tipo di attività.
+     * @param denominazione denominazione dell'attività.
+     * @param data data iniziale della prenotazione.
+     * @param inizio ora di inizio.
+     * @param fine ora di fine.
+     * @param adesso istante corrente di riferimento.
+     * @throws ValidazioneException se un campo obbligatorio manca o non rispetta le regole temporali.
+     * @throws ElementoNonTrovatoException se l'aula o il docente non esistono nell'archivio.
+     * @pre Nessuna precondizione sui parametri (sono validati dal metodo).
+     * @post L'archivio non viene modificato.
      */
+     
     private void controllaCampiComuni(String codiceAula, String emailDocente,
             TipoAttivita tipo, String denominazione,
             LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso)
