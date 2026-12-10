@@ -155,7 +155,7 @@ public class AulaServiceTest {
     }
 
     /**
-     * @brief Verifica che la modifica di un'aula inesistente sollevi {@link ElementoNonTrovatoException}.
+     * @brief Verifica che la modifica di un'aula inesistente (con codice sintatticamente valido) sollevi {@link ElementoNonTrovatoException}.
      *
      * @throws Exception Se si verifica un errore diverso da ElementoNonTrovatoException.
      *
@@ -165,7 +165,7 @@ public class AulaServiceTest {
     @Test
     public void testModificaAulaNonTrovata() throws Exception {
         try {
-            service.modificaAula("INESISTENTE", "Nome", "Edificio", "0", "50");
+            service.modificaAula("F99", "Nome", "Edificio", "0", "50");
             fail("Attesa ElementoNonTrovatoException per aula inesistente");
         } catch (ElementoNonTrovatoException expected) {
             // Comportamento atteso

@@ -44,8 +44,10 @@ public class VistaDisponibilitaTest {
 
     /** Service delle prenotazioni passato alla vista. */
     private PrenotazioneService service;
-    /** Form condiviso per l'inserimento di una nuova prenotazione. */
-    private PrenotazioneForm form;
+    /** Service delle aule passato al form di prenotazione. */
+    private AulaService aulaService;
+    /** Service dei docenti passato al form di prenotazione. */
+    private DocenteService docenteService;
 
     /**
      * @brief Avvia il toolkit JavaFX prima dell'esecuzione dei test UI.
@@ -59,10 +61,10 @@ public class VistaDisponibilitaTest {
     }
 
     /**
-     * @brief Predispone service e form di prenotazione prima di ogni test.
+     * @brief Predispone i service necessari prima di ogni test.
      *
      * @pre nessuna.
-     * @post I riferimenti a PrenotazioneService e PrenotazioneForm sono inizializzati.
+     * @post I riferimenti ai service sono inizializzati su un archivio in memoria vuoto.
      */
     @BeforeEach
     public void setUp() {
@@ -80,11 +82,9 @@ public class VistaDisponibilitaTest {
         };
 
         ControlloSovrapposizioni controllo = new ControlloSovrapposizioni(archivio);
-        AulaService aulaService = new AulaService(archivio, repo);
-        DocenteService docenteService = new DocenteService(archivio, repo);
-
+        aulaService = new AulaService(archivio, repo);
+        docenteService = new DocenteService(archivio, repo);
         service = new PrenotazioneService(archivio, repo, controllo);
-        form = new PrenotazioneForm(service, aulaService, docenteService);
     }
 
     /**
@@ -136,24 +136,30 @@ public class VistaDisponibilitaTest {
     /**
      * @brief Verifica che passare parametri nulli al costruttore sollevi {@link NullPointerException}.
      *
+     * @throws Exception Se si verifica un errore sul thread JavaFX.
+     *
      * @pre nessuna.
      * @post Viene sollevata NullPointerException sia con service nullo sia con form nullo.
      */
     @Test
-    public void testCostruttoreConParametriNull() {
-        try {
-            new VistaDisponibilita(null, form);
-            fail("Attesa NullPointerException con service null");
-        } catch (NullPointerException expected) {
-            // Comportamento atteso
-        }
+    public void testCostruttoreConParametriNull() throws Exception {
+        eseguiSuFX(() -> {
+            PrenotazioneForm form = new PrenotazioneForm(service, aulaService, docenteService);
 
-        try {
-            new VistaDisponibilita(service, null);
-            fail("Attesa NullPointerException con form null");
-        } catch (NullPointerException expected) {
-            // Comportamento atteso
-        }
+            try {
+                new VistaDisponibilita(null, form);
+                fail("Attesa NullPointerException con service null");
+            } catch (NullPointerException expected) {
+                // Comportamento atteso
+            }
+
+            try {
+                new VistaDisponibilita(service, null);
+                fail("Attesa NullPointerException con form null");
+            } catch (NullPointerException expected) {
+                // Comportamento atteso
+            }
+        });
     }
 
     /**
@@ -167,6 +173,7 @@ public class VistaDisponibilitaTest {
     @Test
     public void testInizializzazioneNodoETabella() throws Exception {
         eseguiSuFX(() -> {
+            PrenotazioneForm form = new PrenotazioneForm(service, aulaService, docenteService);
             VistaDisponibilita vista = new VistaDisponibilita(service, form);
             Parent nodo = vista.getNodo();
             assertNotNull(nodo);
