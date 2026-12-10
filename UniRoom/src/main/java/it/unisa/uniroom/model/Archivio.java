@@ -86,7 +86,7 @@ public class Archivio implements Serializable{
      * 
      * @param a l'oggetto {@link Aula} da aggiungere.
      * 
-     * @pre a != null && l'aula non è gia presente nell'archivio.
+     * @pre a != null && l'aula non ï¿½ gia presente nell'archivio.
      * @post L'aula viene inserita nella mappa delle aule.
      */
     public void aggiungiAula(Aula a) {
@@ -168,7 +168,7 @@ public class Archivio implements Serializable{
      * 
      * @param d l'oggetto {@link Docente} da aggiungere.
      * 
-     * @pre d != null && il docente non è già  presente.
+     * @pre d != null && il docente non ï¿½ giï¿½ presente.
      * @post Il docente viene inserito nella mappa dei docenti.
      */
     public void aggiungiDocente(Docente d) {
@@ -213,7 +213,8 @@ public class Archivio implements Serializable{
                 cont++;
             }
         }
-        return cont;    }
+        return cont;    
+    }
 
     /**
      * @brief Ricerca una prenotazione tramite il suo identificativo univoco.
