@@ -43,7 +43,7 @@ public class FileArchivioRepository implements ArchivioRepository {
     private static final String NOME_FILE = "archivio.dat";
 
     /** @brief Nome o suffisso del file temporaneo per la gestione sicura della scrittura. */
-    private static final String NOME_FILE_TEMP = ".tmp";
+    private static final String ESTENSIONE_TEMPORANEA = ".tmp";
 
     /**
      * @brief Costruttore di default.
@@ -127,7 +127,7 @@ public class FileArchivioRepository implements ArchivioRepository {
             parentDir.mkdirs();
         }
 
-        File fileTemp = new File (parentDir, file.getName() + NOME_FILE_TEMP);
+        File fileTemp = new File (parentDir, file.getName() + ESTENSIONE_TEMPORANEA);
 
         //Scrittura su fileTemp
         try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(fileTemp)))){
