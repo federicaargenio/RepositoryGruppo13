@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -35,35 +36,86 @@ import javafx.util.StringConverter;
  * @brief Finestra di dialogo modale per l'inserimento di una prenotazione singola o ricorrente.
  *
  * Raccoglie i dati dall'utente (anche con precompilazione da {@link VistaDisponibilita}),
+ * consente la selezione di aula e docente con ricerca per testo ({@code RF-UI-06}),
  * delega la validazione e il salvataggio a {@link PrenotazioneService}, mostra gli errori
  * di validazione accanto al relativo campo e apre {@link ConflittiDialog} in caso di sovrapposizioni.
+ *
+ * @invariant prenotazioneService != null && aulaService != null && docenteService != null
+ * @invariant Il form non accede mai direttamente all'archivio, ma passa sempre per i service.
+ *
+ * @see PrenotazioneService
+ * @see VistaPrenotazioni
+ * @see VistaDisponibilita
+ * @see ConflittiDialog
+ *
+ * @author Giovanni Carillo
  */
 public class PrenotazioneForm {
 
+    /** @brief Servizio per l'inserimento di prenotazioni singole e ricorrenti. */
     private final PrenotazioneService prenotazioneService;
+
+    /** @brief Servizio per recuperare l'elenco delle aule registrate. */
     private final AulaService aulaService;
+
+    /** @brief Servizio per recuperare l'elenco dei docenti registrati. */
     private final DocenteService docenteService;
 
+    /** @brief Menu a tendina modificabile con ricerca per testo per la scelta dell'aula. */
     private ComboBox<Aula> sceltaAula;
+
+    /** @brief Menu a tendina modificabile con ricerca per testo per la scelta del docente. */
     private ComboBox<Docente> sceltaDocente;
+
+    /** @brief Menu a tendina per la scelta del tipo di attività. */
     private ComboBox<TipoAttivita> sceltaTipoAttivita;
+
+    /** @brief Campo di testo per la denominazione dell'attività. */
     private TextField campoDenominazione;
+
+    /** @brief Selettore della data della prenotazione. */
     private DatePicker sceltaData;
+
+    /** @brief Selettore della data di termine della serie ricorrente. */
     private DatePicker sceltaDataTermine;
+
+    /** @brief Menu a tendina per l'ora di inizio (a passi di 15 minuti). */
     private ComboBox<LocalTime> sceltaInizio;
+
+    /** @brief Menu a tendina per l'ora di fine (a passi di 15 minuti). */
     private ComboBox<LocalTime> sceltaFine;
+
+    /** @brief Casella di spunta per attivare la ricorrenza settimanale. */
     private CheckBox casellaRicorrente;
 
+    /** @brief Messaggio d'errore mostrato accanto al campo aula. */
     private Label erroreAula;
+
+    /** @brief Messaggio d'errore mostrato accanto al campo docente. */
     private Label erroreDocente;
+
+    /** @brief Messaggio d'errore mostrato accanto al campo tipo di attività. */
     private Label erroreTipoAttivita;
+
+    /** @brief Messaggio d'errore mostrato accanto al campo denominazione. */
     private Label erroreDenominazione;
+
+    /** @brief Messaggio d'errore mostrato accanto al campo data. */
     private Label erroreData;
+
+    /** @brief Messaggio d'errore mostrato accanto al campo ora di inizio. */
     private Label erroreInizio;
+
+    /** @brief Messaggio d'errore mostrato accanto al campo ora di fine. */
     private Label erroreFine;
+
+    /** @brief Messaggio d'errore mostrato accanto al campo data di termine. */
     private Label erroreDataTermine;
 
+    /** @brief Pulsante "Salva": invia i dati al service (attivo anche con Invio). */
     private Button bottoneSalva;
+
+    /** @brief Pulsante "Annulla": chiude il modulo senza salvare (attivo anche con Esc). */
     private Button bottoneAnnulla;
 
     /** @brief Etichetta del campo data di termine, mostrata solo per le serie ricorrenti. */
@@ -77,6 +129,15 @@ public class PrenotazioneForm {
 
     /** @brief Finestra usata per mostrare eventuali conflitti di orario. */
     private ConflittiDialog conflitti;
+
+    /** @brief Elenco completo delle aule, conservato per filtrare e ripristinare il menu durante la ricerca testuale. */
+    private List<Aula> tutteLeAule;
+
+    /** @brief Elenco completo dei docenti, conservato per filtrare e ripristinare il menu durante la ricerca testuale. */
+    private List<Docente> tuttiIDocenti;
+
+    /** @brief Flag che evita cicli ricorsivi sul listener del testo mentre la lista del ComboBox viene aggiornata. */
+    private boolean aggiornamentoFiltro;
 
     /**
      * @brief Costruisce il modulo di inserimento prenotazione collegandolo ai servizi necessari.
@@ -93,6 +154,8 @@ public class PrenotazioneForm {
         this.aulaService = aulaService;
         this.docenteService = docenteService;
         this.conflitti = new ConflittiDialog();
+        this.tutteLeAule = new ArrayList<>();
+        this.tuttiIDocenti = new ArrayList<>();
     }
 
     /**
@@ -116,7 +179,7 @@ public class PrenotazioneForm {
     }
 
     /**
-     * @brief Apre la finestra modale con aula, data e fascia oraria già precompilate.
+     * @brief Apre la finestra modale con aula, data e fascia oraria già precompilate ({@code RF-UI-08}).
      *
      * @param proprietario finestra padre rispetto a cui rendere modale il dialogo.
      * @param aula aula selezionata dalla ricerca di disponibilità.
@@ -135,7 +198,15 @@ public class PrenotazioneForm {
 
         creaFinestra(proprietario);
 
-        sceltaAula.setValue(aula);
+        aggiornamentoFiltro = true;
+        try {
+            sceltaAula.setValue(aula);
+            if (aula != null) {
+                sceltaAula.getEditor().setText(testoAula(aula));
+            }
+        } finally {
+            aggiornamentoFiltro = false;
+        }
         sceltaData.setValue(data);
         sceltaInizio.setValue(inizio);
         sceltaFine.setValue(fine);
@@ -146,9 +217,14 @@ public class PrenotazioneForm {
     }
 
     /**
-     * @brief Verifica che nell'archivio ci siano almeno un'aula e almeno un docente.
+     * @brief Verifica la precondizione di apertura del modulo: esistenza di almeno un'aula e un docente (UC-12 A1).
      *
-     * @return {@code true} se è possibile aprire il form, {@code false} altrimenti.
+     * Questo metodo di supporto centralizza il controllo comune a entrambi i metodi {@code mostraInserimento},
+     * evitando di aprire una finestra con menu a tendina vuoti e mostrando subito un messaggio esplicativo.
+     *
+     * @return {@code true} se esistono almeno un'aula e almeno un docente, {@code false} altrimenti.
+     * @pre Nessuna precondizione.
+     * @post Lo stato dell'archivio non cambia.
      */
     private boolean controllaAuleEDocenti() {
         if (aulaService.elencaAule().isEmpty()) {
@@ -163,16 +239,24 @@ public class PrenotazioneForm {
     }
 
     /**
-     * @brief Crea la finestra modale del form con campi, etichette di errore e pulsanti.
+     * @brief Crea la finestra modale del form con campi vuoti, etichette di errore e pulsanti.
+     *
+     * Analogamente a {@code DocenteForm}, separa la costruzione grafica del {@code GridPane}
+     * e dello {@code Stage} dai due metodi {@code mostraInserimento}, evitando duplicazione
+     * di codice tra l'apertura vuota da {@link VistaPrenotazioni} e l'apertura precompilata
+     * da {@link VistaDisponibilita} (RF-UI-08). Imposta anche i pulsanti predefiniti per
+     * permettere conferma con Invio e annullamento con Esc (NFR-USA-05).
      *
      * @param proprietario finestra principale rispetto alla quale il form è modale.
+     * @pre Nessuna precondizione.
+     * @post finestra != null, modale e non ancora visibile; risultato == null.
      */
     private void creaFinestra(Stage proprietario) {
         risultato = null;
+        aggiornamentoFiltro = false;
 
         sceltaAula = new ComboBox<>();
         sceltaDocente = new ComboBox<>();
-        configuraFormatoDocente();
         sceltaTipoAttivita = new ComboBox<>();
         campoDenominazione = new TextField();
 
@@ -215,6 +299,8 @@ public class PrenotazioneForm {
         etichettaDataTermine = new Label("Data di termine (*)");
 
         popolaElenchi();
+        configuraRicercaAula();
+        configuraRicercaDocente();
         gestisciRicorrente();
 
         GridPane griglia = new GridPane();
@@ -273,34 +359,236 @@ public class PrenotazioneForm {
     }
 
     /**
-     * @brief Imposta come mostrare cognome, nome ed e-mail di un docente nel menu a tendina.
+     * @brief Abilita la ricerca per testo sul selettore dell'aula ({@code RF-UI-06}).
+     *
+     * Rende modificabile il {@code ComboBox<Aula>}, imposta uno {@code StringConverter}
+     * per convertire tra l'oggetto {@link Aula} e la stringa {@code "codice - nome"}
+     * (accettando anche il solo codice) e collega un listener al testo dell'editor
+     * per filtrare dinamicamente l'elenco delle aule mentre l'utente digita.
+     *
+     * @pre {@code sceltaAula != null && tutteLeAule != null}.
+     * @post Il selettore dell'aula permette sia la scelta da elenco sia il filtraggio per testo.
      */
-    private void configuraFormatoDocente() {
-        sceltaDocente.setConverter(new StringConverter<Docente>() {
+    private void configuraRicercaAula() {
+        sceltaAula.setEditable(true);
+        sceltaAula.getEditor().setPromptText("Cerca per codice o nome...");
+        sceltaAula.setConverter(new StringConverter<Aula>() {
             @Override
-            public String toString(Docente d) {
-                if (d == null) {
-                    return "";
-                }
-                return d.getCognome() + " " + d.getNome() + " (" + d.getEmail() + ")";
+            public String toString(Aula a) {
+                return testoAula(a);
             }
 
             @Override
-            public Docente fromString(String s) {
+            public Aula fromString(String testo) {
+                if (testo == null || testo.trim().isEmpty()) {
+                    return null;
+                }
+                String cercato = testo.trim();
+                for (Aula a : tutteLeAule) {
+                    if (testoAula(a).equalsIgnoreCase(cercato)
+                            || a.getCodice().equalsIgnoreCase(cercato)) {
+                        return a;
+                    }
+                }
                 return null;
             }
         });
+
+        sceltaAula.getEditor().textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (aggiornamentoFiltro) {
+                return;
+            }
+            Aula selezionata = sceltaAula.getValue();
+            if (selezionata != null && testoAula(selezionata).equals(nuovo)) {
+                return;
+            }
+            Platform.runLater(() -> filtraAule(nuovo));
+        });
+    }
+
+    /**
+     * @brief Filtra le voci del menu a tendina delle aule in base al testo digitato ({@code RF-UI-06}).
+     *
+     * Confronta senza distinzione tra maiuscole e minuscole il testo scritto dall'utente
+     * con codice e nome di ciascuna aula in {@code tutteLeAule}, preservando il testo
+     * nell'editor e la posizione del cursore durante l'aggiornamento della tendina.
+     *
+     * @param testo testo attualmente presente nell'editor di {@code sceltaAula}.
+     * @pre {@code sceltaAula != null && tutteLeAule != null}.
+     * @post {@code sceltaAula.getItems()} contiene tutte e sole le aule compatibili con il testo cercato.
+     */
+    private void filtraAule(String testo) {
+        if (aggiornamentoFiltro) {
+            return;
+        }
+        String digitato = (testo == null) ? "" : testo;
+        Aula selezionata = sceltaAula.getValue();
+        if (selezionata != null && testoAula(selezionata).equals(digitato)) {
+            return;
+        }
+
+        String criterio = digitato.trim().toLowerCase();
+        List<Aula> filtrate = new ArrayList<>();
+        for (Aula a : tutteLeAule) {
+            if (criterio.isEmpty() || testoAula(a).toLowerCase().contains(criterio)) {
+                filtrate.add(a);
+            }
+        }
+
+        aggiornamentoFiltro = true;
+        try {
+            sceltaAula.getSelectionModel().clearSelection();
+            sceltaAula.getItems().setAll(filtrate);
+            sceltaAula.getEditor().setText(digitato);
+            sceltaAula.getEditor().positionCaret(digitato.length());
+            if (!filtrate.isEmpty() && sceltaAula.getEditor().isFocused()) {
+                sceltaAula.show();
+            } else {
+                sceltaAula.hide();
+            }
+        } finally {
+            aggiornamentoFiltro = false;
+        }
+    }
+
+    /**
+     * @brief Abilita la ricerca per testo sul selettore del docente ({@code RF-UI-06}).
+     *
+     * Rende modificabile il {@code ComboBox<Docente>}, associa uno {@code StringConverter}
+     * che formatta ogni docente come {@code "cognome nome (email)"} (necessario anche perché
+     * {@link Docente} non ridefinisce {@code toString()}) e collega un listener all'editor
+     * per filtrare l'elenco per cognome, nome o e-mail mentre l'utente digita.
+     *
+     * @pre {@code sceltaDocente != null && tuttiIDocenti != null}.
+     * @post Il selettore del docente permette sia la scelta da elenco sia il filtraggio per testo.
+     */
+    private void configuraRicercaDocente() {
+        sceltaDocente.setEditable(true);
+        sceltaDocente.getEditor().setPromptText("Cerca per cognome, nome o e-mail...");
+        sceltaDocente.setConverter(new StringConverter<Docente>() {
+            @Override
+            public String toString(Docente d) {
+                return testoDocente(d);
+            }
+
+            @Override
+            public Docente fromString(String testo) {
+                if (testo == null || testo.trim().isEmpty()) {
+                    return null;
+                }
+                String cercato = testo.trim();
+                for (Docente d : tuttiIDocenti) {
+                    if (testoDocente(d).equalsIgnoreCase(cercato)
+                            || d.getEmail().equalsIgnoreCase(cercato)) {
+                        return d;
+                    }
+                }
+                return null;
+            }
+        });
+
+        sceltaDocente.getEditor().textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (aggiornamentoFiltro) {
+                return;
+            }
+            Docente selezionato = sceltaDocente.getValue();
+            if (selezionato != null && testoDocente(selezionato).equals(nuovo)) {
+                return;
+            }
+            Platform.runLater(() -> filtraDocenti(nuovo));
+        });
+    }
+
+    /**
+     * @brief Filtra le voci del menu a tendina dei docenti in base al testo digitato ({@code RF-UI-06}).
+     *
+     * Confronta senza distinzione tra maiuscole e minuscole il testo scritto dall'utente
+     * con cognome, nome ed e-mail di ciascun docente in {@code tuttiIDocenti}, mantenendo
+     * intatti il testo dell'editor e il cursore durante l'aggiornamento delle voci.
+     *
+     * @param testo testo attualmente presente nell'editor di {@code sceltaDocente}.
+     * @pre {@code sceltaDocente != null && tuttiIDocenti != null}.
+     * @post {@code sceltaDocente.getItems()} contiene tutti e soli i docenti compatibili con il testo cercato.
+     */
+    private void filtraDocenti(String testo) {
+        if (aggiornamentoFiltro) {
+            return;
+        }
+        String digitato = (testo == null) ? "" : testo;
+        Docente selezionato = sceltaDocente.getValue();
+        if (selezionato != null && testoDocente(selezionato).equals(digitato)) {
+            return;
+        }
+
+        String criterio = digitato.trim().toLowerCase();
+        List<Docente> filtrati = new ArrayList<>();
+        for (Docente d : tuttiIDocenti) {
+            if (criterio.isEmpty() || testoDocente(d).toLowerCase().contains(criterio)) {
+                filtrati.add(d);
+            }
+        }
+
+        aggiornamentoFiltro = true;
+        try {
+            sceltaDocente.getSelectionModel().clearSelection();
+            sceltaDocente.getItems().setAll(filtrati);
+            sceltaDocente.getEditor().setText(digitato);
+            sceltaDocente.getEditor().positionCaret(digitato.length());
+            if (!filtrati.isEmpty() && sceltaDocente.getEditor().isFocused()) {
+                sceltaDocente.show();
+            } else {
+                sceltaDocente.hide();
+            }
+        } finally {
+            aggiornamentoFiltro = false;
+        }
+    }
+
+    /**
+     * @brief Restituisce la rappresentazione testuale di un'aula usata nel selettore e nella ricerca.
+     *
+     * @param a aula da formattare (può essere {@code null}).
+     * @return stringa nel formato {@code "codice - nome"}, oppure stringa vuota se {@code a == null}.
+     * @pre Nessuna precondizione.
+     * @post Lo stato dell'aula non viene modificato.
+     */
+    private String testoAula(Aula a) {
+        if (a == null) {
+            return "";
+        }
+        return a.getCodice() + " - " + a.getNome();
+    }
+
+    /**
+     * @brief Restituisce la rappresentazione testuale di un docente usata nel selettore e nella ricerca.
+     *
+     * @param d docente da formattare (può essere {@code null}).
+     * @return stringa nel formato {@code "cognome nome (email)"}, oppure stringa vuota se {@code d == null}.
+     * @pre Nessuna precondizione.
+     * @post Lo stato del docente non viene modificato.
+     */
+    private String testoDocente(Docente d) {
+        if (d == null) {
+            return "";
+        }
+        return d.getCognome() + " " + d.getNome() + " (" + d.getEmail() + ")";
     }
 
     /**
      * @brief Carica gli elenchi aggiornati di aule, docenti, tipi di attività e orari nei menu a tendina.
      *
+     * Salva anche le copie complete in {@code tutteLeAule} e {@code tuttiIDocenti}, così
+     * da poter ripristinare le voci quando l'utente modifica o cancella il testo cercato.
+     *
      * @pre I componenti del form sono stati inizializzati.
      * @post I selettori mostrano i dati correnti presenti nei rispettivi service.
      */
     private void popolaElenchi() {
-        sceltaAula.getItems().setAll(aulaService.elencaAule());
-        sceltaDocente.getItems().setAll(docenteService.elencaDocenti());
+        tutteLeAule = new ArrayList<>(aulaService.elencaAule());
+        tuttiIDocenti = new ArrayList<>(docenteService.elencaDocenti());
+
+        sceltaAula.getItems().setAll(tutteLeAule);
+        sceltaDocente.getItems().setAll(tuttiIDocenti);
         sceltaTipoAttivita.getItems().setAll(TipoAttivita.values());
 
         List<LocalTime> orariInizio = new ArrayList<>();
@@ -346,7 +634,13 @@ public class PrenotazioneForm {
     }
 
     /**
-     * @brief Cancella tutti i messaggi di errore mostrati accanto ai campi.
+     * @brief Cancella tutti i messaggi di errore mostrati accanto ai campi senza toccare i valori inseriti.
+     *
+     * Viene richiamato all'inizio di {@link #gestisciSalva()} così da rimuovere eventuali errori
+     * di un tentativo precedente mantenendo però intatti tutti i campi già compilati dall'utente (RF-UI-02).
+     *
+     * @pre Tutte le etichette di errore sono state inizializzate.
+     * @post Tutte le etichette di errore contengono la stringa vuota; i valori dei campi restano invariati.
      */
     private void pulisciErrori() {
         erroreAula.setText("");
@@ -362,14 +656,18 @@ public class PrenotazioneForm {
     /**
      * @brief Raccoglie i valori inseriti, invoca {@link PrenotazioneService} e gestisce esiti o eccezioni.
      *
+     * Per aula e docente risolve il testo presente nell'editor tramite il rispettivo
+     * {@code StringConverter}, così da funzionare correttamente anche quando l'utente
+     * conferma con Invio subito dopo aver digitato senza uscire dal campo.
+     *
      * @pre I campi del modulo sono stati inizializzati.
      * @post In caso di successo salva e chiude il dialogo; in caso di errore mantiene i campi e segnala il problema.
      */
     private void gestisciSalva() {
         pulisciErrori();
 
-        Aula aula = sceltaAula.getValue();
-        Docente docente = sceltaDocente.getValue();
+        Aula aula = sceltaAula.getConverter().fromString(sceltaAula.getEditor().getText());
+        Docente docente = sceltaDocente.getConverter().fromString(sceltaDocente.getEditor().getText());
         String codiceAula = (aula != null) ? aula.getCodice() : null;
         String emailDocente = (docente != null) ? docente.getEmail() : null;
         TipoAttivita tipo = sceltaTipoAttivita.getValue();

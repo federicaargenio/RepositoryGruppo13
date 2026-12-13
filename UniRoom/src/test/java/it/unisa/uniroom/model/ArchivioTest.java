@@ -75,7 +75,7 @@ public class ArchivioTest {
     }
 
     /**
-     * @brief TC_AUL_02, TC_DAT_02 - Verifica l'unicità del codice aula (case-insensitive) in fase di inserimento.
+     * @brief TC-AUL-02, TC-DAT-02 - Verifica l'unicità del codice aula (case-insensitive) in fase di inserimento.
      *
      * @pre nessuna.
      * @post L'inserimento di un'aula con codice già presente (anche con case diverso)
@@ -119,7 +119,7 @@ public class ArchivioTest {
     }
 
     /**
-     * @brief TC_DOC_02, TC_DAT_02 - Verifica l'unicità dell'e-mail del docente (case-insensitive) in fase di inserimento.
+     * @brief TC-DOC-02, TC-DAT-02 - Verifica l'unicità dell'e-mail del docente (case-insensitive) in fase di inserimento.
      *
      * @pre nessuna.
      * @post L'inserimento di un docente con e-mail già presente (anche con case diverso)
@@ -140,10 +140,10 @@ public class ArchivioTest {
     }
 
      /**
-     * @brief TC_AUL_06 - Verifica il conteggio delle prenotazioni associate a un'aula (una e più prenotazioni).
+     * @brief TC-AUL-06 - Verifica il conteggio delle prenotazioni associate a un'aula (una e più prenotazioni).
      *
      * @pre nessuna.
-     * @post {@code contaPrenotazioniAula} restituisce il numero esatto di prenotazioni collegate.
+     * @post contaPrenotazioniAula() restituisce il numero esatto di prenotazioni collegate.
      */
     @Test
     public void testConteggioPrenotazioniAula() {
@@ -168,10 +168,10 @@ public class ArchivioTest {
     }
 
      /**
-     * @brief TC_DOC_06 - Verifica il conteggio delle prenotazioni associate a un docente (una e più prenotazioni).
+     * @brief TC-DOC-06 - Verifica il conteggio delle prenotazioni associate a un docente (una e più prenotazioni).
      *
      * @pre nessuna.
-     * @post {@code contaPrenotazioniDocente} restituisce il numero esatto di prenotazioni collegate.
+     * @post contaPrenotazioniDocente() restituisce il numero esatto di prenotazioni collegate.
      */
     @Test
     public void testConteggioPrenotazioniDocente() {
@@ -183,7 +183,7 @@ public class ArchivioTest {
                 data, LocalTime.of(9, 0), LocalTime.of(10, 0)
         );
         Prenotazione p2 = new Prenotazione(
-                "P2", "A1", "MARIO.ROSSI@UNISA.IT",
+                "P2", "A1", "m.rossi@unisa.it",
                 TipoAttivita.ESAME, "Appello Analisi 1",
                 data, LocalTime.of(11, 0), LocalTime.of(12, 0)
         );
@@ -199,7 +199,7 @@ public class ArchivioTest {
      * @brief Verifica il recupero delle prenotazioni per data e per identificativo serie.
      *
      * @pre nessuna.
-     * @post Le liste restituite filtrano correttamente per data e serie; argomenti null restituiscono null.
+     * @post Le liste restituite filtrano correttamente per data e serie (argomenti null restituiscono null).
      */
     @Test
     public void testFiltriPrenotazioniPerDataESerie() {
@@ -232,10 +232,10 @@ public class ArchivioTest {
     }
 
      /**
-     * @brief TC_DAT_03 - Verifica che la rimozione di una prenotazione aggiorni i conteggi di aula e docente.
+     * @brief TC-DAT-03 - Verifica che la rimozione di una prenotazione aggiorni i conteggi di aula e docente.
      *
      * @pre nessuna.
-     * @post Dopo {@code rimuoviPrenotazione}, la prenotazione non è più trovata e i conteggi
+     * @post Dopo rimuoviPrenotazione(), la prenotazione non è più trovata e i conteggi
      *       associati scendono a 0.
      */
     @Test
@@ -263,7 +263,7 @@ public class ArchivioTest {
      * @brief Verifica la generazione incrementale degli identificativi per prenotazioni e serie.
      *
      * @pre nessuna.
-     * @post Gli ID generati incrementano progressivamente con prefissi {@code P} ed {@code S}.
+     * @post Gli ID generati incrementano progressivamente con prefissi P e S.
      */
     @Test
     public void testGeneraIdIncrementali() {
@@ -275,7 +275,7 @@ public class ArchivioTest {
     }
 
     /**
-     * @brief Verifica che {@code aggiungiPrenotazioni} gestisca liste nulle o vuote senza alterare l'archivio.
+     * @brief Verifica che aggiungiPrenotazioni() gestisca liste nulle o vuote senza alterare l'archivio.
      *
      * @pre nessuna.
      * @post L'elenco delle prenotazioni rimane vuoto.
@@ -291,7 +291,7 @@ public class ArchivioTest {
     }
 
      /**
-     * @brief TC_DAT_04 - Verifica la coerenza delle strutture dell'archivio su una sequenza casuale di 1000 operazioni.
+     * @brief TC-DAT-04 - Verifica la coerenza delle strutture dell'archivio su una sequenza casuale di 1000 operazioni.
      *
      * @pre nessuna.
      * @post Dopo 1000 operazioni casuali l'archivio mantiene collezioni non nulle e conteggi coerenti.

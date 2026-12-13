@@ -306,7 +306,7 @@ public final class Validatore {
      *
      * @pre nessuna.
      * @post Il risultato è normalizzato, ha al massimo MAX_EMAIL caratteri ed è
-     *       nel formato «parte-locale@dominio».
+     *       nel formato «parte-locale\@dominio».
      */
     public static String validaEmail(String email) throws ValidazioneException{
 
