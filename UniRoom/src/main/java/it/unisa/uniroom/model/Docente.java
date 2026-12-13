@@ -17,7 +17,7 @@ import java.util.Locale;
  *
  * @invariant email != null e non cambia dopo la creazione (AS-08).
  * @invariant Per i docenti contenuti nell'Archivio: e-mail in formato
- *            «parte-locale@dominio» di al massimo 100 caratteri, nome e
+ *            «parte-locale\@dominio» di al massimo 100 caratteri, nome e
  *            cognome di 1–50 caratteri senza spazi iniziali e finali (RF-DAT-06).
  * @invariant equals() e hashCode() dipendono solo dall'e-mail, senza
  *            distinguere maiuscole e minuscole.
