@@ -210,4 +210,46 @@ public class FileArchivioRepositoryTest {
             Files.deleteIfExists(tempFile.toPath());
         }
     }
+    
+    /**
+     * @brief Verifica che il costruttore di default punti ad archivio.dat
+     *        all'interno della cartella UniRoom nella home utente.
+     *
+     * @pre user.home definito nel sistema.
+     * @post getPercorsoFile() corrisponde a user.home/UniRoom/archivio.dat.
+     */
+    @Test
+    public void testCostruttoreDefaultUsaCartellaInHomeUtente() {
+        FileArchivioRepository repository = new FileArchivioRepository();
+        File atteso = new File(new File(System.getProperty("user.home"), "UniRoom"), "archivio.dat");
+
+        assertEquals(atteso, repository.getPercorsoFile());
+        assertTrue(atteso.getParentFile().exists());
+    }
+
+    /**
+     * @brief Verifica che un errore in salva() rimuova l'eventuale file .tmp
+     *        e riporti il percorso del file dell'archivio nella PersistenzaException.
+     *
+     * @pre destinazione non scrivibile come file (es. directory esistente con lo stesso nome).
+     * @post viene sollevata PersistenzaException riferita al file di archivio e non resta il .tmp.
+     */
+    @Test
+    public void testSalvaFallitoRimuoveTempERiportaPercorsoArchivio() throws IOException {
+        File dirDestinazione = Files.createTempDirectory("uniroom_dir_blocco_").toFile();
+        FileArchivioRepository repository = new FileArchivioRepository(dirDestinazione);
+        File fileTemp = new File(dirDestinazione.getParentFile(), dirDestinazione.getName() + ".tmp");
+
+        try {
+            PersistenzaException ex = assertThrows(
+                    PersistenzaException.class,
+                    () -> repository.salva(new Archivio())
+            );
+            assertEquals(dirDestinazione, ex.getPercorsoFile());
+            assertFalse(fileTemp.exists());
+        } finally {
+            Files.deleteIfExists(fileTemp.toPath());
+            Files.deleteIfExists(dirDestinazione.toPath());
+        }
+    }
 }

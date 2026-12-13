@@ -38,7 +38,7 @@ public class Messaggi {
     public static final String INFO_NESSUN_DOCENTE = "Nessun docente trovato";
 
     /** @brief Messaggio informativo standard quando non viene trovata alcuna prenotazione. */
-    public static final String INFO_NESSUNA_PRENOTAZIONE = "Nessuna prenotazione trovato";
+    public static final String INFO_NESSUNA_PRENOTAZIONE = "Nessuna prenotazione trovata";
 
     /** @brief Messaggio informativo standard quando non ci sono aule disponibili per la ricerca. */
     public static final String INFO_NESSUNA_AULA_DISPONIBILE = "Nessuna aula disponibile";
@@ -137,6 +137,24 @@ public class Messaggi {
         }
     }
     
+     /**
+     * @brief Crea e visualizza un dialogo JavaFX del tipo specificato.
+     *
+     * @param tipo              il tipo di alert JavaFX da visualizzare.
+     * @param titolo            il titolo della finestra di dialogo.
+     * @param messaggioTestuale il testo contenuto nel corpo dell'avviso.
+     *
+     * @pre tipo != null.
+     * @post Viene mostrato l'alert configurato e si attende la chiusura dell'utente.
+     */
+    private static void mostraAlert(Alert.AlertType tipo, String titolo, String messaggioTestuale) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggioTestuale);
+        alert.showAndWait();
+    }
+    
     /**
      * @brief Mostra all'utente un messaggio di successo tramite un componente grafico di notifica.
      * 
@@ -147,11 +165,7 @@ public class Messaggi {
      * @post Viene mostrato un avviso di successo all'utente.
      */
     public static void mostraSuccesso (String titolo, String messaggioTestuale){
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggioTestuale);
-        alert.showAndWait();
+        mostraAlert(Alert.AlertType.INFORMATION, titolo, messaggioTestuale);
     }
     
     /**
@@ -164,10 +178,6 @@ public class Messaggi {
      * @post Viene mostrato un avviso di errore all'utente.
      */
     public static void mostraErrore (String titolo, String messaggioTestuale){
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggioTestuale);
-        alert.showAndWait();
+        mostraAlert(Alert.AlertType.ERROR, titolo, messaggioTestuale);
     }
 }

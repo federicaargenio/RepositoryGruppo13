@@ -14,6 +14,7 @@ import it.unisa.uniroom.persistence.FileArchivioRepository;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.HashSet;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -130,6 +131,7 @@ public class FinestraPrincipaleTest {
 
         try {
             new javafx.embed.swing.JFXPanel();
+            Platform.setImplicitExit(false);
         } catch (Throwable t) {
             assertNotNull(new FinestraPrincipale());
             return;
