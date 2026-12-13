@@ -138,7 +138,7 @@ public class VistaAule {
         
         tabella.getColumns().addAll(colonnaCodice, colonnaNome, colonnaEdificio, colonnaPiano, colonnaCapienza);
         
-        messaggioVuoto = new Label("Nessuna aula presente.");
+        messaggioVuoto = new Label(Messaggi.INFO_NESSUNA_AULA);
         tabella.setPlaceholder(messaggioVuoto);
         
         bottoneNuova = new Button("Nuova Aula");
@@ -197,7 +197,7 @@ public class VistaAule {
      */
     public void aggiorna(){
         List<Aula> elenco = service.elencaAule();
-        messaggioVuoto.setText("Nessuna aula presente.");
+        messaggioVuoto.setText(Messaggi.INFO_NESSUNA_AULA);
         tabella.setItems(FXCollections.observableArrayList(elenco));
         etichettaConteggio.setText("Aule visualizzate: " + elenco.size());
     }
@@ -271,7 +271,7 @@ public class VistaAule {
     private void gestisciRicerca(){
         try{
             List<Aula> risultati = service.cercaAule(campoNome.getText(), campoCodice.getText(), campoCapienza.getText());
-            messaggioVuoto.setText("Nessuna aula corrispondente ai criteri selezionati.");
+            messaggioVuoto.setText(Messaggi.INFO_NESSUNA_AULA);
             tabella.setItems(FXCollections.observableArrayList(risultati));
             etichettaConteggio.setText("Aule visualizzate: " + risultati.size());
         } catch(ValidazioneException e){

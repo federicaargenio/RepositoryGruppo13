@@ -209,7 +209,7 @@ public class VistaDisponibilita {
         
         try{
             List<Aula> disponibili = service.cercaAuleDisponibili(data, inizio, fine, capienza);
-            messaggioVuoto.setText("Nessuna aula disponibile per i criteri selezionati.");
+            messaggioVuoto.setText(Messaggi.INFO_NESSUNA_AULA_DISPONIBILE);
             tabella.setItems(FXCollections.observableArrayList(disponibili));
             etichettaConteggio.setText("Aule disponibili: " + disponibili.size());
         } catch(ValidazioneException e){
