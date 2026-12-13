@@ -1,21 +1,29 @@
 package it.unisa.uniroom.exception;
+
 /**
- * @brief Segnala il tentativo di inserimento di un elemento duplicato, ossia 
- * con chiave(codice o email) gi‡ presente nell'archivio
- * Viene sollevata quando gli attributi immutabili degli oggetti Aula, ossia il suo codice, e Docente,
- * ossia la sua email istituzionale esistono gi‡ nell'archivio 
- * 
+ * @brief Segnala il tentativo di inserimento di un elemento con chiave gi√† presente nell'archivio.
+ *
+ * Viene sollevata quando il codice identificativo di un'aula ({@code RF-AUL-02}) oppure
+ * l'e-mail istituzionale di un docente ({@code RF-DOC-02}) esistono gi√† nell'archivio,
+ * violando l'invariante di unicit√† delle chiavi ({@code RF-DAT-02}).
+ *
+ * @invariant L'attributo {@code chiave} √® immutabile dopo la costruzione dell'eccezione.
+ *
+ * @see UniRoomException
+ * @author Giovanni Carillo
  */
 public class ElementoDuplicatoException extends UniRoomException {
 
-    
+    /** @brief Identificativo di versione per la serializzazione. */
+    private static final long serialVersionUID = 1L;
 
+    /** @brief Chiave duplicata (codice aula o e-mail docente) gi√† presente nell'archivio. */
     private final String chiave;
 
     /**
      * @brief Costruisce l'eccezione memorizzando la chiave duplicata.
      *
-     * @param chiave codice dell'aula o e-mail del docente gi‡† presente nell'archivio.
+     * @param chiave codice dell'aula o e-mail del docente gi√† presente nell'archivio.
      * @pre Nessuna precondizione.
      * @post Viene creata un'istanza di {@code ElementoDuplicatoException} con la chiave indicata.
      */
@@ -27,9 +35,9 @@ public class ElementoDuplicatoException extends UniRoomException {
     /**
      * @brief Restituisce la chiave duplicata che ha causato l'errore.
      *
-     * @return codice dell'aula o e-mail del docente gi‡† presente.
+     * @return codice dell'aula o e-mail del docente gi√† presente.
      * @pre Nessuna precondizione.
-     * @post Lo stato non cambia ({@code query}).
+     * @post Lo stato dell'eccezione non cambia ({@code query}).
      */
     public String getChiave() {
         return this.chiave;
