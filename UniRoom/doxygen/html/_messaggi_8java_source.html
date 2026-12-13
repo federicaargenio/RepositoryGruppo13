@@ -1,0 +1,273 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>UniRoom:  File sorgente src/main/java/it/unisa/uniroom/ui/Messaggi.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">UniRoom<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Gestione delle prenotazioni delle aule - Gruppo 13</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generato da Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Cerca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_messaggi_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Caricamento in corso...</div>
+<div class="SRStatus" id="Searching">Ricerca in corso...</div>
+<div class="SRStatus" id="NoMatches">Nessun risultato</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Messaggi.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_messaggi_8java.html">Vai alla documentazione di questo file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * To change this license header, choose License Headers in Project Properties.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * To change this template file, choose Tools | Templates</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * and open the template in the editor.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">package </span>it.unisa.uniroom.ui;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> it.unisa.uniroom.exception.ElementoDuplicatoException;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> it.unisa.uniroom.exception.ElementoNonTrovatoException;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> it.unisa.uniroom.exception.PersistenzaException;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> it.unisa.uniroom.exception.SovrapposizioneException;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> it.unisa.uniroom.exception.UniRoomException;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> it.unisa.uniroom.exception.ValidazioneException;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">import</span> it.unisa.uniroom.exception.VincoloIntegritaException;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">import</span> it.unisa.uniroom.model.TipoAttivita;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">import</span> <span class="keyword">static</span> it.unisa.uniroom.model.TipoAttivita.*;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> javafx.scene.control.Alert;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html">   32</a></span><span class="keyword">public</span> <span class="keyword">class </span>Messaggi {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a3514243ad43dca6c9aca97a4f74531af">   35</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> String <a class="code hl_variable" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a3514243ad43dca6c9aca97a4f74531af">INFO_NESSUNA_AULA</a> = <span class="stringliteral">&quot;Nessuna aula trovata&quot;</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a84c68c2037adf77bc4daa104eabbbce1">   38</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> String <a class="code hl_variable" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a84c68c2037adf77bc4daa104eabbbce1">INFO_NESSUN_DOCENTE</a> = <span class="stringliteral">&quot;Nessun docente trovato&quot;</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#ad479b2fa83e463151a7d1167f9a68cac">   41</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> String <a class="code hl_variable" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#ad479b2fa83e463151a7d1167f9a68cac">INFO_NESSUNA_PRENOTAZIONE</a> = <span class="stringliteral">&quot;Nessuna prenotazione trovata&quot;</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a25b3bb3c55917cd95d27c4c832c6bea1">   44</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> String <a class="code hl_variable" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a25b3bb3c55917cd95d27c4c832c6bea1">INFO_NESSUNA_AULA_DISPONIBILE</a> = <span class="stringliteral">&quot;Nessuna aula disponibile&quot;</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a3303c0f9c75b37c93ede4fbd17710355">   47</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> String <a class="code hl_variable" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a3303c0f9c75b37c93ede4fbd17710355">ERR_SOVRAPPOSIZIONE</a> = <span class="stringliteral">&quot;Aula o docente già occupati in questa fascia. Scegliere un&#39;altra aula o un altro orario.&quot;</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a7a9c9afd57f0e83efdcfae7400e7602a">   50</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> String <a class="code hl_variable" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a7a9c9afd57f0e83efdcfae7400e7602a">SUCC_SALVATAGGIO</a> = <span class="stringliteral">&quot;Operazione completata e archivio salvato.&quot;</span>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">private</span> Messaggi(){</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    </div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="}">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a89f7066ce8b060c63a02b0366f16b501">   71</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a89f7066ce8b060c63a02b0366f16b501">testoErrore</a>(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_uni_room_exception.html">UniRoomException</a> e){</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">if</span>(e == <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;Errore non specificato. Riprovare l&#39;operazione.&quot;</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        }</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">if</span>(e instanceof <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>){</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> ve = (<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>) e;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;Valore non valido per il campo &#39;&quot;</span> + ve.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html#a3a80735ddc724915dfe4b3613fd11bf3">getCampo</a>() +<span class="stringliteral">&quot;&#39; (&quot;</span>+ ve.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html#ad32cdcbf0728e267545c3f3b9113bc25">getRegola</a>() + <span class="stringliteral">&quot;). Correggere il campo e riprovare.&quot;</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">if</span>(e instanceof <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html">ElementoDuplicatoException</a>){</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html">ElementoDuplicatoException</a> ede = (<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html">ElementoDuplicatoException</a>) e;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;Esiste già un elemento con identificativo &#39;&quot;</span> + ede.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html#aa3e6fe36c837b531e6dca44a54750588">getChiave</a>() +<span class="stringliteral">&quot;&#39;. Inserire un identificativo diverso.&quot;</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">if</span>(e instanceof <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>){</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a> ente = (<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>) e;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;Elemento con chiave &#39;&quot;</span> + ente.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html#aa10b7e81a9ea965c18e1a42432e3b6ef">getChiave</a>() + <span class="stringliteral">&quot;&#39; non trovato. Verificare la selezione ed aggiornare l&#39;elenco.&quot;</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">if</span>(e instanceof <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_sovrapposizione_exception.html">SovrapposizioneException</a>){</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a3303c0f9c75b37c93ede4fbd17710355">ERR_SOVRAPPOSIZIONE</a>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">if</span>(e instanceof <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html">VincoloIntegritaException</a>){</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html">VincoloIntegritaException</a> vie = (<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html">VincoloIntegritaException</a>) e;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <span class="keywordflow">if</span>(vie.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html#a59d9a96e6cbc7f3f9adc5b87ebc85245">getNumeroPrenotazioni</a>()&gt; 1){</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Impossibile eliminare l&#39;elemento: ci sono &quot;</span> + vie.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html#a59d9a96e6cbc7f3f9adc5b87ebc85245">getNumeroPrenotazioni</a>() + <span class="stringliteral">&quot; prenotazioni collegate. Rimuovere prima le prenotazioni associate.&quot;</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Impossibile eliminare l&#39;elemento: c&#39;è &quot;</span> + vie.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html#a59d9a96e6cbc7f3f9adc5b87ebc85245">getNumeroPrenotazioni</a>() + <span class="stringliteral">&quot; prenotazione collegata. Rimuovere prima la prenotazione associata.&quot;</span>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">if</span>(e instanceof <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a>){</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> pe = (<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a>) e;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            String percorso = (pe.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html#adb5a04fac5f4507e11513a08fe3c12a0">getPercorsoFile</a>() != <span class="keyword">null</span>) ? pe.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html#adb5a04fac5f4507e11513a08fe3c12a0">getPercorsoFile</a>().toString() : <span class="stringliteral">&quot;file dell&#39;archivio&quot;</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;Errore durante l&#39;accesso al file &#39;&quot;</span> + percorso + <span class="stringliteral">&quot;&#39;. Verificare i permessi e lo spazio su disco.&quot;</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        String dettaglio = (e.getMessage() != <span class="keyword">null</span> &amp;&amp; !e.getMessage().isEmpty()) ? e.getMessage() : <span class="stringliteral">&quot;Errore durante l&#39;operazione.&quot;</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keywordflow">return</span> dettaglio + <span class="stringliteral">&quot; Riprovare l&#39;operazione.&quot;</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
+</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    </div>
+<div class="foldopen" id="foldopen00118" data-start="{" data-end="}">
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a071103c68a17274b23d0fcb083533231">  118</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a071103c68a17274b23d0fcb083533231">etichetta</a> (<a class="code hl_class" href="enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipo){</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">if</span>(tipo == <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        }</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">switch</span> (tipo){</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            <span class="keywordflow">case</span> LEZIONE:</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Lezione&quot;</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordflow">case</span> ESAME:</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Esame&quot;</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            <span class="keywordflow">case</span> LAUREA:</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Seduta di laurea&quot;</span>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            <span class="keywordflow">case</span> SEMINARIO:</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Seminario&quot;</span>;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="keywordflow">case</span> RIUNIONE:</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Riunione&quot;</span>;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            <span class="keywordflow">case</span> ALTRO:</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                <span class="keywordflow">return</span> <span class="stringliteral">&quot;Altro&quot;</span>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>                <span class="keywordflow">return</span> tipo.name();</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        }</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">void</span> mostraAlert(Alert.AlertType tipo, String titolo, String messaggioTestuale) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        Alert alert = <span class="keyword">new</span> Alert(tipo);</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        alert.setTitle(titolo);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        alert.setHeaderText(<span class="keyword">null</span>);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        alert.setContentText(messaggioTestuale);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        alert.showAndWait();</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    </div>
+<div class="foldopen" id="foldopen00167" data-start="{" data-end="}">
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#aac7940b95d9e3ac0a11e67f6eccd6f24">  167</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#aac7940b95d9e3ac0a11e67f6eccd6f24">mostraSuccesso</a> (String titolo, String messaggioTestuale){</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        mostraAlert(Alert.AlertType.INFORMATION, titolo, messaggioTestuale);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    }</div>
+</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    </div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a2c298f5fb401f3c1214f2348876a9edd">  180</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a2c298f5fb401f3c1214f2348876a9edd">mostraErrore</a> (String titolo, String messaggioTestuale){</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        mostraAlert(Alert.AlertType.ERROR, titolo, messaggioTestuale);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    }</div>
+</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>}</div>
+</div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html">it.unisa.uniroom.exception.ElementoDuplicatoException</a></div><div class="ttdoc">Segnala il tentativo di inserimento di un elemento con chiave già presente nell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_elemento_duplicato_exception_8java_source.html#l00015">ElementoDuplicatoException.java:15</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception_html_aa3e6fe36c837b531e6dca44a54750588"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html#aa3e6fe36c837b531e6dca44a54750588">it.unisa.uniroom.exception.ElementoDuplicatoException.getChiave</a></div><div class="ttdeci">String getChiave()</div><div class="ttdoc">Restituisce la chiave duplicata che ha causato l&#39;errore.</div><div class="ttdef"><b>Definition</b> <a href="_elemento_duplicato_exception_8java_source.html#l00042">ElementoDuplicatoException.java:42</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">it.unisa.uniroom.exception.ElementoNonTrovatoException</a></div><div class="ttdoc">Segnala che l&#39;aula, il docente o la prenotazione richiesti non esistono nell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_elemento_non_trovato_exception_8java_source.html#l00006">ElementoNonTrovatoException.java:6</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception_html_aa10b7e81a9ea965c18e1a42432e3b6ef"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html#aa10b7e81a9ea965c18e1a42432e3b6ef">it.unisa.uniroom.exception.ElementoNonTrovatoException.getChiave</a></div><div class="ttdeci">String getChiave()</div><div class="ttdoc">Restituisce la chiave(codice dell&#39;aula, email del docente o id della prenotazione) dell&#39;elemento non ...</div><div class="ttdef"><b>Definition</b> <a href="_elemento_non_trovato_exception_8java_source.html#l00033">ElementoNonTrovatoException.java:33</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">it.unisa.uniroom.exception.PersistenzaException</a></div><div class="ttdoc">Segnala un errore durante il salvataggio o il caricamento dell&#39;archivio su file system.</div><div class="ttdef"><b>Definition</b> <a href="_persistenza_exception_8java_source.html#l00010">PersistenzaException.java:10</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception_html_adb5a04fac5f4507e11513a08fe3c12a0"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html#adb5a04fac5f4507e11513a08fe3c12a0">it.unisa.uniroom.exception.PersistenzaException.getPercorsoFile</a></div><div class="ttdeci">File getPercorsoFile()</div><div class="ttdoc">Restituisce il percorso del file dell&#39;archivio su cui si � verificato l&#39;errore.</div><div class="ttdef"><b>Definition</b> <a href="_persistenza_exception_8java_source.html#l00036">PersistenzaException.java:36</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_sovrapposizione_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_sovrapposizione_exception.html">it.unisa.uniroom.exception.SovrapposizioneException</a></div><div class="ttdoc">Segnala un conflitto di orario con una o più prenotazioni già presenti nell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_sovrapposizione_exception_8java_source.html#l00021">SovrapposizioneException.java:21</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_uni_room_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_uni_room_exception.html">it.unisa.uniroom.exception.UniRoomException</a></div><div class="ttdoc">Classe base che viene estesa da tutte le eccezioni controllate dell&#39;applicazione UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="_uni_room_exception_8java_source.html#l00011">UniRoomException.java:11</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">it.unisa.uniroom.exception.ValidazioneException</a></div><div class="ttdoc">Questa eccezione segnala che i dati in ingresso non rispettano i limiti o le regole di validazione de...</div><div class="ttdef"><b>Definition</b> <a href="_validazione_exception_8java_source.html#l00010">ValidazioneException.java:10</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception_html_a3a80735ddc724915dfe4b3613fd11bf3"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html#a3a80735ddc724915dfe4b3613fd11bf3">it.unisa.uniroom.exception.ValidazioneException.getCampo</a></div><div class="ttdeci">String getCampo()</div><div class="ttdoc">Restituisce il campo che ha causato l&#39;errore di validazione.</div><div class="ttdef"><b>Definition</b> <a href="_validazione_exception_8java_source.html#l00038">ValidazioneException.java:38</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception_html_ad32cdcbf0728e267545c3f3b9113bc25"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html#ad32cdcbf0728e267545c3f3b9113bc25">it.unisa.uniroom.exception.ValidazioneException.getRegola</a></div><div class="ttdeci">String getRegola()</div><div class="ttdoc">Restituisce la regola di validazione che � stata violata.</div><div class="ttdef"><b>Definition</b> <a href="_validazione_exception_8java_source.html#l00049">ValidazioneException.java:49</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html">it.unisa.uniroom.exception.VincoloIntegritaException</a></div><div class="ttdoc">Impedisce la cancellazione di un docente o un&#39;aula con prenotazioni collegate Il vincolo si applica a...</div><div class="ttdef"><b>Definition</b> <a href="_vincolo_integrita_exception_8java_source.html#l00007">VincoloIntegritaException.java:7</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception_html_a59d9a96e6cbc7f3f9adc5b87ebc85245"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html#a59d9a96e6cbc7f3f9adc5b87ebc85245">it.unisa.uniroom.exception.VincoloIntegritaException.getNumeroPrenotazioni</a></div><div class="ttdeci">int getNumeroPrenotazioni()</div><div class="ttdoc">Restituisce il numero di prenotazioni di tipo int che impediscono la cancellazione.</div><div class="ttdef"><b>Definition</b> <a href="_vincolo_integrita_exception_8java_source.html#l00046">VincoloIntegritaException.java:46</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a071103c68a17274b23d0fcb083533231"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a071103c68a17274b23d0fcb083533231">it.unisa.uniroom.ui.Messaggi.etichetta</a></div><div class="ttdeci">static String etichetta(TipoAttivita tipo)</div><div class="ttdoc">Restituisce l&#39;etichetta testuale corrispondente a uno specifico tipo di attività.</div><div class="ttdef"><b>Definition</b> <a href="#l00118">Messaggi.java:118</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a25b3bb3c55917cd95d27c4c832c6bea1"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a25b3bb3c55917cd95d27c4c832c6bea1">it.unisa.uniroom.ui.Messaggi.INFO_NESSUNA_AULA_DISPONIBILE</a></div><div class="ttdeci">static final String INFO_NESSUNA_AULA_DISPONIBILE</div><div class="ttdoc">Messaggio informativo standard quando non ci sono aule disponibili per la ricerca.</div><div class="ttdef"><b>Definition</b> <a href="#l00044">Messaggi.java:44</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a2c298f5fb401f3c1214f2348876a9edd"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a2c298f5fb401f3c1214f2348876a9edd">it.unisa.uniroom.ui.Messaggi.mostraErrore</a></div><div class="ttdeci">static void mostraErrore(String titolo, String messaggioTestuale)</div><div class="ttdoc">Mostra all&#39;utente un messaggio di errore tramite un componente grafico di alert.</div><div class="ttdef"><b>Definition</b> <a href="#l00180">Messaggi.java:180</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a3303c0f9c75b37c93ede4fbd17710355"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a3303c0f9c75b37c93ede4fbd17710355">it.unisa.uniroom.ui.Messaggi.ERR_SOVRAPPOSIZIONE</a></div><div class="ttdeci">static final String ERR_SOVRAPPOSIZIONE</div><div class="ttdoc">Messaggio di errore per segnalare una sovrapposizione temporale di aule o docenti.</div><div class="ttdef"><b>Definition</b> <a href="#l00047">Messaggi.java:47</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a3514243ad43dca6c9aca97a4f74531af"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a3514243ad43dca6c9aca97a4f74531af">it.unisa.uniroom.ui.Messaggi.INFO_NESSUNA_AULA</a></div><div class="ttdeci">static final String INFO_NESSUNA_AULA</div><div class="ttdoc">Messaggio informativo standard quando non viene trovata alcuna aula.</div><div class="ttdef"><b>Definition</b> <a href="#l00035">Messaggi.java:35</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a7a9c9afd57f0e83efdcfae7400e7602a"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a7a9c9afd57f0e83efdcfae7400e7602a">it.unisa.uniroom.ui.Messaggi.SUCC_SALVATAGGIO</a></div><div class="ttdeci">static final String SUCC_SALVATAGGIO</div><div class="ttdoc">Messaggio di successo per confermare il completamento di un&#39;operazione e il salvataggio.</div><div class="ttdef"><b>Definition</b> <a href="#l00050">Messaggi.java:50</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a84c68c2037adf77bc4daa104eabbbce1"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a84c68c2037adf77bc4daa104eabbbce1">it.unisa.uniroom.ui.Messaggi.INFO_NESSUN_DOCENTE</a></div><div class="ttdeci">static final String INFO_NESSUN_DOCENTE</div><div class="ttdoc">Messaggio informativo standard quando non viene trovato alcun docente.</div><div class="ttdef"><b>Definition</b> <a href="#l00038">Messaggi.java:38</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a89f7066ce8b060c63a02b0366f16b501"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a89f7066ce8b060c63a02b0366f16b501">it.unisa.uniroom.ui.Messaggi.testoErrore</a></div><div class="ttdeci">static String testoErrore(UniRoomException e)</div><div class="ttdoc">Estrae e restituisce il testo descrittivo dell&#39;errore a partire da un&#39;eccezione del sistema.</div><div class="ttdef"><b>Definition</b> <a href="#l00071">Messaggi.java:71</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_aac7940b95d9e3ac0a11e67f6eccd6f24"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#aac7940b95d9e3ac0a11e67f6eccd6f24">it.unisa.uniroom.ui.Messaggi.mostraSuccesso</a></div><div class="ttdeci">static void mostraSuccesso(String titolo, String messaggioTestuale)</div><div class="ttdoc">Mostra all&#39;utente un messaggio di successo tramite un componente grafico di notifica.</div><div class="ttdef"><b>Definition</b> <a href="#l00167">Messaggi.java:167</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_ad479b2fa83e463151a7d1167f9a68cac"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#ad479b2fa83e463151a7d1167f9a68cac">it.unisa.uniroom.ui.Messaggi.INFO_NESSUNA_PRENOTAZIONE</a></div><div class="ttdeci">static final String INFO_NESSUNA_PRENOTAZIONE</div><div class="ttdoc">Messaggio informativo standard quando non viene trovata alcuna prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00041">Messaggi.java:41</a></div></div>
+<div class="ttc" id="aenumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita_html"><div class="ttname"><a href="enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html">it.unisa.uniroom.model.TipoAttivita</a></div><div class="ttdoc">Enumerazione dei tipi di attività ammessi per una prenotazione (RF-DAT-07).</div><div class="ttdef"><b>Definition</b> <a href="_tipo_attivita_8java_source.html#l00009">TipoAttivita.java:9</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>main</b></li><li class="navelem"><b>java</b></li><li class="navelem"><b>it</b></li><li class="navelem"><b>unisa</b></li><li class="navelem"><b>uniroom</b></li><li class="navelem"><b>ui</b></li><li class="navelem"><a href="_messaggi_8java.html">Messaggi.java</a></li>
+    <li class="footer">Generato da <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

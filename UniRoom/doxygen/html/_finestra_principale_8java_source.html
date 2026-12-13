@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>UniRoom:  File sorgente src/main/java/it/unisa/uniroom/ui/FinestraPrincipale.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">UniRoom<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Gestione delle prenotazioni delle aule - Gruppo 13</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generato da Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Cerca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_finestra_principale_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Caricamento in corso...</div>
+<div class="SRStatus" id="Searching">Ricerca in corso...</div>
+<div class="SRStatus" id="NoMatches">Nessun risultato</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">FinestraPrincipale.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_finestra_principale_8java.html">Vai alla documentazione di questo file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * To change this license header, choose License Headers in Project Properties.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * To change this template file, choose Tools | Templates</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * and open the template in the editor.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">package </span>it.unisa.uniroom.ui;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> it.unisa.uniroom.exception.PersistenzaException;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> it.unisa.uniroom.model.Archivio;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> it.unisa.uniroom.persistence.ArchivioRepository;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> it.unisa.uniroom.persistence.FileArchivioRepository;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> it.unisa.uniroom.service.AulaService;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> it.unisa.uniroom.service.ControlloSovrapposizioni;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">import</span> it.unisa.uniroom.service.DocenteService;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">import</span> it.unisa.uniroom.service.PrenotazioneService;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">import</span> javafx.application.Application;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> javafx.application.Platform;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">import</span> javafx.scene.Scene;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">import</span> javafx.scene.control.Tab;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">import</span> javafx.scene.control.TabPane;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">import</span> javafx.stage.Stage;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html">   39</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html">FinestraPrincipale</a> <span class="keyword">extends</span> Application {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">private</span> TabPane schede;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">private</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_aule.html">VistaAule</a> vistaAule;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">private</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_docenti.html">VistaDocenti</a> vistaDocenti;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">private</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_prenotazioni.html">VistaPrenotazioni</a> vistaPrenotazioni;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">private</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_disponibilita.html">VistaDisponibilita</a> vistaDisponibilita;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">private</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_prenotazione_form.html">PrenotazioneForm</a> form;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    @Override</div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html#af63e85e3066eca8ad361100d2a851e9e">   69</a></span>    <span class="keyword">public</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html#af63e85e3066eca8ad361100d2a851e9e">start</a>(Stage primaryStage) <span class="keywordflow">throws</span> Exception {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <a class="code hl_interface" href="interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html">ArchivioRepository</a> repository = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1persistence_1_1_file_archivio_repository.html#a52f10a990a819feaab6d2972deaf1fcc">FileArchivioRepository</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">try</span>{</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_archivio.html">Archivio</a> archivio = repository.<a class="code hl_function" href="interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html#a8cfbab629ecff890a22801c60b0decc0">carica</a>();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni.html">ControlloSovrapposizioni</a> controlloSovrapposizioni = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni.html#ae451b9fb72e4ceabd1c919a9af0894e6">ControlloSovrapposizioni</a>(archivio);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html">AulaService</a> aulaService = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ae65635dc7a509df352ecbd02fcd6fafa">AulaService</a>(archivio, repository);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service.html">DocenteService</a> docenteService = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service.html#a652bfa06c2e1fef6bcc7c402bd90a786">DocenteService</a>(archivio, repository);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service.html#a20de7e53a9552451411089ec81131dd9">PrenotazioneService</a>(archivio, repository, controlloSovrapposizioni);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            form = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_prenotazione_form.html#ad82d19919de86d268a5684cc90d00cca">PrenotazioneForm</a>(prenotazioneService, aulaService, docenteService);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            vistaAule = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_aule.html#a247efefc1d1d2547f430f2c46c02c274">VistaAule</a>(aulaService);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            vistaDocenti = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_docenti.html#a2c4181c26ae762f97e9dfa584c36a7a8">VistaDocenti</a>(docenteService);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            vistaPrenotazioni = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_prenotazioni.html#aa50cd388ed9db7bd2b4a012f620217bf">VistaPrenotazioni</a>(prenotazioneService, aulaService, docenteService, form);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            vistaDisponibilita = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_disponibilita.html#a61fd42039fe1aacbe01b6db7f4bcb6ea">VistaDisponibilita</a>(prenotazioneService, form);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            schede = <span class="keyword">new</span> TabPane();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            Tab tabAule = <span class="keyword">new</span> Tab (<span class="stringliteral">&quot;Aule&quot;</span>, vistaAule.getNodo());</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            Tab tabDocenti = <span class="keyword">new</span> Tab (<span class="stringliteral">&quot;Docenti&quot;</span>, vistaDocenti.getNodo());</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            Tab tabPrenotazioni = <span class="keyword">new</span> Tab (<span class="stringliteral">&quot;Prenotazioni&quot;</span>, vistaPrenotazioni.getNodo());</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            Tab tabDisponibilita = <span class="keyword">new</span> Tab (<span class="stringliteral">&quot;Disponibilità&quot;</span>, vistaDisponibilita.getNodo());</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            tabAule.setClosable(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            tabDocenti.setClosable(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            tabPrenotazioni.setClosable(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            tabDisponibilita.setClosable(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            schede.getTabs().addAll(tabAule, tabDocenti, tabPrenotazioni, tabDisponibilita);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            Scene scene = <span class="keyword">new</span> Scene(schede, 1000, 700);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            primaryStage.setTitle(<span class="stringliteral">&quot;UniRoom - Sistema di Prenotazione Aule&quot;</span>);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            primaryStage.setScene(scene);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            primaryStage.setMinWidth(800);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            primaryStage.setMinHeight(600);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            primaryStage.show();           </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        }<span class="keywordflow">catch</span> (<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> e){</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html">Messaggi</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a2c298f5fb401f3c1214f2348876a9edd">mostraErrore</a>(<span class="stringliteral">&quot;Errore di persistenza&quot;</span>, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html">Messaggi</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a89f7066ce8b060c63a02b0366f16b501">testoErrore</a>(e));</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            Platform.exit();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
+</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    </div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html#a1a6772c1781b7a39be60d42dcbe0fabf">  119</a></span>    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html#a1a6772c1781b7a39be60d42dcbe0fabf">main</a> (String[] args){</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        launch(args);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    }</div>
+</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>}</div>
+</div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">it.unisa.uniroom.exception.PersistenzaException</a></div><div class="ttdoc">Segnala un errore durante il salvataggio o il caricamento dell&#39;archivio su file system.</div><div class="ttdef"><b>Definition</b> <a href="_persistenza_exception_8java_source.html#l00010">PersistenzaException.java:10</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_archivio_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_archivio.html">it.unisa.uniroom.model.Archivio</a></div><div class="ttdoc">Archivio centrale del sistema UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="_archivio_8java_source.html#l00028">Archivio.java:28</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1persistence_1_1_file_archivio_repository_html_a52f10a990a819feaab6d2972deaf1fcc"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1persistence_1_1_file_archivio_repository.html#a52f10a990a819feaab6d2972deaf1fcc">it.unisa.uniroom.persistence.FileArchivioRepository.FileArchivioRepository</a></div><div class="ttdeci">FileArchivioRepository()</div><div class="ttdoc">Costruttore di default.</div><div class="ttdef"><b>Definition</b> <a href="_file_archivio_repository_8java_source.html#l00058">FileArchivioRepository.java:58</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html">it.unisa.uniroom.service.AulaService</a></div><div class="ttdoc">Gestisce la logica relativa alle aule dell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_aula_service_8java_source.html#l00038">AulaService.java:38</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_ae65635dc7a509df352ecbd02fcd6fafa"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ae65635dc7a509df352ecbd02fcd6fafa">it.unisa.uniroom.service.AulaService.AulaService</a></div><div class="ttdeci">AulaService(Archivio archivio, ArchivioRepository repository)</div><div class="ttdoc">Costruisce il service per la gestione delle aule.</div><div class="ttdef"><b>Definition</b> <a href="_aula_service_8java_source.html#l00056">AulaService.java:56</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni.html">it.unisa.uniroom.service.ControlloSovrapposizioni</a></div><div class="ttdoc">Servizio per la verifica e la gestione delle sovrapposizioni temporali di aule e docenti.</div><div class="ttdef"><b>Definition</b> <a href="_controllo_sovrapposizioni_8java_source.html#l00028">ControlloSovrapposizioni.java:28</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni_html_ae451b9fb72e4ceabd1c919a9af0894e6"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni.html#ae451b9fb72e4ceabd1c919a9af0894e6">it.unisa.uniroom.service.ControlloSovrapposizioni.ControlloSovrapposizioni</a></div><div class="ttdeci">ControlloSovrapposizioni(Archivio archivio)</div><div class="ttdoc">Costruisce un&#39;istanza di ControlloSovrapposizioni associata a un archivio.</div><div class="ttdef"><b>Definition</b> <a href="_controllo_sovrapposizioni_8java_source.html#l00041">ControlloSovrapposizioni.java:41</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service.html">it.unisa.uniroom.service.DocenteService</a></div><div class="ttdoc">Logica di gestione dei docenti dell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_docente_service_8java_source.html#l00057">DocenteService.java:57</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service_html_a652bfa06c2e1fef6bcc7c402bd90a786"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service.html#a652bfa06c2e1fef6bcc7c402bd90a786">it.unisa.uniroom.service.DocenteService.DocenteService</a></div><div class="ttdeci">DocenteService(Archivio archivio, ArchivioRepository repository)</div><div class="ttdoc">Crea il service dei docenti.</div><div class="ttdef"><b>Definition</b> <a href="_docente_service_8java_source.html#l00097">DocenteService.java:97</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service.html">it.unisa.uniroom.service.PrenotazioneService</a></div><div class="ttdoc">Gestisce la logica applicativa relativa alle prenotazioni e alla disponibilità delle aule.</div><div class="ttdef"><b>Definition</b> <a href="_prenotazione_service_8java_source.html#l00039">PrenotazioneService.java:39</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service_html_a20de7e53a9552451411089ec81131dd9"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service.html#a20de7e53a9552451411089ec81131dd9">it.unisa.uniroom.service.PrenotazioneService.PrenotazioneService</a></div><div class="ttdeci">PrenotazioneService(Archivio archivio, ArchivioRepository repository, ControlloSovrapposizioni controllo)</div><div class="ttdoc">Costruisce il servizio prenotazioni con archivio, repository e controllore dei conflitti.</div><div class="ttdef"><b>Definition</b> <a href="_prenotazione_service_8java_source.html#l00059">PrenotazioneService.java:59</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html">it.unisa.uniroom.ui.FinestraPrincipale</a></div><div class="ttdoc">Finestra principale dell&#39;applicazione grafica JavaFX per il sistema UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="#l00039">FinestraPrincipale.java:39</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale_html_a1a6772c1781b7a39be60d42dcbe0fabf"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html#a1a6772c1781b7a39be60d42dcbe0fabf">it.unisa.uniroom.ui.FinestraPrincipale.main</a></div><div class="ttdeci">static void main(String[] args)</div><div class="ttdoc">Metodo principale di avvio dell&#39;applicazione (entry point).</div><div class="ttdef"><b>Definition</b> <a href="#l00119">FinestraPrincipale.java:119</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale_html_af63e85e3066eca8ad361100d2a851e9e"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_finestra_principale.html#af63e85e3066eca8ad361100d2a851e9e">it.unisa.uniroom.ui.FinestraPrincipale.start</a></div><div class="ttdeci">void start(Stage primaryStage)</div><div class="ttdoc">Inizializza e mostra l&#39;interfaccia grafica principale dell&#39;applicazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00069">FinestraPrincipale.java:69</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html">it.unisa.uniroom.ui.Messaggi</a></div><div class="ttdoc">Classe di utilità per la gestione centralizzata dei messaggi e degli avvisi dell&#39;interfaccia utente.</div><div class="ttdef"><b>Definition</b> <a href="_messaggi_8java_source.html#l00032">Messaggi.java:32</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a2c298f5fb401f3c1214f2348876a9edd"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a2c298f5fb401f3c1214f2348876a9edd">it.unisa.uniroom.ui.Messaggi.mostraErrore</a></div><div class="ttdeci">static void mostraErrore(String titolo, String messaggioTestuale)</div><div class="ttdoc">Mostra all&#39;utente un messaggio di errore tramite un componente grafico di alert.</div><div class="ttdef"><b>Definition</b> <a href="_messaggi_8java_source.html#l00180">Messaggi.java:180</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi_html_a89f7066ce8b060c63a02b0366f16b501"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_messaggi.html#a89f7066ce8b060c63a02b0366f16b501">it.unisa.uniroom.ui.Messaggi.testoErrore</a></div><div class="ttdeci">static String testoErrore(UniRoomException e)</div><div class="ttdoc">Estrae e restituisce il testo descrittivo dell&#39;errore a partire da un&#39;eccezione del sistema.</div><div class="ttdef"><b>Definition</b> <a href="_messaggi_8java_source.html#l00071">Messaggi.java:71</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_prenotazione_form_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_prenotazione_form.html">it.unisa.uniroom.ui.PrenotazioneForm</a></div><div class="ttdoc">Finestra di dialogo modale per l&#39;inserimento di una prenotazione singola o ricorrente.</div><div class="ttdef"><b>Definition</b> <a href="_prenotazione_form_8java_source.html#l00053">PrenotazioneForm.java:53</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_prenotazione_form_html_ad82d19919de86d268a5684cc90d00cca"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_prenotazione_form.html#ad82d19919de86d268a5684cc90d00cca">it.unisa.uniroom.ui.PrenotazioneForm.PrenotazioneForm</a></div><div class="ttdeci">PrenotazioneForm(PrenotazioneService prenotazioneService, AulaService aulaService, DocenteService docenteService)</div><div class="ttdoc">Costruisce il modulo di inserimento prenotazione collegandolo ai servizi necessari.</div><div class="ttdef"><b>Definition</b> <a href="_prenotazione_form_8java_source.html#l00151">PrenotazioneForm.java:151</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_aule_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_aule.html">it.unisa.uniroom.ui.VistaAule</a></div><div class="ttdoc">Pannello grafico dell&#39;area &quot;Aule&quot; nella schermata principale.</div><div class="ttdef"><b>Definition</b> <a href="_vista_aule_8java_source.html#l00049">VistaAule.java:49</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_aule_html_a247efefc1d1d2547f430f2c46c02c274"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_aule.html#a247efefc1d1d2547f430f2c46c02c274">it.unisa.uniroom.ui.VistaAule.VistaAule</a></div><div class="ttdeci">VistaAule(AulaService service)</div><div class="ttdoc">Costruisce la vista Aule, inizializzando i componenti grafici e i listener.</div><div class="ttdef"><b>Definition</b> <a href="_vista_aule_8java_source.html#l00100">VistaAule.java:100</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_disponibilita_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_disponibilita.html">it.unisa.uniroom.ui.VistaDisponibilita</a></div><div class="ttdoc">Pannello grafico dell&#39;area &quot;Disponibilità&quot; nella schermata principale.</div><div class="ttdef"><b>Definition</b> <a href="_vista_disponibilita_8java_source.html#l00051">VistaDisponibilita.java:51</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_disponibilita_html_a61fd42039fe1aacbe01b6db7f4bcb6ea"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_disponibilita.html#a61fd42039fe1aacbe01b6db7f4bcb6ea">it.unisa.uniroom.ui.VistaDisponibilita.VistaDisponibilita</a></div><div class="ttdeci">VistaDisponibilita(PrenotazioneService service, PrenotazioneForm form)</div><div class="ttdoc">Costruisce la VistaDisponibilita e inizializza i selettori orari e la tabella.</div><div class="ttdef"><b>Definition</b> <a href="_vista_disponibilita_8java_source.html#l00097">VistaDisponibilita.java:97</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_docenti_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_docenti.html">it.unisa.uniroom.ui.VistaDocenti</a></div><div class="ttdoc">Area &quot;Docenti&quot; della schermata principale.</div><div class="ttdef"><b>Definition</b> <a href="_vista_docenti_8java_source.html#l00056">VistaDocenti.java:56</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_docenti_html_a2c4181c26ae762f97e9dfa584c36a7a8"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_docenti.html#a2c4181c26ae762f97e9dfa584c36a7a8">it.unisa.uniroom.ui.VistaDocenti.VistaDocenti</a></div><div class="ttdeci">VistaDocenti(DocenteService service)</div><div class="ttdoc">Crea l&#39;area Docenti.</div><div class="ttdef"><b>Definition</b> <a href="_vista_docenti_8java_source.html#l00119">VistaDocenti.java:119</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_prenotazioni_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_prenotazioni.html">it.unisa.uniroom.ui.VistaPrenotazioni</a></div><div class="ttdoc">Area &quot;Prenotazioni&quot; della schermata principale per consultazione, filtraggio e cancellazione.</div><div class="ttdef"><b>Definition</b> <a href="_vista_prenotazioni_8java_source.html#l00046">VistaPrenotazioni.java:46</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_prenotazioni_html_aa50cd388ed9db7bd2b4a012f620217bf"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_prenotazioni.html#aa50cd388ed9db7bd2b4a012f620217bf">it.unisa.uniroom.ui.VistaPrenotazioni.VistaPrenotazioni</a></div><div class="ttdeci">VistaPrenotazioni(PrenotazioneService prenotazioneService, AulaService aulaService, DocenteService docenteService, PrenotazioneForm form)</div><div class="ttdoc">Costruisce la vista delle prenotazioni collegandola ai servizi e al modulo di inserimento.</div><div class="ttdef"><b>Definition</b> <a href="_vista_prenotazioni_8java_source.html#l00094">VistaPrenotazioni.java:94</a></div></div>
+<div class="ttc" id="ainterfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository_html"><div class="ttname"><a href="interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html">it.unisa.uniroom.persistence.ArchivioRepository</a></div><div class="ttdoc">Interfaccia per la gestione della persistenza dell&#39;archivio UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="_archivio_repository_8java_source.html#l00021">ArchivioRepository.java:21</a></div></div>
+<div class="ttc" id="ainterfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository_html_a8cfbab629ecff890a22801c60b0decc0"><div class="ttname"><a href="interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html#a8cfbab629ecff890a22801c60b0decc0">it.unisa.uniroom.persistence.ArchivioRepository.carica</a></div><div class="ttdeci">Archivio carica()</div><div class="ttdoc">Carica l&#39;archivio dallo storage persistente.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>main</b></li><li class="navelem"><b>java</b></li><li class="navelem"><b>it</b></li><li class="navelem"><b>unisa</b></li><li class="navelem"><b>uniroom</b></li><li class="navelem"><b>ui</b></li><li class="navelem"><a href="_finestra_principale_8java.html">FinestraPrincipale.java</a></li>
+    <li class="footer">Generato da <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

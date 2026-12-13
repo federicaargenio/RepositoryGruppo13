@@ -1,0 +1,22 @@
+var NAVTREEINDEX1 =
+{
+"dir_ed4dbf3f1c4f6bfe76201a6bc03bbf56.html":[1,0,0,0,0,0,0,0,2],
+"dir_fd3f6763802dee1ad875f6c80eac0bda.html":[1,0,0,0,0],
+"enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html":[0,0,0,0,0,1,4],
+"enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html#a01f9bc7839f696a590e968a403db49d7":[0,0,0,0,0,1,4,5],
+"enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html#aa0fcd47b9847cacf20446dc6199621c0":[0,0,0,0,0,1,4,3],
+"enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html#abbd581cb7a11e62b180fcb35b43acb57":[0,0,0,0,0,1,4,2],
+"enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html#ae76078b23ed89d5a6d1f70c27a035d94":[0,0,0,0,0,1,4,1],
+"enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html#ae8f567194c0df9ced7c4fed48683a6f9":[0,0,0,0,0,1,4,4],
+"enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html#aec519b33e0530a7ca3f07e8988559780":[0,0,0,0,0,1,4,0],
+"files.html":[1,0],
+"functions.html":[0,3,0],
+"functions_func.html":[0,3,1],
+"functions_vars.html":[0,3,2],
+"hierarchy.html":[0,2],
+"index.html":[],
+"interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html":[0,0,0,0,0,2,0],
+"interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html#a79b8ca0bb21d35e045fe7cafa7e61684":[0,0,0,0,0,2,0,1],
+"interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html#a8cfbab629ecff890a22801c60b0decc0":[0,0,0,0,0,2,0,0],
+"pages.html":[]
+};

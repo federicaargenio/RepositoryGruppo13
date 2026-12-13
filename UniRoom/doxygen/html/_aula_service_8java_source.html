@@ -1,0 +1,309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>UniRoom:  File sorgente src/main/java/it/unisa/uniroom/service/AulaService.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">UniRoom<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Gestione delle prenotazioni delle aule - Gruppo 13</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generato da Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Cerca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_aula_service_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Caricamento in corso...</div>
+<div class="SRStatus" id="Searching">Ricerca in corso...</div>
+<div class="SRStatus" id="NoMatches">Nessun risultato</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">AulaService.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_aula_service_8java.html">Vai alla documentazione di questo file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * To change this license header, choose License Headers in Project Properties.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * To change this template file, choose Tools | Templates</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * and open the template in the editor.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">package </span>it.unisa.uniroom.service;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> it.unisa.uniroom.model.Archivio;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> it.unisa.uniroom.model.Aula;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> it.unisa.uniroom.persistence.ArchivioRepository;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> it.unisa.uniroom.exception.ElementoDuplicatoException;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> it.unisa.uniroom.exception.ElementoNonTrovatoException;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> it.unisa.uniroom.exception.PersistenzaException;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">import</span> it.unisa.uniroom.exception.ValidazioneException;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">import</span> it.unisa.uniroom.exception.VincoloIntegritaException;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">import</span> java.util.ArrayList;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> java.util.List;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html">   38</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ae65635dc7a509df352ecbd02fcd6fafa">AulaService</a> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_archivio.html">Archivio</a> archivio;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_interface" href="interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html">ArchivioRepository</a> repository;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    </div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ae65635dc7a509df352ecbd02fcd6fafa">   56</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ae65635dc7a509df352ecbd02fcd6fafa">AulaService</a>(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_archivio.html">Archivio</a> archivio, <a class="code hl_interface" href="interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html">ArchivioRepository</a> repository) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        this.archivio = archivio;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        this.repository = repository;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    </div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#afe1df66ef127d77a5c0a4b613d3dfef5">   79</a></span>    <span class="keyword">public</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#afe1df66ef127d77a5c0a4b613d3dfef5">inserisciAula</a>(String codice, String nome, String edificio, String piano, String capienza) <span class="keywordflow">throws</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html">ElementoDuplicatoException</a>, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a37ff87837c489f5ad2164696da4f399e">validaAula</a>(codice, nome, edificio, piano, capienza);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        String codiceNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(codice);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        String nomeNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(nome);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        String edificioNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(edificio);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordtype">int</span> pianoInt = Integer.parseInt(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(piano));</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordtype">int</span> capienzaInt = Integer.parseInt(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(capienza));</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordflow">if</span>(archivio.trovaAula(codiceNorm) != <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html#acbaefefd8d6f8dc481d55ba4b4858fde">ElementoDuplicatoException</a>(codiceNorm);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> nuovaAula = <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a3f5fdcc43cdc8c8fd0b2458a084a59f2">Aula</a>(codiceNorm, nomeNorm, edificioNorm, pianoInt, capienzaInt);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        archivio.aggiungiAula(nuovaAula);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        repository.salva(archivio);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> nuovaAula;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
+</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    </div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a119035936c90d78f72f707522ea8c258">  117</a></span>    <span class="keyword">public</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a119035936c90d78f72f707522ea8c258">modificaAula</a>(String codice, String nome, String edificio, String piano, String capienza) <span class="keywordflow">throws</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a>{</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a37ff87837c489f5ad2164696da4f399e">validaAula</a>(codice, nome, edificio, piano, capienza);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        String codiceNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(codice);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> aula = archivio.trovaAula(codiceNorm);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">if</span>(aula == <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html#a6162b1742a69205875adb965900ec177">ElementoNonTrovatoException</a>(codiceNorm);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        String nomeNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(nome);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        String edificioNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(edificio);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordtype">int</span> pianoInt = Integer.parseInt(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(piano));</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordtype">int</span> capienzaInt = Integer.parseInt(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(capienza));</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a4fb9f4e654ca58660531cc9784f68f82">setNome</a>(nomeNorm);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#adee71cc20d8728f6b780c245078ba6be">setEdificio</a>(edificioNorm);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a5d7fcad01f9a7125d1a967aecf7f43b6">setPiano</a>(pianoInt);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a9dfb4a755ce1d4b7dfd4efdda20ef089">setCapienza</a>(capienzaInt);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        repository.salva(archivio);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keywordflow">return</span> aula;        </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    </div>
+<div class="foldopen" id="foldopen00152" data-start="{" data-end="}">
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a16ce721ccfe206d4ce5be41f6b2c846a">  152</a></span>    <span class="keyword">public</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a16ce721ccfe206d4ce5be41f6b2c846a">cancellaAula</a>(String codice) <span class="keywordflow">throws</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html">VincoloIntegritaException</a>, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a>{</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        String codiceNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(codice);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="keywordflow">if</span>(codiceNorm == <span class="keyword">null</span> || archivio.trovaAula(codiceNorm) == <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html#a6162b1742a69205875adb965900ec177">ElementoNonTrovatoException</a>(codiceNorm != <span class="keyword">null</span> ? codiceNorm : <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keywordtype">int</span> numPrenotazioni = archivio.contaPrenotazioniAula(codiceNorm);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordflow">if</span>(numPrenotazioni &gt; 0){</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html#ad4e02d801ea26b9e9bd06fa0d0704e1c">VincoloIntegritaException</a>(codiceNorm, numPrenotazioni);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        }</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        archivio.rimuoviAula(codiceNorm);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        repository.salva(archivio);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    }</div>
+</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    </div>
+<div class="foldopen" id="foldopen00178" data-start="{" data-end="}">
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a9d679c8f5659048240fc8bb07696b73f">  178</a></span>    <span class="keyword">public</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a9d679c8f5659048240fc8bb07696b73f">contaPrenotazioniCollegate</a>(String codice) <span class="keywordflow">throws</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>{</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        String codiceNorm = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(codice);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordflow">if</span>(codiceNorm == <span class="keyword">null</span> || archivio.trovaAula(codiceNorm) == <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html#a6162b1742a69205875adb965900ec177">ElementoNonTrovatoException</a>(codiceNorm != <span class="keyword">null</span> ? codiceNorm : <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">return</span> archivio.contaPrenotazioniAula(codiceNorm);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    }</div>
+</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    </div>
+<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a091c2e63847d2d0e4aaa12ebedf5692b">  197</a></span>    <span class="keyword">public</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a091c2e63847d2d0e4aaa12ebedf5692b">trovaAula</a>(String codice){</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordflow">if</span>(codice == <span class="keyword">null</span>)  <span class="keywordflow">return</span> <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        <span class="keywordflow">return</span> archivio.trovaAula(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(codice));</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    }</div>
+</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    </div>
+<div class="foldopen" id="foldopen00210" data-start="{" data-end="}">
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a453cf06c864b1e196a4bcf12df722d8e">  210</a></span>    <span class="keyword">public</span> List&lt;Aula&gt; <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a453cf06c864b1e196a4bcf12df722d8e">elencaAule</a>(){</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keywordflow">return</span> archivio.getAule();</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    }</div>
+</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    </div>
+<div class="foldopen" id="foldopen00227" data-start="{" data-end="}">
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ac34653c0bb598aa9e96d73913fd5e7a6">  227</a></span>    <span class="keyword">public</span> List&lt;Aula&gt; <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ac34653c0bb598aa9e96d73913fd5e7a6">cercaAule</a>(String nome, String codice, String capienzaMinima) <span class="keywordflow">throws</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>{</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        Integer minCapienza = <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#aae64c64f0c3b856f19f7bb0304b38651">validaCapienzaMinima</a>(capienzaMinima);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        String filtroNome = (nome != <span class="keyword">null</span>)? <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(nome).toLowerCase() : <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        String filtroCodice = (codice != <span class="keyword">null</span>)? <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">Validatore</a>.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">normalizza</a>(codice) : <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        List&lt;Aula&gt; tutte = archivio.getAule();</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">if</span>(filtroNome.isEmpty() &amp;&amp; filtroCodice.isEmpty() &amp;&amp; minCapienza == <span class="keyword">null</span>)</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>            <span class="keywordflow">return</span> tutte;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        List&lt;Aula&gt; risultati = <span class="keyword">new</span> ArrayList&lt;&gt;();</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        <span class="keywordflow">for</span>(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> a : tutte){</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            <span class="keywordtype">boolean</span> matchNome = filtroNome.isEmpty() || a.getNome().toLowerCase().contains(filtroNome);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            <span class="keywordtype">boolean</span> matchCodice = filtroCodice.isEmpty() || a.getCodice().equalsIgnoreCase(filtroCodice);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            <span class="keywordtype">boolean</span> matchCapienza = (minCapienza == <span class="keyword">null</span>) || (a.getCapienza() &gt;= minCapienza);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>            <span class="keywordflow">if</span>(matchNome &amp;&amp; matchCodice &amp;&amp; matchCapienza){</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                risultati.add(a);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordflow">return</span> risultati;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    }</div>
+</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>}</div>
+</div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html">it.unisa.uniroom.exception.ElementoDuplicatoException</a></div><div class="ttdoc">Segnala il tentativo di inserimento di un elemento con chiave già presente nell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_elemento_duplicato_exception_8java_source.html#l00015">ElementoDuplicatoException.java:15</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception_html_acbaefefd8d6f8dc481d55ba4b4858fde"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_duplicato_exception.html#acbaefefd8d6f8dc481d55ba4b4858fde">it.unisa.uniroom.exception.ElementoDuplicatoException.ElementoDuplicatoException</a></div><div class="ttdeci">ElementoDuplicatoException(String chiave)</div><div class="ttdoc">Costruisce l&#39;eccezione memorizzando la chiave duplicata.</div><div class="ttdef"><b>Definition</b> <a href="_elemento_duplicato_exception_8java_source.html#l00030">ElementoDuplicatoException.java:30</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html">it.unisa.uniroom.exception.ElementoNonTrovatoException</a></div><div class="ttdoc">Segnala che l&#39;aula, il docente o la prenotazione richiesti non esistono nell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_elemento_non_trovato_exception_8java_source.html#l00006">ElementoNonTrovatoException.java:6</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception_html_a6162b1742a69205875adb965900ec177"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_elemento_non_trovato_exception.html#a6162b1742a69205875adb965900ec177">it.unisa.uniroom.exception.ElementoNonTrovatoException.ElementoNonTrovatoException</a></div><div class="ttdeci">ElementoNonTrovatoException(String chiave)</div><div class="ttdoc">Costruisce l&#39;eccezione memorizzando la chiave(codice dell&#39;aula, email del docente o id della   prenot...</div><div class="ttdef"><b>Definition</b> <a href="_elemento_non_trovato_exception_8java_source.html#l00020">ElementoNonTrovatoException.java:20</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_persistenza_exception.html">it.unisa.uniroom.exception.PersistenzaException</a></div><div class="ttdoc">Segnala un errore durante il salvataggio o il caricamento dell&#39;archivio su file system.</div><div class="ttdef"><b>Definition</b> <a href="_persistenza_exception_8java_source.html#l00010">PersistenzaException.java:10</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html">it.unisa.uniroom.exception.ValidazioneException</a></div><div class="ttdoc">Questa eccezione segnala che i dati in ingresso non rispettano i limiti o le regole di validazione de...</div><div class="ttdef"><b>Definition</b> <a href="_validazione_exception_8java_source.html#l00010">ValidazioneException.java:10</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html">it.unisa.uniroom.exception.VincoloIntegritaException</a></div><div class="ttdoc">Impedisce la cancellazione di un docente o un&#39;aula con prenotazioni collegate Il vincolo si applica a...</div><div class="ttdef"><b>Definition</b> <a href="_vincolo_integrita_exception_8java_source.html#l00007">VincoloIntegritaException.java:7</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception_html_ad4e02d801ea26b9e9bd06fa0d0704e1c"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html#ad4e02d801ea26b9e9bd06fa0d0704e1c">it.unisa.uniroom.exception.VincoloIntegritaException.VincoloIntegritaException</a></div><div class="ttdeci">VincoloIntegritaException(String chiave, int numeroPrenotazioni)</div><div class="ttdoc">Costruisce l&#39;eccezione indicando la chiave dell&#39;elemento e il numero di prenotazioni collegate.</div><div class="ttdef"><b>Definition</b> <a href="_vincolo_integrita_exception_8java_source.html#l00022">VincoloIntegritaException.java:22</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_archivio_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_archivio.html">it.unisa.uniroom.model.Archivio</a></div><div class="ttdoc">Archivio centrale del sistema UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="_archivio_8java_source.html#l00028">Archivio.java:28</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">it.unisa.uniroom.model.Aula</a></div><div class="ttdoc">Rappresenta un&#39;aula universitaria all&#39;interno del sistema UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00030">Aula.java:30</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a3f5fdcc43cdc8c8fd0b2458a084a59f2"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a3f5fdcc43cdc8c8fd0b2458a084a59f2">it.unisa.uniroom.model.Aula.Aula</a></div><div class="ttdeci">Aula(String codice, String nome, String edificio, int piano, int capienza)</div><div class="ttdoc">Costruttore di una nuova istanza di Aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00062">Aula.java:62</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a4fb9f4e654ca58660531cc9784f68f82"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a4fb9f4e654ca58660531cc9784f68f82">it.unisa.uniroom.model.Aula.setNome</a></div><div class="ttdeci">void setNome(String nome)</div><div class="ttdoc">Imposta un nuovo nome per l&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00132">Aula.java:132</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a5d7fcad01f9a7125d1a967aecf7f43b6"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a5d7fcad01f9a7125d1a967aecf7f43b6">it.unisa.uniroom.model.Aula.setPiano</a></div><div class="ttdeci">void setPiano(int piano)</div><div class="ttdoc">Imposta un nuovo piano per l&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00154">Aula.java:154</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a9dfb4a755ce1d4b7dfd4efdda20ef089"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a9dfb4a755ce1d4b7dfd4efdda20ef089">it.unisa.uniroom.model.Aula.setCapienza</a></div><div class="ttdeci">void setCapienza(int capienza)</div><div class="ttdoc">Imposta una nuova capienza per l&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00165">Aula.java:165</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_adee71cc20d8728f6b780c245078ba6be"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#adee71cc20d8728f6b780c245078ba6be">it.unisa.uniroom.model.Aula.setEdificio</a></div><div class="ttdeci">void setEdificio(String edificio)</div><div class="ttdoc">Imposta un nuovo edificio per l&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00143">Aula.java:143</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_a091c2e63847d2d0e4aaa12ebedf5692b"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a091c2e63847d2d0e4aaa12ebedf5692b">it.unisa.uniroom.service.AulaService.trovaAula</a></div><div class="ttdeci">Aula trovaAula(String codice)</div><div class="ttdoc">Cerca e restituisce un&#39;aula dato il suo codice.</div><div class="ttdef"><b>Definition</b> <a href="#l00197">AulaService.java:197</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_a119035936c90d78f72f707522ea8c258"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a119035936c90d78f72f707522ea8c258">it.unisa.uniroom.service.AulaService.modificaAula</a></div><div class="ttdeci">Aula modificaAula(String codice, String nome, String edificio, String piano, String capienza)</div><div class="ttdoc">Modifica i dati di un&#39;aula esistente (escluso il codice) e salva l&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="#l00117">AulaService.java:117</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_a16ce721ccfe206d4ce5be41f6b2c846a"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a16ce721ccfe206d4ce5be41f6b2c846a">it.unisa.uniroom.service.AulaService.cancellaAula</a></div><div class="ttdeci">void cancellaAula(String codice)</div><div class="ttdoc">Elimina un&#39;aula esistente dall&#39;archivio se non ha prenotazioni collegate.</div><div class="ttdef"><b>Definition</b> <a href="#l00152">AulaService.java:152</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_a453cf06c864b1e196a4bcf12df722d8e"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a453cf06c864b1e196a4bcf12df722d8e">it.unisa.uniroom.service.AulaService.elencaAule</a></div><div class="ttdeci">List&lt; Aula &gt; elencaAule()</div><div class="ttdoc">Restituisce l&#39;elenco completo delle aule ordinato per codice crescente.</div><div class="ttdef"><b>Definition</b> <a href="#l00210">AulaService.java:210</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_a9d679c8f5659048240fc8bb07696b73f"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a9d679c8f5659048240fc8bb07696b73f">it.unisa.uniroom.service.AulaService.contaPrenotazioniCollegate</a></div><div class="ttdeci">int contaPrenotazioniCollegate(String codice)</div><div class="ttdoc">Conta il numero totale di prenotazioni (passate e future) associate a un&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="#l00178">AulaService.java:178</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_ac34653c0bb598aa9e96d73913fd5e7a6"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ac34653c0bb598aa9e96d73913fd5e7a6">it.unisa.uniroom.service.AulaService.cercaAule</a></div><div class="ttdeci">List&lt; Aula &gt; cercaAule(String nome, String codice, String capienzaMinima)</div><div class="ttdoc">Cerca le aule che soddisfano contemporaneamente (AND) i criteri facoltativi specificati.</div><div class="ttdef"><b>Definition</b> <a href="#l00227">AulaService.java:227</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_ae65635dc7a509df352ecbd02fcd6fafa"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ae65635dc7a509df352ecbd02fcd6fafa">it.unisa.uniroom.service.AulaService.AulaService</a></div><div class="ttdeci">AulaService(Archivio archivio, ArchivioRepository repository)</div><div class="ttdoc">Costruisce il service per la gestione delle aule.</div><div class="ttdef"><b>Definition</b> <a href="#l00056">AulaService.java:56</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html_afe1df66ef127d77a5c0a4b613d3dfef5"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#afe1df66ef127d77a5c0a4b613d3dfef5">it.unisa.uniroom.service.AulaService.inserisciAula</a></div><div class="ttdeci">Aula inserisciAula(String codice, String nome, String edificio, String piano, String capienza)</div><div class="ttdoc">Verifica i dati e inserisce una nuova aula nell&#39;archivio, salvando su file.</div><div class="ttdef"><b>Definition</b> <a href="#l00079">AulaService.java:79</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_validatore_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html">it.unisa.uniroom.service.Validatore</a></div><div class="ttdoc">Controlli sui dati di aule, docenti e prenotazioni.</div><div class="ttdef"><b>Definition</b> <a href="_validatore_8java_source.html#l00051">Validatore.java:51</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_validatore_html_a37ff87837c489f5ad2164696da4f399e"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a37ff87837c489f5ad2164696da4f399e">it.unisa.uniroom.service.Validatore.validaAula</a></div><div class="ttdeci">static void validaAula(String codice, String nome, String edificio, String piano, String capienza)</div><div class="ttdoc">Controlla tutti i campi di un&#39;aula (RF-DAT-05).</div><div class="ttdef"><b>Definition</b> <a href="_validatore_8java_source.html#l00251">Validatore.java:251</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_validatore_html_a430659295bc68630eb4b123d2e02e712"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a430659295bc68630eb4b123d2e02e712">it.unisa.uniroom.service.Validatore.normalizza</a></div><div class="ttdeci">static String normalizza(String testo)</div><div class="ttdoc">Elimina gli spazi iniziali e finali di un testo (RF-DAT-01).</div><div class="ttdef"><b>Definition</b> <a href="_validatore_8java_source.html#l00106">Validatore.java:106</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_validatore_html_aae64c64f0c3b856f19f7bb0304b38651"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#aae64c64f0c3b856f19f7bb0304b38651">it.unisa.uniroom.service.Validatore.validaCapienzaMinima</a></div><div class="ttdeci">static Integer validaCapienzaMinima(String testo)</div><div class="ttdoc">Controlla il criterio facoltativo &quot;capienza minima&quot; delle ricerche.</div><div class="ttdef"><b>Definition</b> <a href="_validatore_8java_source.html#l00280">Validatore.java:280</a></div></div>
+<div class="ttc" id="ainterfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository_html"><div class="ttname"><a href="interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html">it.unisa.uniroom.persistence.ArchivioRepository</a></div><div class="ttdoc">Interfaccia per la gestione della persistenza dell&#39;archivio UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="_archivio_repository_8java_source.html#l00021">ArchivioRepository.java:21</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>main</b></li><li class="navelem"><b>java</b></li><li class="navelem"><b>it</b></li><li class="navelem"><b>unisa</b></li><li class="navelem"><b>uniroom</b></li><li class="navelem"><b>service</b></li><li class="navelem"><a href="_aula_service_8java.html">AulaService.java</a></li>
+    <li class="footer">Generato da <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

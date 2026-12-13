@@ -1,0 +1,346 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>UniRoom:  File sorgente src/main/java/it/unisa/uniroom/model/Prenotazione.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">UniRoom<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Gestione delle prenotazioni delle aule - Gruppo 13</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generato da Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Cerca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazione_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Caricamento in corso...</div>
+<div class="SRStatus" id="Searching">Ricerca in corso...</div>
+<div class="SRStatus" id="NoMatches">Nessun risultato</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Prenotazione.java</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//Giovanni</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="keyword">package </span>it.unisa.uniroom.model;</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> java.io.Serializable;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> java.time.LocalDate;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> java.time.LocalDateTime;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> java.time.LocalTime;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> java.time.format.DateTimeFormatter;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html">   18</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">Prenotazione</a> <span class="keyword">implements</span> Comparable&lt;Prenotazione&gt;, Serializable {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="keywordtype">long</span> serialVersionUID = 1L;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keyword">private</span> <span class="keyword">final</span> String id;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">private</span> <span class="keyword">final</span> String codiceAula;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keyword">private</span> <span class="keyword">final</span> String emailDocente;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_class" href="enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keyword">private</span> <span class="keyword">final</span> String denominazione;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keyword">private</span> <span class="keyword">final</span> LocalDate data;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">private</span> <span class="keyword">final</span> LocalTime oraInizio;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">private</span> <span class="keyword">final</span> LocalTime oraFine;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keyword">private</span> <span class="keyword">final</span> String idSerie;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keyword">private</span> <span class="keyword">final</span> LocalDate dataTermine;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">   47</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">Prenotazione</a>(String <span class="keywordtype">id</span>, String codiceAula, String emailDocente,</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            <a class="code hl_class" href="enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione,</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            LocalDate data, LocalTime oraInizio, LocalTime oraFine) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keyword">this</span>(id, codiceAula, emailDocente, tipoAttivita, denominazione, data, oraInizio, oraFine, <span class="keyword">null</span>, <span class="keyword">null</span>);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a9a7f111c56634a88fbcabb184f7d56c5">   69</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a9a7f111c56634a88fbcabb184f7d56c5">Prenotazione</a>(String <span class="keywordtype">id</span>, String codiceAula, String emailDocente,</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <a class="code hl_class" href="enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            LocalDate data, LocalTime oraInizio, LocalTime oraFine,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            String idSerie, LocalDate dataTermine) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        this.id = id;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        this.codiceAula = codiceAula;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        this.emailDocente = emailDocente;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        this.tipoAttivita = tipoAttivita;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        this.denominazione = denominazione;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        this.data = data;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        this.oraInizio = oraInizio;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        this.oraFine = oraFine;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        this.idSerie = idSerie;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        this.dataTermine = dataTermine;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
+</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="foldopen" id="foldopen00092" data-start="{" data-end="}">
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a1d906353ff95299bf0c1e7fa84fea7a9">   92</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a1d906353ff95299bf0c1e7fa84fea7a9">getId</a>() {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">return</span> this.id;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
+</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="foldopen" id="foldopen00103" data-start="{" data-end="}">
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ad6ff51c3debc2f26b69face6c185c05b">  103</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ad6ff51c3debc2f26b69face6c185c05b">getCodiceAula</a>() {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">return</span> this.codiceAula;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="foldopen" id="foldopen00114" data-start="{" data-end="}">
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a6e6ef9eddc8d52ceb2752b657a7e626b">  114</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a6e6ef9eddc8d52ceb2752b657a7e626b">getEmailDocente</a>() {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">return</span> this.emailDocente;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
+</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
+<div class="foldopen" id="foldopen00125" data-start="{" data-end="}">
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ae730685787cda9b7abd4cd0bf4a29c83">  125</a></span>    <span class="keyword">public</span> <a class="code hl_class" href="enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ae730685787cda9b7abd4cd0bf4a29c83">getTipoAttivita</a>() {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordflow">return</span> this.tipoAttivita;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="foldopen" id="foldopen00136" data-start="{" data-end="}">
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a469c306ef06fcef5bbacd4a60d13b62d">  136</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a469c306ef06fcef5bbacd4a60d13b62d">getDenominazione</a>() {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keywordflow">return</span> this.denominazione;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="foldopen" id="foldopen00147" data-start="{" data-end="}">
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a51b54c0ded96285b2e0bd284204b9563">  147</a></span>    <span class="keyword">public</span> LocalDate <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a51b54c0ded96285b2e0bd284204b9563">getData</a>() {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">return</span> this.data;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    }</div>
+</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
+<div class="foldopen" id="foldopen00158" data-start="{" data-end="}">
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#aac6310554d9863e747e129234bf5ee06">  158</a></span>    <span class="keyword">public</span> LocalTime <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#aac6310554d9863e747e129234bf5ee06">getOraInizio</a>() {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordflow">return</span> this.oraInizio;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    }</div>
+</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="foldopen" id="foldopen00169" data-start="{" data-end="}">
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a9412e7b13b809badfe35eb22f037857d">  169</a></span>    <span class="keyword">public</span> LocalTime <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a9412e7b13b809badfe35eb22f037857d">getOraFine</a>() {</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="keywordflow">return</span> this.oraFine;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    }</div>
+</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a6018fb540ef5149dfaac8cc1d7132b28">  180</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a6018fb540ef5149dfaac8cc1d7132b28">getIdSerie</a>() {</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordflow">return</span> this.idSerie;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    }</div>
+</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="foldopen" id="foldopen00191" data-start="{" data-end="}">
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a3d51862594efc4182f51e9cc2e9166d2">  191</a></span>    <span class="keyword">public</span> LocalDate <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a3d51862594efc4182f51e9cc2e9166d2">getDataTermine</a>() {</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="keywordflow">return</span> this.dataTermine;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ac3dc5d651d3099f54cc9cb4262fb5416">  202</a></span>    <span class="keyword">public</span> LocalDateTime <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ac3dc5d651d3099f54cc9cb4262fb5416">getInizio</a>() {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="keywordflow">return</span> LocalDateTime.of(this.data, this.oraInizio);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    }</div>
+</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
+<div class="foldopen" id="foldopen00214" data-start="{" data-end="}">
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#aff6adc38807f4dd187a2f19ed9034d2f">  214</a></span>    <span class="keyword">public</span> <span class="keywordtype">boolean</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#aff6adc38807f4dd187a2f19ed9034d2f">isFutura</a>(LocalDateTime adesso) {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>         <span class="keywordflow">if</span> (adesso == <span class="keyword">null</span>) {</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        }</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keywordflow">return</span> this.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ac3dc5d651d3099f54cc9cb4262fb5416">getInizio</a>().isAfter(adesso);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    }</div>
+</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="foldopen" id="foldopen00228" data-start="{" data-end="}">
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a251ac144e605c49a95bdfc9e72639379">  228</a></span>    <span class="keyword">public</span> <span class="keywordtype">boolean</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a251ac144e605c49a95bdfc9e72639379">faParteDiSerie</a>() {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordflow">return</span> this.idSerie != <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    }</div>
+</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    @Override</div>
+<div class="foldopen" id="foldopen00241" data-start="{" data-end="}">
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a61556901cbf718684e74aa927200071c">  241</a></span>    <span class="keyword">public</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a61556901cbf718684e74aa927200071c">compareTo</a>(<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">Prenotazione</a> p) {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>          <span class="keywordtype">int</span> risultato = this.data.compareTo(p.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a51b54c0ded96285b2e0bd284204b9563">getData</a>());</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keywordflow">if</span> (risultato != 0) {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            <span class="keywordflow">return</span> risultato;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span> </div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        risultato = this.oraInizio.compareTo(p.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#aac6310554d9863e747e129234bf5ee06">getOraInizio</a>());</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordflow">if</span> (risultato != 0) {</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            <span class="keywordflow">return</span> risultato;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        }</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        <span class="keywordflow">return</span> this.codiceAula.compareToIgnoreCase(p.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ad6ff51c3debc2f26b69face6c185c05b">getCodiceAula</a>());</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    }</div>
+</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    @Override</div>
+<div class="foldopen" id="foldopen00264" data-start="{" data-end="}">
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ab1a72c5d514030e467aef10cc7331320">  264</a></span>    <span class="keyword">public</span> <span class="keywordtype">boolean</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ab1a72c5d514030e467aef10cc7331320">equals</a>(Object obj) {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>       <span class="keywordflow">if</span> (<span class="keyword">this</span> == obj) {</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        }</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="keywordflow">if</span> (obj == <span class="keyword">null</span> || !(obj instanceof <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">Prenotazione</a>)) {</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        }</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">Prenotazione</a> altra = (<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">Prenotazione</a>) obj;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        <span class="keywordflow">if</span> (this.<span class="keywordtype">id</span> == <span class="keyword">null</span>) {</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>            <span class="keywordflow">return</span> altra.id == <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        }</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        <span class="keywordflow">return</span> this.<span class="keywordtype">id</span>.equals(altra.id);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    }</div>
+</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    @Override</div>
+<div class="foldopen" id="foldopen00287" data-start="{" data-end="}">
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a348de7fe12d0853670814e0c8f16c2fe">  287</a></span>    <span class="keyword">public</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a348de7fe12d0853670814e0c8f16c2fe">hashCode</a>() {</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        <span class="keywordflow">if</span> (this.<span class="keywordtype">id</span> == <span class="keyword">null</span>) {</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        }</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        <span class="keywordflow">return</span> this.<span class="keywordtype">id</span>.hashCode();</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    }</div>
+</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span></div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    @Override</div>
+<div class="foldopen" id="foldopen00302" data-start="{" data-end="}">
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ad1eb45fb1331158009df934407fb91ed">  302</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ad1eb45fb1331158009df934407fb91ed">toString</a>() {</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern(<span class="stringliteral">&quot;dd/MM/uuuu&quot;</span>);</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        DateTimeFormatter formatoOra = DateTimeFormatter.ofPattern(<span class="stringliteral">&quot;HH:mm&quot;</span>);</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        String testo = this.data.format(formatoData) + <span class="stringliteral">&quot; &quot;</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>                + this.oraInizio.format(formatoOra) + <span class="stringliteral">&quot;-&quot;</span> + this.oraFine.format(formatoOra)</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>                + <span class="stringliteral">&quot; - Aula: &quot;</span> + this.codiceAula</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>                + <span class="stringliteral">&quot; - Docente: &quot;</span> + this.emailDocente</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>                + <span class="stringliteral">&quot; - &quot;</span> + this.denominazione + <span class="stringliteral">&quot; (&quot;</span> + this.tipoAttivita + <span class="stringliteral">&quot;)&quot;</span>;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span> </div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a251ac144e605c49a95bdfc9e72639379">faParteDiSerie</a>() &amp;&amp; this.dataTermine != <span class="keyword">null</span>) {</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>            testo = testo + <span class="stringliteral">&quot; [Termine serie: &quot;</span> + this.dataTermine.format(formatoData) + <span class="stringliteral">&quot;]&quot;</span>;</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        }</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>        <span class="keywordflow">return</span> testo;</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    }</div>
+</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>}</div>
+</div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a1d906353ff95299bf0c1e7fa84fea7a9"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a1d906353ff95299bf0c1e7fa84fea7a9">it.unisa.uniroom.model.Prenotazione.getId</a></div><div class="ttdeci">String getId()</div><div class="ttdoc">Restituisce l&#39;identificativo univoco della prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00092">Prenotazione.java:92</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a251ac144e605c49a95bdfc9e72639379"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a251ac144e605c49a95bdfc9e72639379">it.unisa.uniroom.model.Prenotazione.faParteDiSerie</a></div><div class="ttdeci">boolean faParteDiSerie()</div><div class="ttdoc">Indica se la prenotazione appartiene a una serie ricorrente settimanale.</div><div class="ttdef"><b>Definition</b> <a href="#l00228">Prenotazione.java:228</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a348de7fe12d0853670814e0c8f16c2fe"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a348de7fe12d0853670814e0c8f16c2fe">it.unisa.uniroom.model.Prenotazione.hashCode</a></div><div class="ttdeci">int hashCode()</div><div class="ttdoc">Calcola il codice hash della prenotazione coerentemente con equals(Object).</div><div class="ttdef"><b>Definition</b> <a href="#l00287">Prenotazione.java:287</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a3d51862594efc4182f51e9cc2e9166d2"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a3d51862594efc4182f51e9cc2e9166d2">it.unisa.uniroom.model.Prenotazione.getDataTermine</a></div><div class="ttdeci">LocalDate getDataTermine()</div><div class="ttdoc">Restituisce la data di termine della serie ricorrente.</div><div class="ttdef"><b>Definition</b> <a href="#l00191">Prenotazione.java:191</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a469c306ef06fcef5bbacd4a60d13b62d"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a469c306ef06fcef5bbacd4a60d13b62d">it.unisa.uniroom.model.Prenotazione.getDenominazione</a></div><div class="ttdeci">String getDenominazione()</div><div class="ttdoc">Restituisce la denominazione dell&#39;attività prenotata.</div><div class="ttdef"><b>Definition</b> <a href="#l00136">Prenotazione.java:136</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a51b54c0ded96285b2e0bd284204b9563"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a51b54c0ded96285b2e0bd284204b9563">it.unisa.uniroom.model.Prenotazione.getData</a></div><div class="ttdeci">LocalDate getData()</div><div class="ttdoc">Restituisce la data della prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00147">Prenotazione.java:147</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a6018fb540ef5149dfaac8cc1d7132b28"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a6018fb540ef5149dfaac8cc1d7132b28">it.unisa.uniroom.model.Prenotazione.getIdSerie</a></div><div class="ttdeci">String getIdSerie()</div><div class="ttdoc">Restituisce l&#39;identificativo della serie ricorrente di appartenenza.</div><div class="ttdef"><b>Definition</b> <a href="#l00180">Prenotazione.java:180</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a61556901cbf718684e74aa927200071c"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a61556901cbf718684e74aa927200071c">it.unisa.uniroom.model.Prenotazione.compareTo</a></div><div class="ttdeci">int compareTo(Prenotazione p)</div><div class="ttdoc">Ordina le prenotazioni per data, ora di inizio e codice aula crescente (RF-PRE-10).</div><div class="ttdef"><b>Definition</b> <a href="#l00241">Prenotazione.java:241</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a6e6ef9eddc8d52ceb2752b657a7e626b"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a6e6ef9eddc8d52ceb2752b657a7e626b">it.unisa.uniroom.model.Prenotazione.getEmailDocente</a></div><div class="ttdeci">String getEmailDocente()</div><div class="ttdoc">Restituisce l&#39;e-mail istituzionale del docente titolare della prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00114">Prenotazione.java:114</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a9412e7b13b809badfe35eb22f037857d"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a9412e7b13b809badfe35eb22f037857d">it.unisa.uniroom.model.Prenotazione.getOraFine</a></div><div class="ttdeci">LocalTime getOraFine()</div><div class="ttdoc">Restituisce l&#39;orario di fine della prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00169">Prenotazione.java:169</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a96875b33f93d5e8cb74feb714b7387d2"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a96875b33f93d5e8cb74feb714b7387d2">it.unisa.uniroom.model.Prenotazione.Prenotazione</a></div><div class="ttdeci">Prenotazione(String id, String codiceAula, String emailDocente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine)</div><div class="ttdoc">Costruisce una prenotazione singola (idSerie == null, dataTermine == null).</div><div class="ttdef"><b>Definition</b> <a href="#l00047">Prenotazione.java:47</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_a9a7f111c56634a88fbcabb184f7d56c5"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a9a7f111c56634a88fbcabb184f7d56c5">it.unisa.uniroom.model.Prenotazione.Prenotazione</a></div><div class="ttdeci">Prenotazione(String id, String codiceAula, String emailDocente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idSerie, LocalDate dataTermine)</div><div class="ttdoc">Costruisce un&#39;occorrenza di una prenotazione ricorrente settimanale.</div><div class="ttdef"><b>Definition</b> <a href="#l00069">Prenotazione.java:69</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_aac6310554d9863e747e129234bf5ee06"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#aac6310554d9863e747e129234bf5ee06">it.unisa.uniroom.model.Prenotazione.getOraInizio</a></div><div class="ttdeci">LocalTime getOraInizio()</div><div class="ttdoc">Restituisce l&#39;orario di inizio della prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00158">Prenotazione.java:158</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_ab1a72c5d514030e467aef10cc7331320"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ab1a72c5d514030e467aef10cc7331320">it.unisa.uniroom.model.Prenotazione.equals</a></div><div class="ttdeci">boolean equals(Object obj)</div><div class="ttdoc">Confronta due prenotazioni in base al loro identificativo univoco id.</div><div class="ttdef"><b>Definition</b> <a href="#l00264">Prenotazione.java:264</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_ac3dc5d651d3099f54cc9cb4262fb5416"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ac3dc5d651d3099f54cc9cb4262fb5416">it.unisa.uniroom.model.Prenotazione.getInizio</a></div><div class="ttdeci">LocalDateTime getInizio()</div><div class="ttdoc">Restituisce data e ora di inizio combinate in un LocalDateTime.</div><div class="ttdef"><b>Definition</b> <a href="#l00202">Prenotazione.java:202</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_ad1eb45fb1331158009df934407fb91ed"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ad1eb45fb1331158009df934407fb91ed">it.unisa.uniroom.model.Prenotazione.toString</a></div><div class="ttdeci">String toString()</div><div class="ttdoc">Restituisce una rappresentazione testuale della prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00302">Prenotazione.java:302</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_ad6ff51c3debc2f26b69face6c185c05b"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ad6ff51c3debc2f26b69face6c185c05b">it.unisa.uniroom.model.Prenotazione.getCodiceAula</a></div><div class="ttdeci">String getCodiceAula()</div><div class="ttdoc">Restituisce il codice dell&#39;aula prenotata.</div><div class="ttdef"><b>Definition</b> <a href="#l00103">Prenotazione.java:103</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_ae730685787cda9b7abd4cd0bf4a29c83"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#ae730685787cda9b7abd4cd0bf4a29c83">it.unisa.uniroom.model.Prenotazione.getTipoAttivita</a></div><div class="ttdeci">TipoAttivita getTipoAttivita()</div><div class="ttdoc">Restituisce il tipo di attività associato alla prenotazione.</div><div class="ttdef"><b>Definition</b> <a href="#l00125">Prenotazione.java:125</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione_html_aff6adc38807f4dd187a2f19ed9034d2f"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#aff6adc38807f4dd187a2f19ed9034d2f">it.unisa.uniroom.model.Prenotazione.isFutura</a></div><div class="ttdeci">boolean isFutura(LocalDateTime adesso)</div><div class="ttdoc">Verifica se la prenotazione inizia dopo l&#39;istante indicato (AS-06).</div><div class="ttdef"><b>Definition</b> <a href="#l00214">Prenotazione.java:214</a></div></div>
+<div class="ttc" id="aenumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita_html"><div class="ttname"><a href="enumit_1_1unisa_1_1uniroom_1_1model_1_1_tipo_attivita.html">it.unisa.uniroom.model.TipoAttivita</a></div><div class="ttdoc">Enumerazione dei tipi di attività ammessi per una prenotazione (RF-DAT-07).</div><div class="ttdef"><b>Definition</b> <a href="_tipo_attivita_8java_source.html#l00009">TipoAttivita.java:9</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>main</b></li><li class="navelem"><b>java</b></li><li class="navelem"><b>it</b></li><li class="navelem"><b>unisa</b></li><li class="navelem"><b>uniroom</b></li><li class="navelem"><b>model</b></li><li class="navelem"><b>Prenotazione.java</b></li>
+    <li class="footer">Generato da <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>UniRoom:  File sorgente src/main/java/it/unisa/uniroom/ui/AulaForm.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">UniRoom<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Gestione delle prenotazioni delle aule - Gruppo 13</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generato da Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Cerca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_aula_form_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Caricamento in corso...</div>
+<div class="SRStatus" id="Searching">Ricerca in corso...</div>
+<div class="SRStatus" id="NoMatches">Nessun risultato</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">AulaForm.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_aula_form_8java.html">Vai alla documentazione di questo file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * To change this license header, choose License Headers in Project Properties.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * To change this template file, choose Tools | Templates</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * and open the template in the editor.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">package </span>it.unisa.uniroom.ui;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> it.unisa.uniroom.exception.ElementoDuplicatoException;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> it.unisa.uniroom.exception.ElementoNonTrovatoException;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> it.unisa.uniroom.exception.PersistenzaException;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> it.unisa.uniroom.exception.ValidazioneException;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> it.unisa.uniroom.model.Aula;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> it.unisa.uniroom.service.AulaService;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">import</span> java.util.Objects;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">import</span> javafx.geometry.Pos;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">import</span> javafx.scene.Scene;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> javafx.scene.control.Button;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">import</span> javafx.scene.control.Label;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">import</span> javafx.scene.control.TextField;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">import</span> javafx.scene.layout.GridPane;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">import</span> javafx.scene.layout.HBox;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">import</span> javafx.scene.layout.VBox;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">import</span> javafx.scene.paint.Color;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">import</span> javafx.scene.text.Font;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">import</span> javafx.stage.Modality;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">import</span> javafx.stage.Stage;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">import</span> javafx.geometry.Insets;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html">   46</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#a1ffcd406fac3dc8e95337a51a253faaa">AulaForm</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html">AulaService</a> service;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">private</span> TextField campoCodice;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">private</span> TextField campoNome;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">private</span> TextField campoEdificio;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">private</span> TextField campoPiano;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keyword">private</span> TextField campoCapienza;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">private</span> Label erroreCodice;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keyword">private</span> Label erroreNome;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">private</span> Label erroreEdificio;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">private</span> Label errorePiano;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">private</span> Label erroreCapienza;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">private</span> Button bottoneSalva;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">private</span> Button bottoneAnnulla;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>      </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">private</span> Stage finestra;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">private</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> risultato;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">private</span> <span class="keywordtype">boolean</span> modalitaModifica;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    </div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#a1ffcd406fac3dc8e95337a51a253faaa">   94</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#a1ffcd406fac3dc8e95337a51a253faaa">AulaForm</a>(<a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html">AulaService</a> service){</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        this.service = Objects.requireNonNull(service, <span class="stringliteral">&quot;Il service non può essere null&quot;</span>);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        campoCodice = <span class="keyword">new</span> TextField();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        campoNome = <span class="keyword">new</span> TextField();</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        campoEdificio = <span class="keyword">new</span> TextField();</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        campoPiano = <span class="keyword">new</span> TextField();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        campoCapienza = <span class="keyword">new</span> TextField();</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        erroreCodice = <span class="keyword">new</span> Label();</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        erroreNome = <span class="keyword">new</span> Label();</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        erroreEdificio = <span class="keyword">new</span> Label();</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        errorePiano = <span class="keyword">new</span> Label();</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        erroreCapienza = <span class="keyword">new</span> Label();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        Label[] errori = {erroreCodice, erroreNome, erroreEdificio, errorePiano, erroreCapienza};</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keywordflow">for</span> (Label err : errori){</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            err.setTextFill(Color.RED);     <span class="comment">// Colore</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            err.setFont(Font.font(11));     <span class="comment">// Grandezza font</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            err.setWrapText(<span class="keyword">true</span>);          <span class="comment">// Va a capo se non ha spazio</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            err.setVisible(<span class="keyword">false</span>);          <span class="comment">// Non visibile se l&#39;errore non c&#39;è</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            err.setManaged(<span class="keyword">false</span>);          <span class="comment">// Non riserva spazio all&#39;errore se non c&#39;è</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        bottoneSalva = <span class="keyword">new</span> Button (<span class="stringliteral">&quot;Salva&quot;</span>);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        bottoneSalva.setDefaultButton(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        bottoneSalva.setOnAction(e -&gt; gestisciSalva());</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        bottoneAnnulla = <span class="keyword">new</span> Button (<span class="stringliteral">&quot;Annulla&quot;</span>);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        bottoneAnnulla.setCancelButton(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        bottoneAnnulla.setOnAction(e -&gt; gestisciAnnulla());</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
+</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    </div>
+<div class="foldopen" id="foldopen00138" data-start="{" data-end="}">
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#a45632753760f415cfbbb120ba19510b0">  138</a></span>    <span class="keyword">public</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#a45632753760f415cfbbb120ba19510b0">mostraInserimento</a>(Stage proprietario){</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        this.modalitaModifica= <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        this.risultato = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        campoCodice.clear();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        campoCodice.setDisable(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        campoNome.clear();</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        campoEdificio.clear();</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        campoPiano.clear();</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        campoCapienza.clear();</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        mostraFinestra(proprietario, <span class="stringliteral">&quot;Nuova aula&quot;</span>);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">return</span> risultato;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
+</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    </div>
+<div class="foldopen" id="foldopen00167" data-start="{" data-end="}">
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#abf08ea8fb563f50b3e1b48b63ebfac3e">  167</a></span>    <span class="keyword">public</span> <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#abf08ea8fb563f50b3e1b48b63ebfac3e">mostraModifica</a>(Stage proprietario, <a class="code hl_class" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">Aula</a> aula){</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        Objects.requireNonNull(aula, <span class="stringliteral">&quot;L&#39;aula da modificare non può essere null&quot;</span>);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        this.modalitaModifica= <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        this.risultato = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        campoCodice.setText(aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a84d9c5d1d532f01ce4e27bf68584999c">getCodice</a>());</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        campoCodice.setDisable(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        campoNome.setText(aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#ada393a70a042aeaf32caff59fcba0779">getNome</a>());</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        campoEdificio.setText(aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a7241d7b0d446b2a83407743173fed5ca">getEdificio</a>());</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        campoPiano.setText(String.valueOf(aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a58e0bb12c22b8716067491b0b5daec99">getPiano</a>()));</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        campoCapienza.setText(String.valueOf(aula.<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a1de3fb944b7433c65581e3bb90080797">getCapienza</a>()));</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        mostraFinestra(proprietario, <span class="stringliteral">&quot;Modifica aula&quot;</span>);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordflow">return</span> risultato;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    }</div>
+</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    </div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keyword">private</span> <span class="keywordtype">void</span> mostraFinestra(Stage proprietario, String titolo){</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        TextField[] campi = {campoCodice, campoNome, campoEdificio, campoPiano, campoCapienza};</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        Label[] errori = {erroreCodice, erroreNome, erroreEdificio, errorePiano, erroreCapienza};</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        String[] etichette = {<span class="stringliteral">&quot;Codice (*)&quot;</span>, <span class="stringliteral">&quot;Nome (*)&quot;</span>, <span class="stringliteral">&quot;Edificio (*)&quot;</span>, <span class="stringliteral">&quot;Piano (*)&quot;</span>, <span class="stringliteral">&quot;Capienza (*)&quot;</span>};</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;campi.length; i++){</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            campi[i].setStyle(<span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            errori[i].setText(<span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            errori[i].setVisible(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            errori[i].setManaged(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        }</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        GridPane griglia = <span class="keyword">new</span> GridPane();</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        griglia.setHgap(12);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        griglia.setVgap(8);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;campi.length; i++){</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            Label lbl = <span class="keyword">new</span> Label(etichette[i]);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>            lbl.setMinWidth(100);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>            VBox boxCampo = <span class="keyword">new</span> VBox(3, campi[i], errori[i]);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>            griglia.add(lbl, 0, i);</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            griglia.add(boxCampo, 1, i);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        }</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        HBox pulsanti = <span class="keyword">new</span> HBox(10, bottoneAnnulla, bottoneSalva);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        pulsanti.setAlignment(Pos.CENTER_RIGHT);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        </div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        VBox radice = <span class="keyword">new</span> VBox(10, griglia, pulsanti);</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        radice.setPadding(<span class="keyword">new</span> Insets(18));</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        radice.setPrefWidth(420);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        finestra = <span class="keyword">new</span> Stage();</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        finestra.setTitle(titolo);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        finestra.initModality(Modality.WINDOW_MODAL);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        <span class="keywordflow">if</span>(proprietario != <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            finestra.initOwner(proprietario);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        }</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        finestra.setResizable(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        finestra.setOnCloseRequest(e -&gt; risultato = <span class="keyword">null</span>);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        finestra.setScene(<span class="keyword">new</span> Scene(radice));</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="keywordflow">if</span>(modalitaModifica){</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>            campoNome.requestFocus();</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>            campoCodice.requestFocus();</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        }</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        finestra.showAndWait();</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    </div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keyword">private</span> <span class="keywordtype">void</span> gestisciSalva(){</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        TextField[] campi = {campoCodice, campoNome, campoEdificio, campoPiano, campoCapienza};</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        Label[] errori = {erroreCodice, erroreNome, erroreEdificio, errorePiano, erroreCapienza};</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i=0; i&lt;campi.length; i++){</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            campi[i].setStyle(<span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            errori[i].setText(<span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>            errori[i].setVisible(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            errori[i].setManaged(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keywordflow">try</span>{</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>            <span class="keywordflow">if</span>(modalitaModifica){</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>                risultato = service.modificaAula(campoCodice.getText(), campoNome.getText(), campoEdificio.getText(), campoPiano.getText(), campoCapienza.getText());</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>                risultato = service.inserisciAula(campoCodice.getText(), campoNome.getText(), campoEdificio.getText(), campoPiano.getText(), campoCapienza.getText());</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>            }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>            finestra.close();</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>           </div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        } <span class="keywordflow">catch</span> (ValidazioneException e){</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>            TextField targetCampo = campoCodice;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            Label targetErrore = erroreCodice;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>            <span class="keywordflow">if</span>(<span class="stringliteral">&quot;nome&quot;</span>.equalsIgnoreCase(e.getCampo())){</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>                targetCampo = campoNome;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>                targetErrore = erroreNome;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(<span class="stringliteral">&quot;edificio&quot;</span>.equalsIgnoreCase(e.getCampo())){</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>                targetCampo = campoEdificio;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>                targetErrore = erroreEdificio;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(<span class="stringliteral">&quot;piano&quot;</span>.equalsIgnoreCase(e.getCampo())){</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>                targetCampo = campoPiano;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>                targetErrore = errorePiano;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(<span class="stringliteral">&quot;capienza&quot;</span>.equalsIgnoreCase(e.getCampo())){</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>                targetCampo = campoCapienza;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>                targetErrore = erroreCapienza;</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>            }</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>            </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>            targetCampo.setStyle(<span class="stringliteral">&quot;-fx-border-color: #c62828; -fx-border-radius: 3;&quot;</span>);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>            targetErrore.setText(Messaggi.testoErrore(e));</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>            targetErrore.setVisible(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            targetErrore.setManaged(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            targetCampo.requestFocus();</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            </div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        } <span class="keywordflow">catch</span> (ElementoDuplicatoException e){</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>            campoCodice.setStyle(<span class="stringliteral">&quot;-fx-border-color: #c62828; -fx-border-radius: 3;&quot;</span>);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>            erroreCodice.setText(Messaggi.testoErrore(e));</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>            erroreCodice.setVisible(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            erroreCodice.setManaged(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            campoCodice.requestFocus();</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>                </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        } <span class="keywordflow">catch</span> (PersistenzaException e){</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            Messaggi.mostraErrore(<span class="stringliteral">&quot;Errore di salvataggio&quot;</span>, Messaggi.testoErrore(e));</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            finestra.close();</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            </div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        } <span class="keywordflow">catch</span> (ElementoNonTrovatoException e){</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            Messaggi.mostraErrore(<span class="stringliteral">&quot;Errore&quot;</span>, Messaggi.testoErrore(e));</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            risultato = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>            finestra.close();</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>            </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    }</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    </div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="keyword">private</span> <span class="keywordtype">void</span> gestisciAnnulla(){</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>       this.risultato = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>       <span class="keywordflow">if</span>(finestra != <span class="keyword">null</span>){</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>           finestra.close();</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>       }</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    }</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>}</div>
+</div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html">it.unisa.uniroom.model.Aula</a></div><div class="ttdoc">Rappresenta un&#39;aula universitaria all&#39;interno del sistema UniRoom.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00030">Aula.java:30</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a1de3fb944b7433c65581e3bb90080797"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a1de3fb944b7433c65581e3bb90080797">it.unisa.uniroom.model.Aula.getCapienza</a></div><div class="ttdeci">int getCapienza()</div><div class="ttdoc">Restituisce la capienza massima dell&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00121">Aula.java:121</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a58e0bb12c22b8716067491b0b5daec99"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a58e0bb12c22b8716067491b0b5daec99">it.unisa.uniroom.model.Aula.getPiano</a></div><div class="ttdeci">int getPiano()</div><div class="ttdoc">Restituisce il piano dell&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00110">Aula.java:110</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a7241d7b0d446b2a83407743173fed5ca"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a7241d7b0d446b2a83407743173fed5ca">it.unisa.uniroom.model.Aula.getEdificio</a></div><div class="ttdeci">String getEdificio()</div><div class="ttdoc">Restituisce l&#39;edificio in cui si trova l&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00099">Aula.java:99</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_a84d9c5d1d532f01ce4e27bf68584999c"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a84d9c5d1d532f01ce4e27bf68584999c">it.unisa.uniroom.model.Aula.getCodice</a></div><div class="ttdeci">String getCodice()</div><div class="ttdoc">Restituisce il codice univoco dell&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00077">Aula.java:77</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_aula_html_ada393a70a042aeaf32caff59fcba0779"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#ada393a70a042aeaf32caff59fcba0779">it.unisa.uniroom.model.Aula.getNome</a></div><div class="ttdeci">String getNome()</div><div class="ttdoc">Restituisce il nome dell&#39;aula.</div><div class="ttdef"><b>Definition</b> <a href="_aula_8java_source.html#l00088">Aula.java:88</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service_html"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html">it.unisa.uniroom.service.AulaService</a></div><div class="ttdoc">Gestisce la logica relativa alle aule dell&#39;archivio.</div><div class="ttdef"><b>Definition</b> <a href="_aula_service_8java_source.html#l00038">AulaService.java:38</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form_html_a1ffcd406fac3dc8e95337a51a253faaa"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#a1ffcd406fac3dc8e95337a51a253faaa">it.unisa.uniroom.ui.AulaForm.AulaForm</a></div><div class="ttdeci">AulaForm(AulaService service)</div><div class="ttdoc">Costruisce il form della gestione di un&#39;Aula.</div><div class="ttdef"><b>Definition</b> <a href="#l00094">AulaForm.java:94</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form_html_a45632753760f415cfbbb120ba19510b0"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#a45632753760f415cfbbb120ba19510b0">it.unisa.uniroom.ui.AulaForm.mostraInserimento</a></div><div class="ttdeci">Aula mostraInserimento(Stage proprietario)</div><div class="ttdoc">Apre la finestra modale con i campi vuoti per inserire una nuova Aula.</div><div class="ttdef"><b>Definition</b> <a href="#l00138">AulaForm.java:138</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form_html_abf08ea8fb563f50b3e1b48b63ebfac3e"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1ui_1_1_aula_form.html#abf08ea8fb563f50b3e1b48b63ebfac3e">it.unisa.uniroom.ui.AulaForm.mostraModifica</a></div><div class="ttdeci">Aula mostraModifica(Stage proprietario, Aula aula)</div><div class="ttdoc">Apre la finestra modale precompilata per modificare un&#39;Aula esistente.</div><div class="ttdef"><b>Definition</b> <a href="#l00167">AulaForm.java:167</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>main</b></li><li class="navelem"><b>java</b></li><li class="navelem"><b>it</b></li><li class="navelem"><b>unisa</b></li><li class="navelem"><b>uniroom</b></li><li class="navelem"><b>ui</b></li><li class="navelem"><a href="_aula_form_8java.html">AulaForm.java</a></li>
+    <li class="footer">Generato da <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

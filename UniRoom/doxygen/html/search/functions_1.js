@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['cancellaaula_0',['cancellaAula',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a16ce721ccfe206d4ce5be41f6b2c846a',1,'it::unisa::uniroom::service::AulaService']]],
+  ['cancelladocente_1',['cancellaDocente',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service.html#a8e3c3ad23ef3bb4a3c29f3e30571d176',1,'it::unisa::uniroom::service::DocenteService']]],
+  ['cancellaoccorrenzefuture_2',['cancellaOccorrenzeFuture',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service.html#a55fabb35957fbdc964ae6005541f453f',1,'it::unisa::uniroom::service::PrenotazioneService']]],
+  ['cancellaprenotazione_3',['cancellaPrenotazione',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service.html#af3144e9b3c49fc6006b5d1357ac10e6c',1,'it::unisa::uniroom::service::PrenotazioneService']]],
+  ['carica_4',['carica',['../interfaceit_1_1unisa_1_1uniroom_1_1persistence_1_1_archivio_repository.html#a8cfbab629ecff890a22801c60b0decc0',1,'it.unisa.uniroom.persistence.ArchivioRepository.carica()'],['../classit_1_1unisa_1_1uniroom_1_1persistence_1_1_file_archivio_repository.html#acf2461ead4fb66cc7248b9e922d2e559',1,'it.unisa.uniroom.persistence.FileArchivioRepository.carica()']]],
+  ['cercaaule_5',['cercaAule',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#ac34653c0bb598aa9e96d73913fd5e7a6',1,'it::unisa::uniroom::service::AulaService']]],
+  ['cercaauledisponibili_6',['cercaAuleDisponibili',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_prenotazione_service.html#a40e2b999615f498a69f5a5f19fe47978',1,'it::unisa::uniroom::service::PrenotazioneService']]],
+  ['cercadocenti_7',['cercaDocenti',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service.html#a325a840dd2534272b86c5ccd008480e9',1,'it::unisa::uniroom::service::DocenteService']]],
+  ['compareto_8',['compareTo',['../classit_1_1unisa_1_1uniroom_1_1model_1_1_aula.html#a0de282b38a75a892e87a6006d06c17e5',1,'it.unisa.uniroom.model.Aula.compareTo()'],['../classit_1_1unisa_1_1uniroom_1_1model_1_1_prenotazione.html#a61556901cbf718684e74aa927200071c',1,'it.unisa.uniroom.model.Prenotazione.compareTo()']]],
+  ['confermadialog_9',['ConfermaDialog',['../classit_1_1unisa_1_1uniroom_1_1ui_1_1_conferma_dialog.html#a0f5e74d824608f3a95dc25123e56ef31',1,'it::unisa::uniroom::ui::ConfermaDialog']]],
+  ['conflittiaula_10',['conflittiAula',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni.html#a6e3036f02b59ccb055a20f40102c2e68',1,'it::unisa::uniroom::service::ControlloSovrapposizioni']]],
+  ['conflittidialog_11',['ConflittiDialog',['../classit_1_1unisa_1_1uniroom_1_1ui_1_1_conflitti_dialog.html#a161f3133b8da84231082b9acf1fabb8a',1,'it::unisa::uniroom::ui::ConflittiDialog']]],
+  ['conflittidocente_12',['conflittiDocente',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni.html#ad84bfa8a91c29f60937b4a1b58b9fcb8',1,'it::unisa::uniroom::service::ControlloSovrapposizioni']]],
+  ['contaprenotazioniaula_13',['contaPrenotazioniAula',['../classit_1_1unisa_1_1uniroom_1_1model_1_1_archivio.html#a27873163a0b4e522fab9992cb8898feb',1,'it::unisa::uniroom::model::Archivio']]],
+  ['contaprenotazionicollegate_14',['contaPrenotazioniCollegate',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_aula_service.html#a9d679c8f5659048240fc8bb07696b73f',1,'it.unisa.uniroom.service.AulaService.contaPrenotazioniCollegate()'],['../classit_1_1unisa_1_1uniroom_1_1service_1_1_docente_service.html#abb90802ad3ffd4e42a6c2d4be654d743',1,'it.unisa.uniroom.service.DocenteService.contaPrenotazioniCollegate()']]],
+  ['contaprenotazionidocente_15',['contaPrenotazioniDocente',['../classit_1_1unisa_1_1uniroom_1_1model_1_1_archivio.html#a1654c252e03d581e3c4b953afb773aa9',1,'it::unisa::uniroom::model::Archivio']]],
+  ['controllosovrapposizioni_16',['ControlloSovrapposizioni',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_controllo_sovrapposizioni.html#ae451b9fb72e4ceabd1c919a9af0894e6',1,'it::unisa::uniroom::service::ControlloSovrapposizioni']]]
+];

@@ -1,0 +1,223 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>UniRoom:  File sorgente src/main/java/it/unisa/uniroom/model/Docente.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">UniRoom<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Gestione delle prenotazioni delle aule - Gruppo 13</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generato da Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Cerca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_docente_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Caricamento in corso...</div>
+<div class="SRStatus" id="Searching">Ricerca in corso...</div>
+<div class="SRStatus" id="NoMatches">Nessun risultato</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Docente.java</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>it.unisa.uniroom.model;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> java.io.Serializable;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> java.util.Locale;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html">   29</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a155bc91bad4ef576525682dda6b88004">Docente</a> <span class="keyword">implements</span> Serializable{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="keywordtype">long</span> serialVersionUID = 1L;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">private</span> <span class="keyword">final</span> String email;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">private</span> String nome;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">private</span> String cognome;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a155bc91bad4ef576525682dda6b88004">   56</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a155bc91bad4ef576525682dda6b88004">Docente</a>(String email, String nome, String cognome){</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        this.email = email;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        this.nome = nome;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        this.cognome = cognome;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="foldopen" id="foldopen00072" data-start="{" data-end="}">
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ac8cf123a6031413e90639b19c5a47d2d">   72</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ac8cf123a6031413e90639b19c5a47d2d">getEmail</a>(){</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">return</span> this.email;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="foldopen" id="foldopen00086" data-start="{" data-end="}">
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad53e1ff7316a6affbf76a7415f391f27">   86</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad53e1ff7316a6affbf76a7415f391f27">getNome</a>(){</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordflow">return</span> this.nome;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    }</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a58cee3d4ae9e6564d34f5efe16bfd320">  100</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a58cee3d4ae9e6564d34f5efe16bfd320">getCognome</a>(){</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">return</span> this.cognome;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="foldopen" id="foldopen00114" data-start="{" data-end="}">
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a5244186e9532292930056b823610c283">  114</a></span>    <span class="keyword">public</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a5244186e9532292930056b823610c283">setNome</a>(String nome){</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        this.nome = nome;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
+<div class="foldopen" id="foldopen00128" data-start="{" data-end="}">
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad2cf1272bbc9ce55a716957e9a981c62">  128</a></span>    <span class="keyword">public</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad2cf1272bbc9ce55a716957e9a981c62">setCognome</a>(String cognome){</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        this.cognome = cognome;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    @Override</div>
+<div class="foldopen" id="foldopen00146" data-start="{" data-end="}">
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#af52420d136de0a9e38198e09ffa5ea6d">  146</a></span>    <span class="keyword">public</span> <span class="keywordtype">boolean</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#af52420d136de0a9e38198e09ffa5ea6d">equals</a>(Object o){</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">if</span> (<span class="keyword">this</span> == o) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keywordflow">if</span> (!(o instanceof <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a155bc91bad4ef576525682dda6b88004">Docente</a>)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">return</span> email.equalsIgnoreCase(((<a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a155bc91bad4ef576525682dda6b88004">Docente</a>) o).email);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    }</div>
+</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    @Override</div>
+<div class="foldopen" id="foldopen00163" data-start="{" data-end="}">
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad7220545e6041cea0e5eb5d41539c077">  163</a></span>    <span class="keyword">public</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad7220545e6041cea0e5eb5d41539c077">hashCode</a>(){</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        <span class="keywordflow">return</span> email.toLowerCase(Locale.ROOT).hashCode();</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    }</div>
+</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>}</div>
+</div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_a155bc91bad4ef576525682dda6b88004"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a155bc91bad4ef576525682dda6b88004">it.unisa.uniroom.model.Docente.Docente</a></div><div class="ttdeci">Docente(String email, String nome, String cognome)</div><div class="ttdoc">Crea un docente.</div><div class="ttdef"><b>Definition</b> <a href="#l00056">Docente.java:56</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_a5244186e9532292930056b823610c283"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a5244186e9532292930056b823610c283">it.unisa.uniroom.model.Docente.setNome</a></div><div class="ttdeci">void setNome(String nome)</div><div class="ttdoc">Imposta il nome; usato dalla modifica del docente.</div><div class="ttdef"><b>Definition</b> <a href="#l00114">Docente.java:114</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_a58cee3d4ae9e6564d34f5efe16bfd320"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#a58cee3d4ae9e6564d34f5efe16bfd320">it.unisa.uniroom.model.Docente.getCognome</a></div><div class="ttdeci">String getCognome()</div><div class="ttdoc">Restituisce il cognome del docente.</div><div class="ttdef"><b>Definition</b> <a href="#l00100">Docente.java:100</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_ac8cf123a6031413e90639b19c5a47d2d"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ac8cf123a6031413e90639b19c5a47d2d">it.unisa.uniroom.model.Docente.getEmail</a></div><div class="ttdeci">String getEmail()</div><div class="ttdoc">Restituisce l&#39;e-mail del docente.</div><div class="ttdef"><b>Definition</b> <a href="#l00072">Docente.java:72</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_ad2cf1272bbc9ce55a716957e9a981c62"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad2cf1272bbc9ce55a716957e9a981c62">it.unisa.uniroom.model.Docente.setCognome</a></div><div class="ttdeci">void setCognome(String cognome)</div><div class="ttdoc">Imposta il cognome; usato dalla modifica del docente.</div><div class="ttdef"><b>Definition</b> <a href="#l00128">Docente.java:128</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_ad53e1ff7316a6affbf76a7415f391f27"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad53e1ff7316a6affbf76a7415f391f27">it.unisa.uniroom.model.Docente.getNome</a></div><div class="ttdeci">String getNome()</div><div class="ttdoc">Restituisce il nome del docente.</div><div class="ttdef"><b>Definition</b> <a href="#l00086">Docente.java:86</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_ad7220545e6041cea0e5eb5d41539c077"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#ad7220545e6041cea0e5eb5d41539c077">it.unisa.uniroom.model.Docente.hashCode</a></div><div class="ttdeci">int hashCode()</div><div class="ttdoc">Codice hash coerente con equals(): calcolato sull&#39;e-mail in minuscolo.</div><div class="ttdef"><b>Definition</b> <a href="#l00163">Docente.java:163</a></div></div>
+<div class="ttc" id="aclassit_1_1unisa_1_1uniroom_1_1model_1_1_docente_html_af52420d136de0a9e38198e09ffa5ea6d"><div class="ttname"><a href="classit_1_1unisa_1_1uniroom_1_1model_1_1_docente.html#af52420d136de0a9e38198e09ffa5ea6d">it.unisa.uniroom.model.Docente.equals</a></div><div class="ttdeci">boolean equals(Object o)</div><div class="ttdoc">Due docenti sono uguali se hanno la stessa e-mail, senza distinguere maiuscole e minuscole.</div><div class="ttdef"><b>Definition</b> <a href="#l00146">Docente.java:146</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>main</b></li><li class="navelem"><b>java</b></li><li class="navelem"><b>it</b></li><li class="navelem"><b>unisa</b></li><li class="navelem"><b>uniroom</b></li><li class="navelem"><b>model</b></li><li class="navelem"><b>Docente.java</b></li>
+    <li class="footer">Generato da <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

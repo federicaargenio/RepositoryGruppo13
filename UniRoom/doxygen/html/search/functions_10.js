@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['validaarchivio_0',['validaArchivio',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a2a5ef271a720bc2a58a676fc8a0bdba2',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validaaula_1',['validaAula',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a37ff87837c489f5ad2164696da4f399e',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validacapienzaminima_2',['validaCapienzaMinima',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#aae64c64f0c3b856f19f7bb0304b38651',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validacodiceaula_3',['validaCodiceAula',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#acce0331b72013cea481ab0f84144eb39',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validadata_4',['validaData',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a5b61a02bd844a3893d24fb470421b1cc',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validadatatermine_5',['validaDataTermine',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a7561026864db7c35c07599d085aca0ff',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validadocente_6',['validaDocente',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a2923de3a7e27650a17347132e9f7b38a',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validaemail_7',['validaEmail',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#ae447eb2b150d63b02458c5d455e6085c',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validafascia_8',['validaFascia',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a7d6c2a78f1936ea0036415fdf919805f',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validaintero_9',['validaIntero',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#abfdf425a74aa063873caaea2b7d7dd50',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validanumerooccorrenze_10',['validaNumeroOccorrenze',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#adad1a12be9129ca8c415f35a55350191',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validaprenotazione_11',['validaPrenotazione',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#add90cb0cfa54cb8a4d2ee53e21ce5c78',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validatesto_12',['validaTesto',['../classit_1_1unisa_1_1uniroom_1_1service_1_1_validatore.html#a027b8aefb7c8bd1ee45b42c0a36994d2',1,'it::unisa::uniroom::service::Validatore']]],
+  ['validazioneexception_13',['ValidazioneException',['../classit_1_1unisa_1_1uniroom_1_1exception_1_1_validazione_exception.html#a43bfcf8123361f9603f8c93e2d829d3a',1,'it::unisa::uniroom::exception::ValidazioneException']]],
+  ['vincolointegritaexception_14',['VincoloIntegritaException',['../classit_1_1unisa_1_1uniroom_1_1exception_1_1_vincolo_integrita_exception.html#ad4e02d801ea26b9e9bd06fa0d0704e1c',1,'it::unisa::uniroom::exception::VincoloIntegritaException']]],
+  ['vistaaule_15',['VistaAule',['../classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_aule.html#a247efefc1d1d2547f430f2c46c02c274',1,'it::unisa::uniroom::ui::VistaAule']]],
+  ['vistadisponibilita_16',['VistaDisponibilita',['../classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_disponibilita.html#a61fd42039fe1aacbe01b6db7f4bcb6ea',1,'it::unisa::uniroom::ui::VistaDisponibilita']]],
+  ['vistadocenti_17',['VistaDocenti',['../classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_docenti.html#a2c4181c26ae762f97e9dfa584c36a7a8',1,'it::unisa::uniroom::ui::VistaDocenti']]],
+  ['vistaprenotazioni_18',['VistaPrenotazioni',['../classit_1_1unisa_1_1uniroom_1_1ui_1_1_vista_prenotazioni.html#aa50cd388ed9db7bd2b4a012f620217bf',1,'it::unisa::uniroom::ui::VistaPrenotazioni']]]
+];
