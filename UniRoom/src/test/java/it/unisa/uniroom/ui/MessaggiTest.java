@@ -46,7 +46,7 @@ public class MessaggiTest {
     public void testCostantiMessaggi() {
         assertEquals("Nessuna aula trovata", Messaggi.INFO_NESSUNA_AULA);
         assertEquals("Nessun docente trovato", Messaggi.INFO_NESSUN_DOCENTE);
-        assertEquals("Nessuna prenotazione trovato", Messaggi.INFO_NESSUNA_PRENOTAZIONE);
+        assertEquals("Nessuna prenotazione trovata", Messaggi.INFO_NESSUNA_PRENOTAZIONE);
         assertEquals("Nessuna aula disponibile", Messaggi.INFO_NESSUNA_AULA_DISPONIBILE);
         assertTrue(Messaggi.ERR_SOVRAPPOSIZIONE.contains("Aula o docente"));
         assertEquals("Operazione completata e archivio salvato.", Messaggi.SUCC_SALVATAGGIO);
