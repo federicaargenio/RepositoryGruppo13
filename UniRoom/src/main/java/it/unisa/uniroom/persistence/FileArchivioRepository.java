@@ -22,13 +22,13 @@ import java.nio.file.StandardCopyOption;
 
 /**
  * @brief Implementazione concreta dell'interfaccia {@link ArchivioRepository} basata su file system.
- * 
- * Gestisce la persistenza dell'oggetto {@link Archivio} su file binario, 
+ *
+ * Gestisce la persistenza dell'oggetto {@link Archivio} su file binario,
  * supportando sia la configurazione di default che percorsi di file personalizzati.
- * 
+ *
  * @see Archivio
  * @see ArchivioRepository
- * 
+ *
  * @author Federica Argenio
  */
 public class FileArchivioRepository implements ArchivioRepository {
@@ -47,61 +47,60 @@ public class FileArchivioRepository implements ArchivioRepository {
 
     /**
      * @brief Costruttore di default.
-     * 
-     * Inizializza il repository utilizzando i parametri predefiniti di cartella e file.
+     *
+     * Inizializza il repository utilizzando i parametri predefiniti di cartella e file
+     * all'interno della home dell'utente.
      * Se la cartella di default non esiste sul file system, provvede a crearla.
-     * 
+     *
      * @pre nessuna.
      * @post Viene istanziato un repository configurato sul file di default.
      */
     public FileArchivioRepository(){
-        File dir = new File(NOME_CARTELLA);
+        File dir = new File(System.getProperty("user.home"), NOME_CARTELLA);
         if(!dir.exists()){
-            dir.mkdir();
+            dir.mkdirs();
         }
         this.file = new File(dir, NOME_FILE);
     }
-    
+
     /**
      * @brief Costruttore con file personalizzato.
-     * 
+     *
      * @param file l'oggetto {@link File} da utilizzare per la persistenza (es. in ambiente di test).
-     * 
+     *
      * @pre file != null.
      * @post Viene istanziato un repository puntante al file specificato.
      */
     public FileArchivioRepository(File file){
         this.file = file;
     }
-    
+
     /**
      * @throws it.unisa.uniroom.exception.PersistenzaException
      * @brief Carica l'archivio dallo storage persistente.
-     * 
+     *
      * @return l'istanza di {@link Archivio} caricata dal file.
-     * 
+     *
      * @pre nessuna.
      * @post Restituisce un oggetto Archivio valido letto dal supporto persistente.
      */
     @Override
     public Archivio carica() throws PersistenzaException{
-        //Se il file non esiste già, viene creato e salvato un archivio vuoto (ad esempio al primo avvio);
-        if(!file.exists()){
+        if (!file.exists()){
             Archivio archivioVuoto = new Archivio();
             salva(archivioVuoto);
             return archivioVuoto;
         }
-        
-        //Lettura del file binario con il pattern Decorator
+
         try(ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))){
             Archivio archivio = (Archivio) ois.readObject();
-            
+
             Validatore.validaArchivio(archivio);
             ControlloSovrapposizioni controllo = new ControlloSovrapposizioni(archivio);
             if(controllo.esistonoSovrapposizioni()){
-                throw new PersistenzaException(file, new Exception ("Il file contiene sovrapposizioni non valide."));
+                throw new PersistenzaException(file, new Exception("Il file contiene sovrapposizioni non valide."));
             }
-            
+
             return archivio;
         }catch(Exception e) {
             throw new PersistenzaException(file, e);
@@ -111,56 +110,62 @@ public class FileArchivioRepository implements ArchivioRepository {
     /**
      * @throws it.unisa.uniroom.exception.PersistenzaException
      * @brief Salva lo stato corrente dell'archivio nello storage persistente.
-     * 
+     *
      * @param archivio l'oggetto {@link Archivio} da memorizzare.
-     * 
+     *
      * @pre archivio != null.
-     * @post Lo stato dell'archivio viene scritto e persistito sul file system.
+     * @post Lo stato dell'archivio viene scritto e spostato atomicamente sul file system.
      */
     @Override
     public void salva(Archivio archivio) throws PersistenzaException{
         if(archivio == null){
-            throw new IllegalArgumentException("L'archivio da salvare non può essere null.");
+            throw new IllegalArgumentException("L'archivio da salvare non puÃ² essere null.");
         }
-        
-        //Creiamo un file temporaneno nella stessa cartella del file principale 
+
         File parentDir = file.getParentFile();
         if(parentDir != null && !parentDir.exists()){
             parentDir.mkdirs();
         }
-        
+
         File fileTemp = new File (parentDir, file.getName() + NOME_FILE_TEMP);
-        
+
         //Scrittura su fileTemp
         try(ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(fileTemp)))){
             oos.writeObject(archivio);
             oos.flush();
         } catch (IOException e) {
-            throw new PersistenzaException(fileTemp, e);
-        }
-        
-        //Sostituzione atomica del file temporaneo (fileTemp) al file definitivo (file)
-        try{
-            Files.move(fileTemp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);      
-        } catch (IOException e){
-            try{
-                Files.move(fileTemp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException ex){
-                throw new PersistenzaException(file, ex);
+            try {
+                Files.deleteIfExists(fileTemp.toPath());
+            } catch (IOException ignored) {
             }
+            throw new PersistenzaException(file, e);
+        }
+
+        try{
+            Files.move(
+                    fileTemp.toPath(),
+                    file.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE
+            );
+        } catch (IOException e){
+            try {
+                Files.deleteIfExists(fileTemp.toPath());
+            } catch (IOException ignored) {
+            }
+            throw new PersistenzaException(file, e);
         }
     }
-    
+
     /**
      * @brief Restituisce il file associato al repository.
-     * 
+     *
      * @return l'oggetto {@link File} corrispondente al percorso di salvataggio attuale.
-     * 
+     *
      * @pre nessuna.
      * @post Lo stato del repository non cambia.
      */
-    public File getPercorsoFile(){
+    public File getPercorsoFile() {
         return file;
     }
-    
 }
