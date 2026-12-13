@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @file FileArchivioRepositoryTest.java
  * @class FileArchivioRepositoryTest
- * @brief Suite di test unitari JUnit 5 per {@link FileArchivioRepository}.
+ * @brief Suite di test unitari JUnit per {@link FileArchivioRepository}.
  *
  * Verifica caricamento, salvataggio atomico su file, creazione del file al primo avvio,
  * gestione di file corrotti o con sovrapposizioni tramite {@link PersistenzaException} e
