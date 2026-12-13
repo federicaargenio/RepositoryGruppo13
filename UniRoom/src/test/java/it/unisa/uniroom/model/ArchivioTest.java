@@ -183,7 +183,7 @@ public class ArchivioTest {
                 data, LocalTime.of(9, 0), LocalTime.of(10, 0)
         );
         Prenotazione p2 = new Prenotazione(
-                "P2", "A1", "MARIO.ROSSI@UNISA.IT",
+                "P2", "A1", "m.rossi@unisa.it",
                 TipoAttivita.ESAME, "Appello Analisi 1",
                 data, LocalTime.of(11, 0), LocalTime.of(12, 0)
         );
