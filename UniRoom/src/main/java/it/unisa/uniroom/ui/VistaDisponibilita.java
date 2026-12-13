@@ -104,13 +104,11 @@ public class VistaDisponibilita {
         List<LocalTime> fasceInizio = new ArrayList<>();
         List<LocalTime> fasceFine = new ArrayList<>();
         
-        LocalTime t = LocalTime.of(8, 0);
-        LocalTime chiusura = LocalTime.of(20, 0);
-        
-        while (t.isBefore(chiusura)){
-            fasceInizio.add(t);
-            t = t.plusMinutes(15);
-            fasceFine.add(t);
+        for(int slot = 0; slot <95; slot ++){
+            LocalTime inizioSlot = LocalTime.MIDNIGHT.plusMinutes(slot * 15L);
+            LocalTime fineSlot = inizioSlot.plusMinutes(15);
+            fasceInizio.add(inizioSlot);
+            fasceFine.add(fineSlot);
         }
         
         listaInizio = new ListView<>(FXCollections.observableArrayList(fasceInizio));

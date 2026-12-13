@@ -12,6 +12,9 @@ import it.unisa.uniroom.service.AulaService;
 import it.unisa.uniroom.service.ControlloSovrapposizioni;
 import it.unisa.uniroom.service.DocenteService;
 import it.unisa.uniroom.service.PrenotazioneService;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -19,6 +22,7 @@ import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TableView;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,15 +34,16 @@ import static org.junit.jupiter.api.Assertions.*;
  * @class VistaDisponibilitaTest
  * @brief Suite di test unitari per il pannello grafico {@link VistaDisponibilita}.
  *
- * Verifica la convalida dei parametri del costruttore e la corretta inizializzazione
- * del nodo radice e della tabella delle aule disponibili.
+ * Verifica la convalida dei parametri del costruttore, la corretta inizializzazione
+ * del nodo radice e della tabella delle aule disponibili, nonché l'intervallo orario
+ * completo (00:00-23:30 per l'inizio, 00:15-23:45 per la fine a passi di 15 minuti).
  *
  * @see it.unisa.uniroom.ui.VistaDisponibilita
  * @see it.unisa.uniroom.service.PrenotazioneService
  * @see it.unisa.uniroom.ui.PrenotazioneForm
  *
  * @author Samira Castellano
- * @version 1.0
+ * @version 1.1
  */
 public class VistaDisponibilitaTest {
 
@@ -134,6 +139,26 @@ public class VistaDisponibilitaTest {
     }
 
     /**
+     * @brief Raccoglie ricorsivamente tutte le {@link ListView} di orari presenti nel nodo radice.
+     *
+     * @param radice Il nodo {@link Parent} da ispezionare.
+     * @param risultato Lista in cui accumulare le {@link ListView} trovate.
+     *
+     * @pre I parametri radice e risultato non sono nulli.
+     * @post La lista risultato contiene tutte le ListView discendenti dal nodo radice.
+     */
+    @SuppressWarnings("unchecked")
+    private void raccogliListView(Parent radice, List<ListView<LocalTime>> risultato) {
+        for (Node n : radice.getChildrenUnmodifiable()) {
+            if (n instanceof ListView) {
+                risultato.add((ListView<LocalTime>) n);
+            } else if (n instanceof Parent) {
+                raccogliListView((Parent) n, risultato);
+            }
+        }
+    }
+
+    /**
      * @brief Verifica che passare parametri nulli al costruttore sollevi {@link NullPointerException}.
      *
      * @throws Exception Se si verifica un errore sul thread JavaFX.
@@ -163,12 +188,13 @@ public class VistaDisponibilitaTest {
     }
 
     /**
-     * @brief Verifica la corretta inizializzazione del nodo grafico e della tabella inizialmente vuota.
+     * @brief Verifica l'inizializzazione del nodo grafico, della tabella e delle fasce orarie 00:00-23:45.
      *
      * @throws Exception Se si verifica un errore sul thread JavaFX.
      *
      * @pre nessuna.
-     * @post Il nodo radice non è nullo e la tabella delle aule disponibili è inizialmente vuota.
+     * @post Il nodo radice non è nullo, la tabella è inizialmente vuota e le due liste orarie
+     *       coprono rispettivamente 00:00-23:30 e 00:15-23:45 a passi di 15 minuti (95 slot ciascuna).
      */
     @Test
     public void testInizializzazioneNodoETabella() throws Exception {
@@ -181,6 +207,21 @@ public class VistaDisponibilitaTest {
             TableView<Aula> tabella = trovaTabella(nodo);
             assertNotNull(tabella);
             assertTrue(tabella.getItems().isEmpty());
+
+            List<ListView<LocalTime>> listeOrari = new ArrayList<>();
+            raccogliListView(nodo, listeOrari);
+            assertEquals(2, listeOrari.size());
+
+            ListView<LocalTime> listaInizio = listeOrari.get(0);
+            ListView<LocalTime> listaFine = listeOrari.get(1);
+
+            assertEquals(95, listaInizio.getItems().size());
+            assertEquals(LocalTime.of(0, 0), listaInizio.getItems().get(0));
+            assertEquals(LocalTime.of(23, 30), listaInizio.getItems().get(94));
+
+            assertEquals(95, listaFine.getItems().size());
+            assertEquals(LocalTime.of(0, 15), listaFine.getItems().get(0));
+            assertEquals(LocalTime.of(23, 45), listaFine.getItems().get(94));
         });
     }
 }
