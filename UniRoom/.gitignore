@@ -9,3 +9,6 @@ nb-configuration.xml
 # File di sistema
 .DS_Store
 Thumbs.db
+
+#Archivio dei dati generato dall'applicazione
+*.dat
