@@ -355,6 +355,7 @@ public class PrenotazioneForm {
         }
         finestra.setTitle("Nuova prenotazione");
         finestra.setScene(new Scene(griglia));
+        finestra.getScene().getStylesheets().add(getClass().getResource("/stile.css").toExternalForm());
         finestra.setOnCloseRequest(e -> risultato = null);
     }
 
