@@ -1,0 +1,25 @@
+@startuml UC09_Visualizzare_docenti
+title UC-09 Visualizzare docenti
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaDocenti" as V
+control ":DocenteService" as S
+entity ":Archivio" as A
+
+U -> V : apre l'area «Docenti»
+activate V
+V -> S : elencaDocenti()
+activate S
+S -> A : getDocenti()
+A --> S : copia dell'elenco dei docenti
+S -> S : ordina con ORDINE_DOCENTI\n(cognome, poi nome)
+S --> V : List<Docente>
+deactivate S
+alt lista vuota (A1)
+  V --> U : «Nessun docente trovato» al posto della tabella\ne accesso a «Nuovo docente» (UC-06)
+else almeno un docente
+  V --> U : tabella (cognome, nome, e-mail)\ne numero di docenti sopra l'elenco
+end
+deactivate V
+@enduml

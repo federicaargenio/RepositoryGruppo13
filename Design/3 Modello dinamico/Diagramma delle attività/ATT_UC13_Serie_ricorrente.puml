@@ -1,0 +1,55 @@
+@startuml ATT_UC13_Serie_ricorrente
+title Diagramma delle attività: inserimento di una serie ricorrente (UC-13)
+
+|Responsabile di segreteria|
+start
+:Sceglie «Nuova prenotazione»
+e spunta «Ricorrente settimanale»;
+|PrenotazioneForm|
+:Mostra il campo «Data di termine»;
+repeat
+  |Responsabile di segreteria|
+  :Compila i campi, indica la data di termine e conferma;
+  |PrenotazioneService|
+  :Valida campi e regole temporali
+  (validaPrenotazione, validaDataTermine);
+  if (dati validi?) then (sì)
+    :Calcola le date delle occorrenze
+    (+7 giorni fino alla data di termine inclusa);
+    :Controlla il numero di occorrenze
+    (Validatore.validaNumeroOccorrenze);
+    if (occorrenze <= 53?) then (sì)
+      while (altre date da controllare?) is (sì)
+        |ControlloSovrapposizioni|
+        :Cerca i conflitti di aula e di docente
+        per la data (UC-19);
+        |PrenotazioneService|
+        :Aggiunge i conflitti trovati all'elenco;
+      endwhile (no)
+      if (elenco dei conflitti vuoto?) then (sì)
+        :Genera l'idSerie e crea tutte le occorrenze;
+        :Aggiunge le occorrenze all'Archivio;
+        |FileArchivioRepository|
+        :Salva l'archivio una sola volta (UC-17);
+        note right
+          se la scrittura fallisce le occorrenze
+          restano in memoria (RF-PER-05)
+        end note
+      else (no)
+        |PrenotazioneForm|
+        :Mostra la tabella dei conflitti
+        (nessuna occorrenza registrata);
+      endif
+    else (no)
+      |PrenotazioneForm|
+      :Segnala il limite di 53 occorrenze;
+    endif
+  else (no)
+    |PrenotazioneForm|
+    :Mostra la regola violata accanto al campo;
+  endif
+repeat while (serie registrata?) is (no) not (sì)
+|PrenotazioneForm|
+:Mostra la conferma con il numero di occorrenze create;
+stop
+@enduml

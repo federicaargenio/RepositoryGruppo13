@@ -1,0 +1,61 @@
+@startuml UC06_Inserire_docente
+title UC-06 Inserire docente
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaDocenti" as V
+boundary ":DocenteForm" as F
+control ":DocenteService" as S
+control "Validatore" as Val
+entity ":Archivio" as A
+participant ":ArchivioRepository" as R
+
+U -> V : clic su «Nuovo»
+activate V
+V -> F : mostraInserimento(stage)
+activate F
+F --> U : modulo vuoto (e-mail, nome, cognome)
+note right of F
+  «Annulla» (Esc) chiude il modulo in ogni momento:
+  mostraInserimento restituisce null e il service
+  non viene chiamato (A3, archivio invariato).
+end note
+
+loop finché il docente non è inserito o l'utente non annulla
+  U -> F : compila i campi e conferma (Invio)
+  F -> S : inserisciDocente(email, nome, cognome)
+  activate S
+  S -> Val : normalizza(...) e validaDocente(email, nome, cognome)
+  alt dati non validi
+    Val --> S : ValidazioneException(campo, regola)
+    S --> F : ValidazioneException
+    F --> U : messaggio accanto al campo,\ngli altri valori restano
+  else dati validi
+    S -> A : trovaDocente(email)
+    A --> S : docente oppure null
+    alt e-mail già presente
+      S --> F : ElementoDuplicatoException(email)
+      F --> U : messaggio accanto al campo e-mail
+    else e-mail non presente
+      create entity "d:Docente" as D
+      S -> D : new Docente(email, nome, cognome)
+      S -> A : aggiungiDocente(d)
+      ref over S, R : UC-17 Salvare archivio: repository.salva(archivio)
+      alt salvataggio riuscito
+        S --> F : d
+      else salvataggio fallito
+        S --> F : PersistenzaException(percorsoFile, causa)
+        F --> U : errore con causa e percorso\n(il docente resta in memoria)
+      end
+    end
+  end
+  deactivate S
+end
+
+F --> V : docente inserito (null se annullato)
+deactivate F
+V -> S : elencaDocenti()
+S --> V : List<Docente>
+V --> U : messaggio di esito e tabella aggiornata
+deactivate V
+@enduml

@@ -1,0 +1,57 @@
+@startuml UC12_Inserire_prenotazione_singola
+title UC-12 Inserire prenotazione singola
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":PrenotazioneForm" as PF
+boundary ":ConflittiDialog" as CD
+control ":PrenotazioneService" as PS
+control "Validatore" as Val
+control ":ControlloSovrapposizioni" as CS
+entity ":Archivio" as A
+participant ":ArchivioRepository" as R
+
+U -> PF : clic su «Nuova prenotazione»\n(oppure «Prenota» da UC-11, con campi già compilati)
+activate PF
+PF -> PF : carica gli elenchi di aule e docenti\n(AulaService.elencaAule(), DocenteService.elencaDocenti())
+alt nessuna aula o nessun docente (A1)
+  PF --> U : avviso e proposta di UC-01 / UC-06
+else elenchi non vuoti
+  PF --> U : modulo (aula, docente, tipo di attività,\ndenominazione, data, ora di inizio, ora di fine)
+  loop finché la prenotazione non è registrata o l'utente non annulla
+    U -> PF : compila i campi e conferma
+    PF -> PS : inserisciPrenotazione(codiceAula, emailDocente, tipo,\ndenominazione, data, inizio, fine, adesso)
+    activate PS
+    PS -> Val : validaPrenotazione(tipo, denominazione, data, inizio, fine, adesso)
+    alt dato non valido (A2)
+      Val --> PS : ValidazioneException(campo, regola)
+      PS --> PF : ValidazioneException
+      PF --> U : regola violata accanto al campo
+    else dati validi
+      PS -> A : trovaAula(codiceAula), trovaDocente(emailDocente)
+      note right of PS : se uno dei due è null:\nElementoNonTrovatoException (RF-DAT-03)
+      PS -> CS : conflittiAula(...), conflittiDocente(...)
+      ref over CS, A : UC-19 Verificare sovrapposizioni
+      CS --> PS : conflittiAula, conflittiDocente
+      alt almeno un conflitto (A3)
+        PS --> PF : SovrapposizioneException(conflittiAula, conflittiDocente)
+        PF -> CD : mostra(conflittiAula, conflittiDocente)
+        activate CD
+        CD --> U : tabella: data, orario, aula, docente, motivo\n(aula occupata, docente occupato o entrambi)
+        deactivate CD
+      else nessun conflitto
+        PS -> A : generaIdPrenotazione()
+        A --> PS : id
+        create entity "p:Prenotazione" as P
+        PS -> P : new Prenotazione(id, codiceAula, emailDocente,\ntipo, denominazione, data, inizio, fine)
+        PS -> A : aggiungiPrenotazioni([p])
+        ref over PS, R : UC-17 Salvare archivio
+        PS --> PF : p (oppure PersistenzaException)
+        PF --> U : messaggio di conferma
+      end
+    end
+    deactivate PS
+  end
+end
+deactivate PF
+@enduml

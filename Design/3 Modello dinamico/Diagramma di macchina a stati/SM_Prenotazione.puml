@@ -1,0 +1,18 @@
+@startuml SM_Prenotazione
+title Diagramma di macchina a stati: prenotazione
+
+state Futura
+Futura : inizio > istante corrente
+Futura : aula e docente occupati nella fascia
+state Passata
+Passata : inizio <= istante corrente
+Passata : resta nell'archivio
+
+[*] --> Futura : inserimento (UC-12, UC-13)\n[inizio > adesso]
+Futura --> Passata : when(adesso >= inizio)
+Futura --> [*] : cancellaPrenotazione (UC-15)
+Futura --> [*] : cancellaOccorrenzeFuture (UC-16)\n[fa parte di una serie]
+Passata --> [*] : cancellaPrenotazione (UC-15)
+
+note "In entrambi gli stati la prenotazione impedisce\nla cancellazione dell'aula e del docente (AS-07)." as N1
+@enduml

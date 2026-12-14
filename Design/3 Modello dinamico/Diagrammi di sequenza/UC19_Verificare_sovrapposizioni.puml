@@ -1,0 +1,40 @@
+@startuml UC19_Verificare_sovrapposizioni
+title UC-19 Verificare sovrapposizioni
+hide footbox
+
+control ":PrenotazioneService" as PS
+control ":ControlloSovrapposizioni" as CS
+entity ":Archivio" as A
+
+PS -> CS : conflittiAula(codiceAula, data, inizio, fine)
+activate CS
+CS -> A : getPrenotazioniInData(data)
+A --> CS : prenotazioni del giorno
+loop per ogni prenotazione p del giorno
+  opt stessa aula AND p.inizio < fine AND p.fine > inizio
+    CS -> CS : aggiunge p ai conflitti di aula
+  end
+end
+CS --> PS : List<Prenotazione> conflittiAula
+deactivate CS
+
+opt docente specificato (non in UC-11, A1)
+  PS -> CS : conflittiDocente(emailDocente, data, inizio, fine)
+  activate CS
+  CS -> A : getPrenotazioniInData(data)
+  A --> CS : prenotazioni del giorno
+  loop per ogni prenotazione p del giorno
+    opt stesso docente AND p.inizio < fine AND p.fine > inizio
+      CS -> CS : aggiunge p ai conflitti di docente
+    end
+  end
+  CS --> PS : List<Prenotazione> conflittiDocente
+  deactivate CS
+end
+
+note over PS, A
+  Intervalli semiaperti [inizio, fine) (AS-03): due prenotazioni adiacenti
+  non sono in conflitto. Codice aula ed e-mail si confrontano senza
+  distinguere maiuscole e minuscole. Liste vuote = nessun conflitto.
+end note
+@enduml

@@ -1,0 +1,57 @@
+@startuml UC13_Inserire_prenotazione_ricorrente
+title UC-13 Inserire prenotazione ricorrente
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":PrenotazioneForm" as PF
+boundary ":ConflittiDialog" as CD
+control ":PrenotazioneService" as PS
+control "Validatore" as Val
+control ":ControlloSovrapposizioni" as CS
+entity ":Archivio" as A
+participant ":ArchivioRepository" as R
+
+U -> PF : spunta «Ricorrente settimanale»
+activate PF
+PF --> U : mostra il campo «Data di termine»
+loop finché la serie non è registrata o l'utente non annulla
+  U -> PF : compila i campi, indica la data di termine e conferma
+  PF -> PS : inserisciSerie(codiceAula, emailDocente, tipo, denominazione,\ndata, inizio, fine, dataTermine, adesso)
+  activate PS
+  PS -> Val : validaPrenotazione(tipo, denominazione, data, inizio, fine, adesso)
+  PS -> Val : validaDataTermine(data, dataTermine)
+  PS -> PS : calcolaDate(data, dataTermine)\n(data + 7 giorni alla volta, fino a dataTermine inclusa)
+  PS -> Val : validaNumeroOccorrenze(date.size())
+  alt dato non valido oppure più di 53 date (A1, A2)
+    PS --> PF : ValidazioneException(campo, regola)
+    PF --> U : regola violata (per esempio il limite di 53 occorrenze)
+  else dati validi
+    loop per ogni data d della serie
+      PS -> CS : conflittiAula(codiceAula, d, inizio, fine)\nconflittiDocente(emailDocente, d, inizio, fine)
+      ref over CS, A : UC-19 Verificare sovrapposizioni
+      CS --> PS : conflitti dell'occorrenza
+      PS -> PS : accumula i conflitti
+    end
+    alt almeno un'occorrenza in conflitto (A3)
+      PS --> PF : SovrapposizioneException(conflittiAula, conflittiDocente)
+      note right of PS : nessuna occorrenza creata\n(RF-PRE-08)
+      PF -> CD : mostra(conflittiAula, conflittiDocente)
+      CD --> U : tabella di tutte le occorrenze in conflitto
+    else nessun conflitto
+      PS -> A : generaIdSerie()
+      A --> PS : idSerie
+      loop per ogni data d della serie
+        PS -> A : generaIdPrenotazione()
+        create entity "occ:Prenotazione" as P
+        PS -> P : new Prenotazione(id, ..., d, inizio, fine, idSerie, dataTermine)
+      end
+      PS -> A : aggiungiPrenotazioni(occorrenze)
+      ref over PS, R : UC-17 Salvare archivio (una sola volta)
+      PS --> PF : occorrenze (oppure PersistenzaException)
+      PF --> U : conferma con il numero di occorrenze create
+    end
+  end
+  deactivate PS
+end
+deactivate PF
+@enduml

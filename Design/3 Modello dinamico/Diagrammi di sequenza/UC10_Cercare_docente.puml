@@ -1,0 +1,30 @@
+@startuml UC10_Cercare_docente
+title UC-10 Cercare docente
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaDocenti" as V
+control ":DocenteService" as S
+entity ":Archivio" as A
+
+U -> V : compila cognome (anche parziale) e/o e-mail\ne clic su «Cerca»
+activate V
+V -> S : cercaDocenti(cognome, email)
+activate S
+S -> A : getDocenti()
+A --> S : copia dell'elenco dei docenti
+alt nessun criterio compilato (A2)
+  S -> S : nessun filtro (stesso risultato di elencaDocenti())
+else almeno un criterio
+  S -> S : filtra in AND: cognome contiene il testo,\ne-mail uguale (senza distinguere maiuscole)
+end
+S -> S : ordina con ORDINE_DOCENTI\n(cognome, poi nome)
+S --> V : List<Docente>
+deactivate S
+alt lista vuota (A1)
+  V --> U : «Nessun docente trovato» al posto della tabella
+else almeno un docente
+  V --> U : tabella dei docenti trovati\ne numero di docenti sopra l'elenco
+end
+deactivate V
+@enduml

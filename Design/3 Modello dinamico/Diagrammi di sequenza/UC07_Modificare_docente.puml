@@ -1,0 +1,47 @@
+@startuml UC07_Modificare_docente
+title UC-07 Modificare docente
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaDocenti" as V
+boundary ":DocenteForm" as F
+control ":DocenteService" as S
+control "Validatore" as Val
+entity ":Archivio" as A
+entity "d:Docente" as D
+participant ":ArchivioRepository" as R
+
+U -> V : seleziona un docente e clic su «Modifica»
+activate V
+V -> F : mostraModifica(stage, d)
+activate F
+F --> U : modulo precompilato\n(campo e-mail disabilitato, AS-08)
+note right of F : «Annulla» (Esc) chiude il modulo\nsenza chiamare il service (A2)
+
+loop finché la modifica non è accettata o l'utente non annulla
+  U -> F : modifica nome e/o cognome e conferma
+  F -> S : modificaDocente(email, nome, cognome)
+  activate S
+  S -> Val : normalizza(...) e validaDocente(email, nome, cognome)
+  alt dati non validi
+    Val --> S : ValidazioneException(campo, regola)
+    S --> F : ValidazioneException
+    F --> U : messaggio accanto al campo
+  else dati validi
+    S -> A : trovaDocente(email)
+    A --> S : d
+    note right of S : se d è null:\nElementoNonTrovatoException\n(controllo difensivo)
+    S -> D : setNome(nome)
+    S -> D : setCognome(cognome)
+    ref over S, R : UC-17 Salvare archivio
+    S --> F : d aggiornato (oppure PersistenzaException)
+  end
+  deactivate S
+end
+
+F --> V : docente aggiornato (null se annullato)
+deactivate F
+V -> V : aggiorna()
+V --> U : messaggio di esito e tabella aggiornata
+deactivate V
+@enduml

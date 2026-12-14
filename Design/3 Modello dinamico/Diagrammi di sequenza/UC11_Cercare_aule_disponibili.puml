@@ -1,0 +1,54 @@
+@startuml UC11_Cercare_aule_disponibili
+title UC-11 Cercare aule disponibili
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaDisponibilita" as VD
+boundary ":PrenotazioneForm" as PF
+control ":PrenotazioneService" as PS
+control "Validatore" as Val
+control ":ControlloSovrapposizioni" as CS
+entity ":Archivio" as A
+
+U -> VD : apre l'area «Disponibilità»
+activate VD
+U -> VD : sceglie data (DatePicker), ora di inizio e di fine\n(elenchi a passi di 15 minuti), capienza minima facoltativa
+U -> VD : clic su «Cerca»
+VD -> PS : cercaAuleDisponibili(data, inizio, fine, testoCapienza)
+activate PS
+PS -> Val : validaFascia(inizio, fine)
+PS -> Val : validaCapienzaMinima(testoCapienza)
+alt orari o capienza non validi (A1)
+  Val --> PS : ValidazioneException(campo, regola)
+  PS --> VD : ValidazioneException
+  VD --> U : regola violata, ricerca non eseguita
+else dati validi
+  Val --> PS : capienzaMin (null se il campo è vuoto)
+  PS -> A : getAule()
+  A --> PS : aule ordinate per codice
+  loop per ogni aula con capienza >= capienzaMin
+    PS -> CS : conflittiAula(codice, data, inizio, fine)
+    ref over CS, A : UC-19 Verificare sovrapposizioni (solo aula)
+    CS --> PS : conflitti
+    opt nessun conflitto
+      PS -> PS : aggiunge l'aula ai risultati
+    end
+  end
+  PS --> VD : List<Aula> (aule libere)
+  alt lista vuota (A2)
+    VD --> U : «Nessuna aula disponibile»
+  else almeno un'aula
+    VD --> U : tabella delle aule libere\ne numero di aule sopra l'elenco
+  end
+end
+deactivate PS
+
+opt l'utente seleziona un'aula e clic su «Prenota» (extend verso UC-12)
+  VD -> PF : mostraInserimento(stage, aula, data, inizio, fine)
+  ref over PF
+    UC-12 Inserire prenotazione singola
+    (aula, data e orari già compilati)
+  end ref
+end
+deactivate VD
+@enduml

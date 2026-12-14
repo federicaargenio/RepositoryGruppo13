@@ -1,0 +1,45 @@
+@startuml UC08_Cancellare_docente
+title UC-08 Cancellare docente
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaDocenti" as V
+boundary ":ConfermaDialog" as C
+control ":DocenteService" as S
+entity ":Archivio" as A
+participant ":ArchivioRepository" as R
+
+U -> V : seleziona un docente e clic su «Cancella»
+activate V
+V -> S : contaPrenotazioniCollegate(email)
+activate S
+S -> A : contaPrenotazioniDocente(email)
+A --> S : n
+S --> V : n
+deactivate S
+
+alt n > 0 (prenotazioni collegate, A1)
+  V --> U : errore: cancellazione impossibile, n prenotazioni collegate;\nsuggerisce di cancellarle prima (UC-14, UC-15, UC-16)
+else n = 0
+  V -> C : mostra(cognome, nome, e-mail)
+  activate C
+  C --> U : finestra di conferma con il riepilogo
+  U -> C : «Conferma» oppure «Annulla»
+  C --> V : true / false
+  deactivate C
+  opt l'utente ha confermato
+    V -> S : cancellaDocente(email)
+    activate S
+    S -> A : trovaDocente(email)
+    S -> A : contaPrenotazioniDocente(email)
+    note right of S : ricontrollo: se n > 0\nVincoloIntegritaException(email, n)
+    S -> A : rimuoviDocente(email)
+    ref over S, R : UC-17 Salvare archivio
+    S --> V : (oppure PersistenzaException)
+    deactivate S
+    V -> V : aggiorna()
+    V --> U : messaggio di conferma ed elenco aggiornato
+  end
+end
+deactivate V
+@enduml

@@ -1,0 +1,39 @@
+@startuml UC17_Salvare_archivio
+title UC-17 Salvare archivio
+hide footbox
+
+control ":DocenteService /\n:AulaService /\n:PrenotazioneService" as S
+participant ":FileArchivioRepository" as R
+
+[-> S : operazione che modifica l'archivio
+activate S
+S -> R : salva(archivio)
+activate R
+R -> R : tmp = archivio.dat.tmp\n(stessa cartella di archivio.dat)
+create participant "fos:FileOutputStream" as FOS
+R -> FOS : new FileOutputStream(tmp)
+create participant "bos:BufferedOutputStream" as BOS
+R -> BOS : new BufferedOutputStream(fos)
+create participant "oos:ObjectOutputStream" as OOS
+R -> OOS : new ObjectOutputStream(bos)
+participant "Files" as F
+database "File system\nlocale" as FS
+R -> OOS : writeObject(archivio)
+OOS -> BOS : write(...)
+BOS -> FOS : write(...)
+FOS -> FS : scrive archivio.dat.tmp
+R -> OOS : close()
+note right of R : try-with-resources:\nlo stream si chiude anche in caso di errore
+R -> F : move(tmp, file, ATOMIC_MOVE, REPLACE_EXISTING)
+F -> FS : sostituisce archivio.dat in un solo passo
+alt scrittura e spostamento riusciti
+  R --> S
+  [<- S : esito positivo al caso d'uso chiamante
+else IOException durante la scrittura o lo spostamento (A1)
+  R -> FS : elimina archivio.dat.tmp, se presente
+  R --> S : PersistenzaException(percorsoFile, causa)
+  [<- S : PersistenzaException: la modifica resta in memoria,\nil file contiene lo stato precedente
+end
+deactivate R
+deactivate S
+@enduml

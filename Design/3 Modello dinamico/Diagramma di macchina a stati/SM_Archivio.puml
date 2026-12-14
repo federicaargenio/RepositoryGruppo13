@@ -1,0 +1,27 @@
+@startuml SM_Archivio
+title Diagramma di macchina a stati: archivio in memoria rispetto al file
+
+state Caricamento
+Caricamento : do / carica() e verifica dei dati letti
+state Sincronizzato
+Sincronizzato : il file contiene lo stesso stato della memoria
+state Salvataggio
+Salvataggio : do / scrive archivio.dat.tmp e lo sposta con ATOMIC_MOVE
+state "Non salvato" as NonSalvato
+NonSalvato : la memoria contiene modifiche che il file non ha
+state "Errore di caricamento" as Errore
+Errore : entry / mostra l'errore con il percorso del file
+
+[*] --> Caricamento : avvio di UniRoom
+Caricamento --> Sincronizzato : [file valido] / mostra la schermata principale
+Caricamento --> Salvataggio : [file assente] / crea un archivio vuoto
+Caricamento --> Errore : [file illeggibile o dati non validi]
+Errore --> [*] : conferma dell'utente / Platform.exit()
+
+Sincronizzato --> Salvataggio : modifica confermata\n(inserimento, modifica o cancellazione)
+Salvataggio --> Sincronizzato : [scrittura riuscita]
+Salvataggio --> NonSalvato : [IOException] / mostra causa e percorso
+NonSalvato --> Salvataggio : nuova modifica / nuovo tentativo (RF-PER-05)
+Sincronizzato --> [*] : chiusura dell'applicazione
+NonSalvato --> [*] : chiusura dell'applicazione
+@enduml

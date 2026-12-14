@@ -1,0 +1,48 @@
+@startuml UC16_Cancellare_occorrenze_future
+title UC-16 Cancellare occorrenze future
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaPrenotazioni" as VP
+boundary ":ConfermaDialog" as C
+control ":PrenotazioneService" as PS
+entity ":Archivio" as A
+participant ":ArchivioRepository" as R
+
+note over U, VP : il comando è abilitato solo se la prenotazione\nselezionata ha un idSerie (A1, RF-PRE-16)
+U -> VP : clic su «Cancella occorrenze future della serie»
+activate VP
+VP -> PS : occorrenzeFuture(id, adesso)
+activate PS
+PS -> A : trovaPrenotazione(id)
+A --> PS : p
+PS -> A : getPrenotazioniSerie(p.getIdSerie())
+A --> PS : occorrenze della serie
+PS -> PS : tiene quelle con inizio > adesso,\nordinate per data
+PS --> VP : future
+deactivate PS
+alt nessuna occorrenza futura (A2)
+  VP --> U : messaggio «la serie non ha occorrenze future»\n(archivio invariato)
+else almeno un'occorrenza futura
+  VP -> C : mostra(numero, data della prima, data dell'ultima)
+  activate C
+  C --> U : finestra di conferma
+  U -> C : «Conferma» oppure «Annulla»
+  C --> VP : true / false
+  deactivate C
+  opt l'utente ha confermato
+    VP -> PS : cancellaOccorrenzeFuture(id, adesso)
+    activate PS
+    PS -> A : getPrenotazioniSerie(idSerie)
+    loop per ogni occorrenza con inizio > adesso
+      PS -> A : rimuoviPrenotazione(idOccorrenza)
+    end
+    ref over PS, R : UC-17 Salvare archivio (una sola volta)
+    PS --> VP : numero di occorrenze cancellate
+    deactivate PS
+    VP -> VP : aggiorna()
+    VP --> U : messaggio di conferma ed elenco aggiornato
+  end
+end
+deactivate VP
+@enduml

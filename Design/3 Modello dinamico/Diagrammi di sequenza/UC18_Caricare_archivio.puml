@@ -1,0 +1,51 @@
+@startuml UC18_Caricare_archivio
+title UC-18 Caricare archivio
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":FinestraPrincipale" as FP
+participant ":FileArchivioRepository" as R
+entity ":Archivio" as A
+control "Validatore" as Val
+control ":ControlloSovrapposizioni" as CS
+database "File system\nlocale" as FS
+
+U -> FP : avvia UniRoom
+activate FP
+FP -> R : new FileArchivioRepository()
+note right of R : file = <home utente>/UniRoom/archivio.dat
+FP -> R : carica()
+activate R
+R -> FS : file.exists()
+FS --> R : true / false
+alt il file non esiste (primo avvio, A1)
+  R -> A : new Archivio()
+  ref over R, FS : UC-17 Salvare archivio (crea cartella e file)
+  R --> FP : archivio vuoto
+else il file esiste
+  R -> FS : readObject() con ObjectInputStream(\nBufferedInputStream(FileInputStream(file)))
+  alt file illeggibile (IOException, ClassNotFoundException, ClassCastException)
+    R --> FP : PersistenzaException(percorsoFile, causa)
+  else file letto
+    FS --> R : archivio
+    R -> Val : validaArchivio(archivio)
+    R -> CS : new ControlloSovrapposizioni(archivio)\nesistonoSovrapposizioni()
+    alt dati non validi o prenotazioni sovrapposte
+      R --> FP : PersistenzaException(percorsoFile, causa)
+    else dati coerenti
+      R --> FP : archivio
+    end
+  end
+end
+deactivate R
+
+alt PersistenzaException (A2)
+  FP --> U : errore con causa e percorso del file
+  U -> FP : «OK»
+  FP -> FP : Platform.exit()\n(il file non viene sovrascritto)
+else archivio caricato
+  FP -> FP : crea ControlloSovrapposizioni, i service e le viste\npassando a tutti lo stesso archivio e repository
+  FP --> U : schermata principale con i dati caricati
+end
+deactivate FP
+@enduml

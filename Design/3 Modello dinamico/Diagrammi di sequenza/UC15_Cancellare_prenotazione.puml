@@ -1,0 +1,34 @@
+@startuml UC15_Cancellare_prenotazione
+title UC-15 Cancellare prenotazione
+hide footbox
+
+actor "Responsabile\ndi segreteria" as U
+boundary ":VistaPrenotazioni" as VP
+boundary ":ConfermaDialog" as C
+control ":PrenotazioneService" as PS
+entity ":Archivio" as A
+participant ":ArchivioRepository" as R
+
+U -> VP : seleziona una prenotazione p\ne clic su «Cancella prenotazione»
+activate VP
+VP -> C : mostra(riepilogo di p)
+activate C
+note right of C : se p.getIdSerie() != null il riepilogo\navvisa che le altre occorrenze restano
+C --> U : data, orario, aula, docente, attività
+U -> C : «Conferma» oppure «Annulla»
+C --> VP : true / false
+deactivate C
+opt l'utente ha confermato
+  VP -> PS : cancellaPrenotazione(id)
+  activate PS
+  PS -> A : trovaPrenotazione(id)
+  note right of PS : se null: ElementoNonTrovatoException
+  PS -> A : rimuoviPrenotazione(id)
+  ref over PS, R : UC-17 Salvare archivio
+  PS --> VP : (oppure PersistenzaException)
+  deactivate PS
+  VP -> VP : aggiorna()
+  VP --> U : messaggio di conferma ed elenco aggiornato
+end
+deactivate VP
+@enduml
