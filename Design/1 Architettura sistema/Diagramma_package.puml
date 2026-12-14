@@ -1,0 +1,66 @@
+@startuml Diagramma_package
+title Diagramma dei package
+hide empty members
+hide circle
+skinparam packageStyle folder
+
+package "it.unisa.uniroom" {
+
+  package "ui" as ui {
+    class FinestraPrincipale
+    class VistaAule
+    class VistaDocenti
+    class VistaPrenotazioni
+    class VistaDisponibilita
+    class AulaForm
+    class DocenteForm
+    class PrenotazioneForm
+    class ConflittiDialog
+    class ConfermaDialog
+    class Messaggi
+  }
+
+  package "service" as service {
+    class AulaService
+    class DocenteService
+    class PrenotazioneService
+    class ControlloSovrapposizioni
+    class Validatore
+  }
+
+  package "persistence" as persistence {
+    interface ArchivioRepository
+    class FileArchivioRepository
+  }
+
+  package "model" as model {
+    class Aula
+    class Docente
+    class Prenotazione
+    enum TipoAttivita
+    class Archivio
+  }
+
+  package "exception" as exception {
+    class UniRoomException
+    class ValidazioneException
+    class ElementoDuplicatoException
+    class ElementoNonTrovatoException
+    class VincoloIntegritaException
+    class SovrapposizioneException
+    class PersistenzaException
+  }
+}
+
+ui ..> service
+ui ..> model
+ui ..> exception
+ui ..> persistence : solo FinestraPrincipale,\nall'avvio
+service ..> model
+service ..> persistence : solo l'interfaccia\nArchivioRepository
+service ..> exception
+persistence ..> model
+persistence ..> service : Validatore,\nControlloSovrapposizioni
+persistence ..> exception
+exception ..> model
+@enduml
