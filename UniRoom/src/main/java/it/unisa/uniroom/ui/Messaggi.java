@@ -152,6 +152,7 @@ public class Messaggi {
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggioTestuale);
+        alert.getDialogPane().getStylesheets().add(Messaggi.class.getResource("/stile.css").toExternalForm());
         alert.showAndWait();
     }
     
