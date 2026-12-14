@@ -97,6 +97,7 @@ public class FinestraPrincipale extends Application {
             schede.getTabs().addAll(tabAule, tabDocenti, tabPrenotazioni, tabDisponibilita);
             
             Scene scene = new Scene(schede, 1000, 700);
+            scene.getStylesheets().add(getClass().getResource("/stile.css").toExternalForm());
             primaryStage.setTitle("UniRoom - Sistema di Prenotazione Aule");
             primaryStage.setScene(scene);
             primaryStage.setMinWidth(800);
