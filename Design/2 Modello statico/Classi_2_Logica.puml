@@ -1,0 +1,115 @@
+@startuml Classi_2_Logica
+title Diagramma delle classi (2/4) – Logica (package service)
+skinparam style strictuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 80
+skinparam classFontStyle bold
+hide circle
+hide empty members
+
+class AulaService {
+  - archivio : Archivio
+  - repository : ArchivioRepository
+  + AulaService(Archivio archivio, ArchivioRepository repository)
+  + inserisciAula(String codice, String nome, String edificio, String piano, String capienza) : Aula
+  + modificaAula(String codice, String nome, String edificio, String piano, String capienza) : Aula
+  + cancellaAula(String codice) : void
+  + contaPrenotazioniCollegate(String codice) : int
+  + trovaAula(String codice) : Aula
+  + elencaAule() : List<Aula>
+  + cercaAule(String nome, String codice, String capienzaMinima) : List<Aula>
+}
+
+class DocenteService {
+  - archivio : Archivio
+  - repository : ArchivioRepository
+  - {static} ORDINE_DOCENTI : Comparator<Docente>
+  + DocenteService(Archivio archivio, ArchivioRepository repository)
+  + inserisciDocente(String email, String nome, String cognome) : Docente
+  + modificaDocente(String email, String nome, String cognome) : Docente
+  + cancellaDocente(String email) : void
+  + contaPrenotazioniCollegate(String email) : int
+  + trovaDocente(String email) : Docente
+  + elencaDocenti() : List<Docente>
+  + cercaDocenti(String cognome, String email) : List<Docente>
+}
+
+class PrenotazioneService {
+  - archivio : Archivio
+  - repository : ArchivioRepository
+  - controllo : ControlloSovrapposizioni
+  + PrenotazioneService(Archivio archivio, ArchivioRepository repository, ControlloSovrapposizioni controllo)
+  + cercaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine, String capienzaMinima) : List<Aula>
+  + inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String denominazione, LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso) : Prenotazione
+  + inserisciSerie(..., LocalDate dataTermine, LocalDateTime adesso) : List<Prenotazione>
+  + elencaPrenotazioni(String codiceAula, String emailDocente) : List<Prenotazione>
+  + cancellaPrenotazione(String id) : void
+  + occorrenzeFuture(String id, LocalDateTime adesso) : List<Prenotazione>
+  + cancellaOccorrenzeFuture(String id, LocalDateTime adesso) : int
+}
+
+class Validatore {
+  + {static} MAX_CODICE_AULA : int = 10
+  + {static} MAX_OCCORRENZE : int = 53
+  + {static} PIANO_MIN : int = -5
+  + {static} PIANO_MAX : int = 30
+  + {static} CAPIENZA_MIN : int = 1
+  + {static} CAPIENZA_MAX : int = 1000
+  + {static} MAX_NOME : int = 50
+  + {static} MAX_EMAIL : int = 100
+  + {static} MAX_DENOMINAZIONE : int = 100
+  + {static} PASSO_MINUTI : int = 15
+  + {static} ORA_MIN : LocalTime = 00:00
+  + {static} ORA_MAX : LocalTime = 23:45
+  + {static} FORMATO_DATA : String = "dd/MM/uuuu"
+  + {static} normalizza(String testo) : String
+  + {static} validaTesto(String testo, String campo, int maxLunghezza) : String
+  + {static} validaIntero(String testo, String campo, int min, int max) : int
+  + {static} validaCodiceAula(String codice) : String
+  + {static} validaAula(String codice, String nome, String edificio, String piano, String capienza) : void
+  + {static} validaCapienzaMinima(String testo) : Integer
+  + {static} validaEmail(String email) : String
+  + {static} validaDocente(String email, String nome, String cognome) : void
+  + {static} validaData(String testo) : LocalDate
+  + {static} validaFascia(LocalTime inizio, LocalTime fine) : void
+  + {static} validaPrenotazione(TipoAttivita tipo, String denominazione, LocalDate data, LocalTime inizio, LocalTime fine, LocalDateTime adesso) : void
+  + {static} validaDataTermine(LocalDate dataInizio, LocalDate dataTermine) : void
+  + {static} validaNumeroOccorrenze(int numero) : void
+  + {static} validaArchivio(Archivio archivio) : void
+}
+
+class ControlloSovrapposizioni {
+  - archivio : Archivio
+  + ControlloSovrapposizioni(Archivio archivio)
+  + conflittiAula(String codiceAula, LocalDate data, LocalTime inizio, LocalTime fine) : List<Prenotazione>
+  + conflittiDocente(String emailDocente, LocalDate data, LocalTime inizio, LocalTime fine) : List<Prenotazione>
+  + esistonoSovrapposizioni() : boolean
+}
+
+' classi di altri diagrammi (solo il nome)
+class Archivio
+interface ArchivioRepository <<interface>>
+
+' ---- relazioni ----
+AulaService --> "1" Archivio
+DocenteService --> "1" Archivio
+PrenotazioneService --> "1" Archivio
+AulaService --> "1" ArchivioRepository
+DocenteService --> "1" ArchivioRepository
+PrenotazioneService --> "1" ArchivioRepository
+PrenotazioneService --> "1" ControlloSovrapposizioni
+ControlloSovrapposizioni --> "1" Archivio
+
+AulaService ..> Validatore : <<use>>
+DocenteService ..> Validatore : <<use>>
+PrenotazioneService ..> Validatore : <<use>>
+
+' ---- solo impaginazione ----
+AulaService -[hidden]right- DocenteService
+DocenteService -[hidden]right- PrenotazioneService
+ArchivioRepository -[hidden]right- Archivio
+@enduml

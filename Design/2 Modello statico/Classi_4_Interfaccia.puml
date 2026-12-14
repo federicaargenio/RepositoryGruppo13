@@ -1,0 +1,250 @@
+@startuml Classi_4_Interfaccia
+title Diagramma delle classi (4/4) – Interfaccia (package ui)
+skinparam style strictuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 50
+skinparam ranksep 70
+skinparam classFontStyle bold
+hide circle
+hide empty members
+
+class Application <<JavaFX>>
+class FileArchivioRepository
+
+class FinestraPrincipale {
+  - schede : TabPane
+  - vistaAule : VistaAule
+  - vistaDocenti : VistaDocenti
+  - vistaPrenotazioni : VistaPrenotazioni
+  - vistaDisponibilita : VistaDisponibilita
+  - form : PrenotazioneForm
+  + start(Stage stage) : void
+  + {static} main(String[] args) : void
+}
+
+class VistaAule {
+  - service : AulaService
+  - tabella : TableView<Aula>
+  - colonnaCodice : TableColumn
+  - colonnaNome : TableColumn
+  - colonnaEdificio : TableColumn
+  - colonnaPiano : TableColumn
+  - colonnaCapienza : TableColumn
+  - campoNome : TextField
+  - campoCodice : TextField
+  - campoCapienza : TextField
+  - etichettaConteggio : Label
+  - messaggioVuoto : Label
+  - bottoneNuova : Button
+  - bottoneModifica : Button
+  - bottoneCancella : Button
+  - bottoneCerca : Button
+  + VistaAule(AulaService service)
+  + getNodo() : Parent
+  + aggiorna() : void
+  - gestisciInserimento() : void
+  - gestisciModifica() : void
+  - gestisciCancellazione() : void
+  - gestisciRicerca() : void
+}
+
+class VistaDocenti {
+  - service : DocenteService
+  - tabella : TableView<Docente>
+  - colonnaCognome : TableColumn
+  - colonnaNome : TableColumn
+  - colonnaEmail : TableColumn
+  - campoCognome : TextField
+  - campoEmail : TextField
+  - etichettaConteggio : Label
+  - messaggioVuoto : Label
+  - bottoneNuovo : Button
+  - bottoneModifica : Button
+  - bottoneCancella : Button
+  - bottoneCerca : Button
+  - form : DocenteForm
+  - conferma : ConfermaDialog
+  + VistaDocenti(DocenteService service)
+  + getNodo() : Parent
+  + aggiorna() : void
+}
+
+class VistaPrenotazioni {
+  - prenotazioneService : PrenotazioneService
+  - aulaService : AulaService
+  - docenteService : DocenteService
+  - form : PrenotazioneForm
+  - tabella : TableView<Prenotazione>
+  - colonnaData : TableColumn
+  - colonnaInizio : TableColumn
+  - colonnaFine : TableColumn
+  - colonnaAula : TableColumn
+  - colonnaDocente : TableColumn
+  - colonnaTipo : TableColumn
+  - colonnaDenominazione : TableColumn
+  - colonnaFineSerie : TableColumn
+  - filtroAula : ComboBox<Aula>
+  - filtroDocente : ComboBox<Docente>
+  - etichettaConteggio : Label
+  - messaggioVuoto : Label
+  - bottoneNuova : Button
+  - bottoneCancella : Button
+  - bottoneCancellaSerie : Button
+  - bottoneFiltra : Button
+  - bottoneRimuoviFiltri : Button
+  - conferma : ConfermaDialog
+  + VistaPrenotazioni(PrenotazioneService ps, AulaService as, DocenteService ds, PrenotazioneForm form)
+  + getNodo() : Parent
+  + aggiorna() : void
+  - applicaFiltri() : void
+  - rimuoviFiltri() : void
+  - cancellaPrenotazioneSelezionata() : void
+  - cancellaSerieFutura() : void
+}
+
+class VistaDisponibilita {
+  - service : PrenotazioneService
+  - form : PrenotazioneForm
+  - sceltaData : DatePicker
+  - listaInizio : ListView<LocalTime>
+  - listaFine : ListView<LocalTime>
+  - campoCapienza : TextField
+  - bottoneCerca : Button
+  - bottonePrenota : Button
+  - tabella : TableView<Aula>
+  - etichettaConteggio : Label
+  - messaggioVuoto : Label
+  + VistaDisponibilita(PrenotazioneService service, PrenotazioneForm form)
+  + getNodo() : Parent
+}
+
+class AulaForm {
+  - service : AulaService
+  - campoCodice : TextField
+  - campoNome : TextField
+  - campoEdificio : TextField
+  - campoPiano : TextField
+  - campoCapienza : TextField
+  - erroreCodice : Label
+  - erroreNome : Label
+  - erroreEdificio : Label
+  - errorePiano : Label
+  - erroreCapienza : Label
+  - bottoneSalva : Button
+  - bottoneAnnulla : Button
+  + AulaForm(AulaService service)
+  + mostraInserimento(Stage proprietario) : Aula
+  + mostraModifica(Stage proprietario, Aula aula) : Aula
+  - gestisciSalva() : void
+  - gestisciAnnulla() : void
+}
+
+class DocenteForm {
+  - service : DocenteService
+  - campoEmail : TextField
+  - campoNome : TextField
+  - campoCognome : TextField
+  - erroreEmail : Label
+  - erroreNome : Label
+  - erroreCognome : Label
+  - bottoneConferma : Button
+  - bottoneAnnulla : Button
+  + DocenteForm(DocenteService service)
+  + mostraInserimento(Stage proprietario) : Docente
+  + mostraModifica(Stage proprietario, Docente docente) : Docente
+}
+
+class PrenotazioneForm {
+  - prenotazioneService : PrenotazioneService
+  - aulaService : AulaService
+  - docenteService : DocenteService
+  - sceltaAula : ComboBox<Aula>
+  - sceltaDocente : ComboBox<Docente>
+  - sceltaTipoAttivita : ComboBox<TipoAttivita>
+  - campoDenominazione : TextField
+  - sceltaData : DatePicker
+  - sceltaDataTermine : DatePicker
+  - sceltaInizio : ComboBox<LocalTime>
+  - sceltaFine : ComboBox<LocalTime>
+  - casellaRicorrente : CheckBox
+  - erroreXxx : Label {una per campo}
+  - bottoneSalva : Button
+  - bottoneAnnulla : Button
+  + PrenotazioneForm(PrenotazioneService ps, AulaService as, DocenteService ds)
+  + mostraInserimento(Stage proprietario) : List<Prenotazione>
+  + mostraInserimento(Stage proprietario, Aula aula, LocalDate data, LocalTime inizio, LocalTime fine) : List<Prenotazione>
+  - popolaElenchi() : void
+  - gestisciRicorrente() : void
+  - gestisciSalva() : void
+  - mostraErroreCampo(String campo, String messaggio) : void
+  - gestisciAnnulla() : void
+}
+
+class ConfermaDialog {
+  - finestra : Alert
+  - bottoneConferma : ButtonType
+  - bottoneAnnulla : ButtonType
+  + ConfermaDialog()
+  + mostra(String titolo, String riepilogo) : boolean
+  - configuraFinestra() : void
+}
+
+class ConflittiDialog {
+  - tabella : TableView<Prenotazione>
+  - bottoneChiudi : Button
+  + ConflittiDialog()
+  + mostra(List<Prenotazione> conflittiAula, List<Prenotazione> conflittiDocente) : void
+}
+
+class Messaggi {
+  + {static} INFO_NESSUNA_AULA : String
+  + {static} INFO_NESSUN_DOCENTE : String
+  + {static} INFO_NESSUNA_PRENOTAZIONE : String
+  + {static} INFO_NESSUNA_AULA_DISPONIBILE : String
+  + {static} ERR_SOVRAPPOSIZIONE : String
+  + {static} SUCC_SALVATAGGIO : String
+  - Messaggi()
+  + {static} testoErrore(UniRoomException e) : String
+  + {static} etichetta(TipoAttivita tipo) : String
+  + {static} mostraSuccesso(String titolo, String messaggioTestuale) : void
+  + {static} mostraErrore(String titolo, String messaggioTestuale) : void
+  - {static} mostraAlert(AlertType tipo, String titolo, String messaggio) : void
+}
+
+' ---- relazioni ----
+Application <|-- FinestraPrincipale
+FinestraPrincipale .right.> FileArchivioRepository : <<create>>
+
+FinestraPrincipale *-- "1" VistaAule
+FinestraPrincipale *-- "1" VistaDocenti
+FinestraPrincipale *-- "1" VistaPrenotazioni
+FinestraPrincipale *-- "1" VistaDisponibilita
+FinestraPrincipale --> "1" PrenotazioneForm : form
+
+VistaAule ..> AulaForm : <<use>>
+VistaDocenti --> "1" DocenteForm : form
+VistaPrenotazioni --> "1" PrenotazioneForm
+VistaDisponibilita --> "1" PrenotazioneForm
+
+VistaAule ..> ConfermaDialog : <<use>>
+VistaDocenti --> "1" ConfermaDialog : conferma
+VistaPrenotazioni --> "1" ConfermaDialog : conferma
+PrenotazioneForm ..> ConflittiDialog : <<use>>
+
+note bottom of Messaggi
+  Usata da tutte le classi del package ui
+  (frecce non disegnate). Le associazioni con i
+  service sono indicate dagli attributi
+  (per esempio service : AulaService): i service
+  sono nel diagramma 2/4.
+end note
+
+' ---- solo impaginazione ----
+VistaAule -[hidden]right- VistaDocenti
+VistaDocenti -[hidden]right- VistaPrenotazioni
+VistaPrenotazioni -[hidden]right- VistaDisponibilita
+ConflittiDialog -[hidden]right- Messaggi
+@enduml

@@ -1,0 +1,74 @@
+@startuml Classi_3_Eccezioni
+title Diagramma delle classi (3/4) – Eccezioni (package exception)
+skinparam style strictuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam classFontStyle bold
+hide circle
+hide empty members
+
+class Exception <<java.lang>>
+
+class UniRoomException {
+  + UniRoomException(String msg)
+  + UniRoomException(String msg, Throwable causa)
+}
+
+class ValidazioneException {
+  - campo : String
+  - regola : String
+  + ValidazioneException(String campo, String regola)
+  + getCampo() : String
+  + getRegola() : String
+}
+
+class ElementoDuplicatoException {
+  - chiave : String
+  + ElementoDuplicatoException(String chiave)
+  + getChiave() : String
+}
+
+class ElementoNonTrovatoException {
+  - chiave : String
+  + ElementoNonTrovatoException(String chiave)
+  + getChiave() : String
+}
+
+class VincoloIntegritaException {
+  - chiave : String
+  - numeroPrenotazioni : int
+  + VincoloIntegritaException(String chiave, int numeroPrenotazioni)
+  + getChiave() : String
+  + getNumeroPrenotazioni() : int
+}
+
+class SovrapposizioneException {
+  - conflittiAula : List<Prenotazione>
+  - conflittiDocente : List<Prenotazione>
+  + SovrapposizioneException(List<Prenotazione> conflittiAula, List<Prenotazione> conflittiDocente)
+  + getConflittiAula() : List<Prenotazione>
+  + getConflittiDocente() : List<Prenotazione>
+}
+
+class PersistenzaException {
+  - percorsoFile : File
+  + PersistenzaException(File percorsoFile, Throwable causa)
+  + getPercorsoFile() : File
+}
+
+' classe di un altro diagramma (solo il nome)
+class Prenotazione
+
+Exception <|-- UniRoomException
+UniRoomException <|-- ValidazioneException
+UniRoomException <|-- ElementoDuplicatoException
+UniRoomException <|-- ElementoNonTrovatoException
+UniRoomException <|-- VincoloIntegritaException
+UniRoomException <|-- SovrapposizioneException
+UniRoomException <|-- PersistenzaException
+SovrapposizioneException --> "0..*" Prenotazione
+@enduml

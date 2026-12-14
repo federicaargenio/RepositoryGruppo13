@@ -1,0 +1,447 @@
+@startuml Diagramma_classi_completo
+title Diagramma delle classi di UniRoom (vista completa)
+skinparam style strictuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam nodesep 50
+skinparam ranksep 70
+skinparam classFontStyle bold
+hide circle
+hide empty members
+scale max 3800 width
+' Versione compatta (solo i nomi delle classi): togli l'apostrofo dalla riga seguente
+' hide members
+' Per motivi di spazio: parametri indicati solo con il nome; per le classi
+' del package ui sono mostrati solo gli attributi principali (dettaglio nel diagramma 4/4).
+
+class Application <<JavaFX>>
+class Exception <<java.lang>>
+
+package ui {
+  class FinestraPrincipale {
+    - schede : TabPane
+    - vistaAule : VistaAule
+    - vistaDocenti : VistaDocenti
+    - vistaPrenotazioni : VistaPrenotazioni
+    - vistaDisponibilita : VistaDisponibilita
+    - form : PrenotazioneForm
+    + start(Stage stage) : void
+    + {static} main(String[] args) : void
+  }
+
+  class VistaAule {
+    - service : AulaService
+    - tabella : TableView<Aula>
+    + VistaAule(AulaService service)
+    + getNodo() : Parent
+    + aggiorna() : void
+  }
+
+  class VistaDocenti {
+    - service : DocenteService
+    - tabella : TableView<Docente>
+    - form : DocenteForm
+    - conferma : ConfermaDialog
+    + VistaDocenti(DocenteService service)
+    + getNodo() : Parent
+    + aggiorna() : void
+  }
+
+  class VistaPrenotazioni {
+    - prenotazioneService : PrenotazioneService
+    - aulaService : AulaService
+    - docenteService : DocenteService
+    - form : PrenotazioneForm
+    - tabella : TableView<Prenotazione>
+    - conferma : ConfermaDialog
+    + VistaPrenotazioni(ps, as, ds, form)
+    + getNodo() : Parent
+    + aggiorna() : void
+  }
+
+  class VistaDisponibilita {
+    - service : PrenotazioneService
+    - form : PrenotazioneForm
+    - tabella : TableView<Aula>
+    + VistaDisponibilita(service, form)
+    + getNodo() : Parent
+  }
+
+  class AulaForm {
+    - service : AulaService
+    + AulaForm(AulaService service)
+    + mostraInserimento(Stage proprietario) : Aula
+    + mostraModifica(proprietario, aula) : Aula
+  }
+
+  class DocenteForm {
+    - service : DocenteService
+    + DocenteForm(DocenteService service)
+    + mostraInserimento(Stage proprietario) : Docente
+    + mostraModifica(proprietario, docente) : Docente
+  }
+
+  class PrenotazioneForm {
+    - prenotazioneService : PrenotazioneService
+    - aulaService : AulaService
+    - docenteService : DocenteService
+    + PrenotazioneForm(ps, as, ds)
+    + mostraInserimento(Stage proprietario) : List<Prenotazione>
+    + mostraInserimento(proprietario, aula, data, inizio, fine) : List<Prenotazione>
+  }
+
+  class ConfermaDialog {
+    - finestra : Alert
+    + ConfermaDialog()
+    + mostra(String titolo, String riepilogo) : boolean
+  }
+
+  class ConflittiDialog {
+    - tabella : TableView<Prenotazione>
+    + ConflittiDialog()
+    + mostra(conflittiAula, conflittiDocente) : void
+  }
+
+  class Messaggi {
+    + {static} INFO_NESSUNA_AULA : String
+    + {static} INFO_NESSUN_DOCENTE : String
+    + {static} INFO_NESSUNA_PRENOTAZIONE : String
+    + {static} INFO_NESSUNA_AULA_DISPONIBILE : String
+    + {static} ERR_SOVRAPPOSIZIONE : String
+    + {static} SUCC_SALVATAGGIO : String
+    - Messaggi()
+    + {static} testoErrore(UniRoomException e) : String
+    + {static} etichetta(TipoAttivita tipo) : String
+    + {static} mostraSuccesso(titolo, messaggioTestuale) : void
+    + {static} mostraErrore(titolo, messaggioTestuale) : void
+  }
+
+}
+
+package service {
+  class AulaService {
+    - archivio : Archivio
+    - repository : ArchivioRepository
+    + AulaService(archivio, repository)
+    + inserisciAula(codice, nome, edificio, piano, capienza) : Aula
+    + modificaAula(codice, nome, edificio, piano, capienza) : Aula
+    + cancellaAula(String codice) : void
+    + contaPrenotazioniCollegate(String codice) : int
+    + trovaAula(String codice) : Aula
+    + elencaAule() : List<Aula>
+    + cercaAule(nome, codice, capienzaMinima) : List<Aula>
+  }
+
+  class DocenteService {
+    - archivio : Archivio
+    - repository : ArchivioRepository
+    - {static} ORDINE_DOCENTI : Comparator<Docente>
+    + DocenteService(archivio, repository)
+    + inserisciDocente(email, nome, cognome) : Docente
+    + modificaDocente(email, nome, cognome) : Docente
+    + cancellaDocente(String email) : void
+    + contaPrenotazioniCollegate(String email) : int
+    + trovaDocente(String email) : Docente
+    + elencaDocenti() : List<Docente>
+    + cercaDocenti(cognome, email) : List<Docente>
+  }
+
+  class PrenotazioneService {
+    - archivio : Archivio
+    - repository : ArchivioRepository
+    - controllo : ControlloSovrapposizioni
+    + PrenotazioneService(archivio, repository, controllo)
+    + cercaAuleDisponibili(data, inizio, fine, capienzaMinima) : List<Aula>
+    + inserisciPrenotazione(codiceAula, emailDocente, tipo, denominazione, data, inizio, fine, adesso) : Prenotazione
+    + inserisciSerie(..., dataTermine, adesso) : List<Prenotazione>
+    + elencaPrenotazioni(codiceAula, emailDocente) : List<Prenotazione>
+    + cancellaPrenotazione(String id) : void
+    + occorrenzeFuture(id, adesso) : List<Prenotazione>
+    + cancellaOccorrenzeFuture(id, adesso) : int
+  }
+
+  class Validatore {
+    + {static} MAX_CODICE_AULA : int = 10
+    + {static} MAX_OCCORRENZE : int = 53
+    + {static} PIANO_MIN : int = -5
+    + {static} PIANO_MAX : int = 30
+    + {static} CAPIENZA_MIN : int = 1
+    + {static} CAPIENZA_MAX : int = 1000
+    + {static} MAX_NOME : int = 50
+    + {static} MAX_EMAIL : int = 100
+    + {static} MAX_DENOMINAZIONE : int = 100
+    + {static} PASSO_MINUTI : int = 15
+    + {static} ORA_MIN : LocalTime = 00:00
+    + {static} ORA_MAX : LocalTime = 23:45
+    + {static} FORMATO_DATA : String = "dd/MM/uuuu"
+    + {static} normalizza(String testo) : String
+    + {static} validaTesto(testo, campo, maxLunghezza) : String
+    + {static} validaIntero(testo, campo, min, max) : int
+    + {static} validaCodiceAula(String codice) : String
+    + {static} validaAula(codice, nome, edificio, piano, capienza) : void
+    + {static} validaCapienzaMinima(String testo) : Integer
+    + {static} validaEmail(String email) : String
+    + {static} validaDocente(email, nome, cognome) : void
+    + {static} validaData(String testo) : LocalDate
+    + {static} validaFascia(inizio, fine) : void
+    + {static} validaPrenotazione(tipo, denominazione, data, inizio, fine, adesso) : void
+    + {static} validaDataTermine(dataInizio, dataTermine) : void
+    + {static} validaNumeroOccorrenze(int numero) : void
+    + {static} validaArchivio(Archivio archivio) : void
+  }
+
+  class ControlloSovrapposizioni {
+    - archivio : Archivio
+    + ControlloSovrapposizioni(archivio)
+    + conflittiAula(codiceAula, data, inizio, fine) : List<Prenotazione>
+    + conflittiDocente(emailDocente, data, inizio, fine) : List<Prenotazione>
+    + esistonoSovrapposizioni() : boolean
+  }
+
+}
+
+package persistence {
+  interface ArchivioRepository <<interface>> {
+    + carica() : Archivio
+    + salva(Archivio archivio) : void
+  }
+
+  class FileArchivioRepository {
+    - file : File
+    - {static} NOME_CARTELLA : String = "UniRoom"
+    - {static} NOME_FILE : String = "archivio.dat"
+    - {static} ESTENSIONE_TEMPORANEA : String = ".tmp"
+    + FileArchivioRepository()
+    + FileArchivioRepository(File file)
+    + carica() : Archivio
+    + salva(Archivio archivio) : void
+    + getPercorsoFile() : File
+  }
+
+}
+
+package model {
+  class Archivio <<Serializable>> {
+    - aule : TreeMap<String, Aula>
+    - docenti : HashMap<String, Docente>
+    - prenotazioni : HashMap<String, Prenotazione>
+    - ultimoId : long
+    + trovaAula(String codice) : Aula
+    + getAule() : List<Aula>
+    + aggiungiAula(Aula a) : void
+    + rimuoviAula(String codice) : void
+    + contaPrenotazioniAula(String codice) : int
+    + trovaDocente(String email) : Docente
+    + getDocenti() : List<Docente>
+    + aggiungiDocente(Docente d) : void
+    + rimuoviDocente(String email) : void
+    + contaPrenotazioniDocente(String email) : int
+    + trovaPrenotazione(String id) : Prenotazione
+    + getPrenotazioni() : List<Prenotazione>
+    + getPrenotazioniInData(LocalDate data) : List<Prenotazione>
+    + getPrenotazioniSerie(String idSerie) : List<Prenotazione>
+    + aggiungiPrenotazioni(List<Prenotazione> nuove) : void
+    + rimuoviPrenotazione(String id) : void
+    + generaIdPrenotazione() : String
+    + generaIdSerie() : String
+  }
+
+  class Aula <<Serializable, Comparable>> {
+    - codice : String {readOnly}
+    - nome : String
+    - edificio : String
+    - piano : int
+    - capienza : int
+    + Aula(codice, nome, edificio, piano, capienza)
+    + getCodice() : String
+    + getNome() : String
+    + getEdificio() : String
+    + getPiano() : int
+    + getCapienza() : int
+    + setNome(String nome) : void
+    + setEdificio(String edificio) : void
+    + setPiano(int piano) : void
+    + setCapienza(int capienza) : void
+    + compareTo(Aula a) : int
+    + equals(Object o) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class Prenotazione <<Serializable, Comparable>> {
+    - id : String {readOnly}
+    - codiceAula : String {readOnly}
+    - emailDocente : String {readOnly}
+    - tipoAttivita : TipoAttivita {readOnly}
+    - denominazione : String {readOnly}
+    - data : LocalDate {readOnly}
+    - oraInizio : LocalTime {readOnly}
+    - oraFine : LocalTime {readOnly}
+    - idSerie : String {readOnly}
+    - dataTermine : LocalDate {readOnly}
+    + Prenotazione(id, codiceAula, emailDocente, tipoAttivita, denominazione, data, oraInizio, oraFine)
+    + Prenotazione(..., idSerie, dataTermine)
+    + getXxx() : un getter per ogni attributo
+    + getInizio() : LocalDateTime
+    + isFutura(LocalDateTime adesso) : boolean
+    + faParteDiSerie() : boolean
+    + compareTo(Prenotazione p) : int
+    + equals(Object o) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class Docente <<Serializable>> {
+    - email : String {readOnly}
+    - nome : String
+    - cognome : String
+    + Docente(String email, String nome, String cognome)
+    + getEmail() : String
+    + getNome() : String
+    + getCognome() : String
+    + setNome(String nome) : void
+    + setCognome(String cognome) : void
+    + equals(Object o) : boolean
+    + hashCode() : int
+  }
+
+  enum TipoAttivita <<enumeration>> {
+    LEZIONE
+    ESAME
+    SEMINARIO
+    LAUREA
+    RIUNIONE
+    ALTRO
+  }
+
+}
+
+package exception {
+  class UniRoomException {
+    + UniRoomException(String msg)
+    + UniRoomException(String msg, Throwable causa)
+  }
+
+  class ValidazioneException {
+    - campo : String
+    - regola : String
+    + ValidazioneException(String campo, String regola)
+    + getCampo() : String
+    + getRegola() : String
+  }
+
+  class ElementoDuplicatoException {
+    - chiave : String
+    + ElementoDuplicatoException(String chiave)
+    + getChiave() : String
+  }
+
+  class ElementoNonTrovatoException {
+    - chiave : String
+    + ElementoNonTrovatoException(String chiave)
+    + getChiave() : String
+  }
+
+  class VincoloIntegritaException {
+    - chiave : String
+    - numeroPrenotazioni : int
+    + VincoloIntegritaException(chiave, numeroPrenotazioni)
+    + getChiave() : String
+    + getNumeroPrenotazioni() : int
+  }
+
+  class SovrapposizioneException {
+    - conflittiAula : List<Prenotazione>
+    - conflittiDocente : List<Prenotazione>
+    + SovrapposizioneException(conflittiAula, conflittiDocente)
+    + getConflittiAula() : List<Prenotazione>
+    + getConflittiDocente() : List<Prenotazione>
+  }
+
+  class PersistenzaException {
+    - percorsoFile : File
+    + PersistenzaException(percorsoFile, causa)
+    + getPercorsoFile() : File
+  }
+
+}
+
+' ===== relazioni: interfaccia =====
+Application <|-- FinestraPrincipale
+FinestraPrincipale *-- "1" VistaAule
+FinestraPrincipale *-- "1" VistaDocenti
+FinestraPrincipale *-- "1" VistaPrenotazioni
+FinestraPrincipale *-- "1" VistaDisponibilita
+FinestraPrincipale ..> FileArchivioRepository : <<create>>
+FinestraPrincipale --> "1" PrenotazioneForm : form
+VistaAule ..> AulaForm : <<use>>
+VistaDocenti --> "1" DocenteForm : form
+VistaPrenotazioni --> "1" PrenotazioneForm
+VistaDisponibilita --> "1" PrenotazioneForm
+VistaAule ..> ConfermaDialog : <<use>>
+VistaDocenti --> "1" ConfermaDialog : conferma
+VistaPrenotazioni --> "1" ConfermaDialog : conferma
+PrenotazioneForm ..> ConflittiDialog : <<use>>
+
+' ===== relazioni: logica =====
+AulaService --> "1" Archivio
+DocenteService --> "1" Archivio
+PrenotazioneService --> "1" Archivio
+AulaService --> "1" ArchivioRepository
+DocenteService --> "1" ArchivioRepository
+PrenotazioneService --> "1" ArchivioRepository
+PrenotazioneService --> "1" ControlloSovrapposizioni
+ControlloSovrapposizioni --> "1" Archivio
+AulaService ..> Validatore : <<use>>
+DocenteService ..> Validatore : <<use>>
+PrenotazioneService ..> Validatore : <<use>>
+
+' ===== relazioni: persistenza =====
+ArchivioRepository <|.. FileArchivioRepository : <<implements>>
+ArchivioRepository .right.> Archivio : <<use>>
+FileArchivioRepository .up.> Validatore : <<use>>
+FileArchivioRepository .up.> ControlloSovrapposizioni : <<use>>
+
+' ===== relazioni: dati =====
+Archivio "1" *-- "0..*" Aula : aule
+Archivio "1" *-- "0..*" Prenotazione : prenotazioni
+Archivio "1" *-- "0..*" Docente : docenti
+Prenotazione .left.> Aula
+Prenotazione .right.> Docente
+Prenotazione --> "1" TipoAttivita : tipoAttivita
+
+' ===== relazioni: eccezioni =====
+Exception <|-- UniRoomException
+UniRoomException <|-- ValidazioneException
+UniRoomException <|-- ElementoDuplicatoException
+UniRoomException <|-- ElementoNonTrovatoException
+UniRoomException <|-- VincoloIntegritaException
+UniRoomException <|-- SovrapposizioneException
+UniRoomException <|-- PersistenzaException
+SovrapposizioneException -up-> "0..*" Prenotazione
+
+note as N1
+  Le associazioni dell'interfaccia con i service sono
+  indicate dagli attributi (per esempio service : AulaService).
+  Per le classi del package ui sono mostrati solo gli
+  attributi principali: il dettaglio è nel diagramma 4/4.
+  Tutte le classi del package ui usano Messaggi; i service
+  sollevano le eccezioni e l'interfaccia le cattura
+  (dipendenze non disegnate).
+end note
+
+' ===== solo impaginazione: interfaccia sopra, logica al centro, dati sotto =====
+VistaAule -[hidden]right- VistaDocenti
+VistaDocenti -[hidden]right- VistaPrenotazioni
+VistaPrenotazioni -[hidden]right- VistaDisponibilita
+AulaForm -[hidden]down- AulaService
+ConfermaDialog -[hidden]down- DocenteService
+ConflittiDialog -[hidden]down- PrenotazioneService
+AulaService -[hidden]right- DocenteService
+DocenteService -[hidden]right- PrenotazioneService
+TipoAttivita -[hidden]down- Exception
+Docente -[hidden]right- FileArchivioRepository
+@enduml

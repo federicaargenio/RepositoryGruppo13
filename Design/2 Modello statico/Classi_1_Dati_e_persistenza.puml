@@ -1,0 +1,144 @@
+@startuml Classi_1_Dati_e_persistenza
+title Diagramma delle classi (1/4) – Dati e persistenza (package model e persistence)
+skinparam style strictuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam classFontStyle bold
+hide circle
+hide empty members
+
+interface ArchivioRepository <<interface>> {
+  + carica() : Archivio
+  + salva(Archivio archivio) : void
+}
+
+class FileArchivioRepository {
+  - file : File
+  - {static} NOME_CARTELLA : String = "UniRoom"
+  - {static} NOME_FILE : String = "archivio.dat"
+  - {static} ESTENSIONE_TEMPORANEA : String = ".tmp"
+  + FileArchivioRepository()
+  + FileArchivioRepository(File file)
+  + carica() : Archivio
+  + salva(Archivio archivio) : void
+  + getPercorsoFile() : File
+}
+
+class Archivio <<Serializable>> {
+  - aule : TreeMap<String, Aula>
+  - docenti : HashMap<String, Docente>
+  - prenotazioni : HashMap<String, Prenotazione>
+  - ultimoId : long
+  + trovaAula(String codice) : Aula
+  + getAule() : List<Aula>
+  + aggiungiAula(Aula a) : void
+  + rimuoviAula(String codice) : void
+  + contaPrenotazioniAula(String codice) : int
+  + trovaDocente(String email) : Docente
+  + getDocenti() : List<Docente>
+  + aggiungiDocente(Docente d) : void
+  + rimuoviDocente(String email) : void
+  + contaPrenotazioniDocente(String email) : int
+  + trovaPrenotazione(String id) : Prenotazione
+  + getPrenotazioni() : List<Prenotazione>
+  + getPrenotazioniInData(LocalDate data) : List<Prenotazione>
+  + getPrenotazioniSerie(String idSerie) : List<Prenotazione>
+  + aggiungiPrenotazioni(List<Prenotazione> nuove) : void
+  + rimuoviPrenotazione(String id) : void
+  + generaIdPrenotazione() : String
+  + generaIdSerie() : String
+}
+
+class Aula <<Serializable, Comparable>> {
+  - codice : String {readOnly}
+  - nome : String
+  - edificio : String
+  - piano : int
+  - capienza : int
+  + Aula(String codice, String nome, String edificio, int piano, int capienza)
+  + getCodice() : String
+  + getNome() : String
+  + getEdificio() : String
+  + getPiano() : int
+  + getCapienza() : int
+  + setNome(String nome) : void
+  + setEdificio(String edificio) : void
+  + setPiano(int piano) : void
+  + setCapienza(int capienza) : void
+  + compareTo(Aula a) : int
+  + equals(Object o) : boolean
+  + hashCode() : int
+  + toString() : String
+}
+
+class Prenotazione <<Serializable, Comparable>> {
+  - id : String {readOnly}
+  - codiceAula : String {readOnly}
+  - emailDocente : String {readOnly}
+  - tipoAttivita : TipoAttivita {readOnly}
+  - denominazione : String {readOnly}
+  - data : LocalDate {readOnly}
+  - oraInizio : LocalTime {readOnly}
+  - oraFine : LocalTime {readOnly}
+  - idSerie : String {readOnly}
+  - dataTermine : LocalDate {readOnly}
+  + Prenotazione(String id, String codiceAula, String emailDocente, TipoAttivita tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine)
+  + Prenotazione(..., String idSerie, LocalDate dataTermine)
+  + getXxx() : un getter per ogni attributo
+  + getInizio() : LocalDateTime
+  + isFutura(LocalDateTime adesso) : boolean
+  + faParteDiSerie() : boolean
+  + compareTo(Prenotazione p) : int
+  + equals(Object o) : boolean
+  + hashCode() : int
+  + toString() : String
+}
+
+class Docente <<Serializable>> {
+  - email : String {readOnly}
+  - nome : String
+  - cognome : String
+  + Docente(String email, String nome, String cognome)
+  + getEmail() : String
+  + getNome() : String
+  + getCognome() : String
+  + setNome(String nome) : void
+  + setCognome(String cognome) : void
+  + equals(Object o) : boolean
+  + hashCode() : int
+}
+
+enum TipoAttivita <<enumeration>> {
+  LEZIONE
+  ESAME
+  SEMINARIO
+  LAUREA
+  RIUNIONE
+  ALTRO
+}
+
+' classi di altri diagrammi (solo il nome)
+class Validatore
+class ControlloSovrapposizioni
+
+' ---- relazioni ----
+ArchivioRepository <|.. FileArchivioRepository : <<implements>>
+ArchivioRepository .right.> Archivio : <<use>>
+FileArchivioRepository ..> Validatore : <<use>>\nverifica i dati letti
+FileArchivioRepository ..> ControlloSovrapposizioni : <<use>>\nverifica i dati letti
+
+Archivio "1" *-- "0..*" Aula : aule
+Archivio "1" *-- "0..*" Prenotazione : prenotazioni
+Archivio "1" *-- "0..*" Docente : docenti
+
+Prenotazione .left.> Aula : codiceAula
+Prenotazione .right.> Docente : emailDocente
+Prenotazione --> "1" TipoAttivita : tipoAttivita
+
+' ---- solo impaginazione ----
+Validatore -[hidden]right- ControlloSovrapposizioni
+@enduml
