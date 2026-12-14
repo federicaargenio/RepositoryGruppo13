@@ -79,6 +79,7 @@ public class ConfermaDialog {
         finestra.getButtonTypes().setAll(bottoneConferma, bottoneAnnulla);
         finestra.initModality(Modality.APPLICATION_MODAL);
         finestra.setHeaderText(null);
+        finestra.getDialogPane().getStylesheets().add(getClass().getResource("/stile.css").toExternalForm());
 
     }
 

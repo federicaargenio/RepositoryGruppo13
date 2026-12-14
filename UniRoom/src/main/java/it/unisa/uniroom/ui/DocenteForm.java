@@ -225,6 +225,7 @@ public class DocenteForm {
         finestra.initModality(Modality.WINDOW_MODAL);
         finestra.setTitle(titolo);
         finestra.setScene(new Scene(griglia));
+        finestra.getScene().getStylesheets().add(getClass().getResource("/stile.css").toExternalForm());
         finestra.setOnCloseRequest(e -> risultato = null);
         
     }

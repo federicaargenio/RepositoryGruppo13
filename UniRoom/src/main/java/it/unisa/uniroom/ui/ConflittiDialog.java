@@ -125,6 +125,7 @@ public class ConflittiDialog {
         finestra.initModality(Modality.APPLICATION_MODAL);
         finestra.setTitle("Conflitti rilevati");
         finestra.setScene(new Scene(contenitore, 650, 350));
+        finestra.getScene().getStylesheets().add(getClass().getResource("/stile.css").toExternalForm());
         
     }
     
