@@ -223,6 +223,7 @@ public class AulaForm {
         finestra.setResizable(false);
         finestra.setOnCloseRequest(e -> risultato = null);
         finestra.setScene(new Scene(radice));
+        finestra.getScene().getStylesheets().add(getClass().getResource("/stile.css").toExternalForm());
         
         if(modalitaModifica){
             campoNome.requestFocus();
