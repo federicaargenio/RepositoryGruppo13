@@ -38,6 +38,9 @@ public class Archivio implements Serializable{
     /** @brief Contatore progressivo per la generazione degli identificativi. */
     private long ultimoId;
     
+    /** @brief Versione della classe per la serializzazione dell'archivio. */
+    private static final long serialVersionUID = 1L;
+    
     /**
      * @brief Inizializza un nuovo archivio vuoto.
      * 
